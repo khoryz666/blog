@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795249095,
-        "narHash": "sha256-8JDgyVvWUZg5m9hNlL8Ge9aT647ng3Ukc8NPMiKNTPQ=",
+        "lastModified": 1795959198,
+        "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "93a9ed0a866099a230ed5146a5bb7d16fd5c9b14",
+        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
         "type": "github"
       },
       "original": {
@@ -19,7 +19,7 @@
     "obsidian-git-main": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-RS7m25Kp0T7tAarJaHWeSH4jz1Liq9y3rfsDGSzItlg=",
+        "narHash": "sha256-dh3Zzfxz0jxXv2Biw5I9rSUpkDKu/HXXlx93NB/l9R8=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/main.js"
       },
@@ -31,7 +31,7 @@
     "obsidian-git-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-jEF/UGLepgd4YZHiEG8IUOOrWPR+QgfKQt/pDzAH9MQ=",
+        "narHash": "sha256-Ht09xHQr8aNhR5XuI4R/uiUp6J+sk9JsH9V/Org+H6c=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/manifest.json"
       },
@@ -43,7 +43,7 @@
     "obsidian-git-styles": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Kn3OP/K5AZVw/Ipg51P3JWkNbcfNUmTJsmDaKyO6d1U=",
+        "narHash": "sha256-mtEIF7OdHdOT48h6C+j9tPKioKNS0D3KLm8wzycS60k=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/styles.css"
       },

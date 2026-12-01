@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # Fails on any Hugo warning, so a theme or Hugo update that needs a
       # config change never reaches the live site.
       - run: nix build -L

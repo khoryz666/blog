@@ -6,7 +6,7 @@ hideMeta: true
 ShowPostNavLinks: false
 ---
 
-[khoryz666@gmail.com](mailto:khoryz666@gmail.com) · [github.com/khoryz666](https://github.com/khoryz666) · [hongyeblog.pages.dev](https://hongyeblog.pages.dev)
+[khoryz666@gmail.com](mailto:khoryz666@gmail.com) · [github](https://github.com/khoryz666) · [linkedin](https://www.linkedin.com/in/khoryuzhuang/) · [blog](https://hongyeblog.pages.dev)
 
 ## Technical Skills
 

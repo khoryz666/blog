@@ -10,9 +10,9 @@ ShowPostNavLinks: false
 
 ## Technical Skills
 
-**Languages:** Python, Rust, TypeScript, SQL, Kotlin
+**Languages:** Python, Rust, TypeScript, JavaScript, Kotlin, Bash, SQL
 
-**Technologies:** React, Tailwind CSS, Supabase (PostgreSQL), Vitest, Git, Docker, Linux, Nix
+**Technologies:** HTML, CSS, React, Tailwind CSS, Vite, Node.js, npm, PostgreSQL, Supabase, Cloudflare, Docker, GitHub Actions, Git, Linux, Nix, Agentic AI
 
 ## Work Experience
 
@@ -49,9 +49,9 @@ ShowPostNavLinks: false
 ### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
 
 - **Situation:** Course assignment for a multi-page community website.
-- **Task:** Build the site with member accounts and AI demos.
-- **Action:** Built it in JavaScript with Web Crypto sign-in and an ONNX Runtime Web digit classifier.
-- **Result:** The whole site, including the AI demos, runs in the browser with no backend.
+- **Task:** Build a multi-page frontend for a tech club.
+- **Action:** Built the pages with HTML, CSS, JavaScript, Bootstrap and jQuery.
+- **Result:** A static site with event and workshop pages and a light and dark theme.
 
 ## Hobby Projects
 

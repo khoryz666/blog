@@ -10,32 +10,57 @@ ShowPostNavLinks: false
 
 ## Technical Skills
 
-**Languages:** Python, Rust, SQL, JavaScript (React)
+**Languages:** Python, Rust, TypeScript, SQL, Kotlin
 
-**Technologies:** Git, Docker, Linux
+**Technologies:** React, Tailwind CSS, Supabase (PostgreSQL), Vitest, Git, Docker, Linux, Nix
+
+## Work Experience
+
+### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
+
+- **Situation:** Kyodo Engineering costs pipe fabrication projects and plans pipe cuts in an in-house web app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) built with React, TypeScript and Supabase. Pages were slow to open and save, and purchasers had no way to raise requisitions in it.
+- **Task:** Speed up the app and add the missing purchasing step.
+- **Action:** Ran page queries in parallel, removed redundant database writes, and built a requisition module with access control and Excel export.
+- **Result:** Project load time fell from about 5s to 0.8s, save latency fell by 60%, and purchasers now raise requisitions in the app.
+
+## School Projects
+
+### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder) *Final Year Project*
+
+- **Situation:** Keyword search misses reworded contract clauses, and law firms cannot send client files to the cloud.
+- **Task:** Build semantic search that runs offline on an ordinary laptop.
+- **Action:** Built a Rust search engine that runs a fine-tuned all-MiniLM-L6-v2 on the CPU.
+- **Result:** Scored nDCG@10 0.39 against 0.10 for BM25 on paraphrased queries. Searches 37,626 chunks in 32 ms.
+
+### [Traffic Sign Recognition](https://github.com/khoryz666/traffic-sign-recognition)
+
+- **Situation:** Course assignment on recognising Chinese traffic signs.
+- **Task:** Recognise signs without deep learning.
+- **Action:** Segmented signs by colour and shape, extracted HOG and HSV features, then compared four classifiers.
+- **Result:** 98.98% test accuracy and 100% on 84 blind images.
+
+### [Godot DQN Agent](https://github.com/khoryz666/godot-dqn-agent)
+
+- **Situation:** Course assignment with a custom 2D platformer built in Godot 4.
+- **Task:** Train an agent to play the game.
+- **Action:** Wrote a PyTorch DQN that trains against live Godot instances, with three hyperparameter searches in parallel.
+- **Result:** The pipeline keeps the best-scoring model and configuration from each search.
+
+### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
+
+- **Situation:** Course assignment for a multi-page community website.
+- **Task:** Build the site with member accounts and AI demos.
+- **Action:** Built it in JavaScript with Web Crypto sign-in and an ONNX Runtime Web digit classifier.
+- **Result:** The whole site, including the AI demos, runs in the browser with no backend.
+
+## Hobby Projects
+
+- **[ytcut](https://github.com/khoryz666/ytcut)**: Rust terminal player that saves, trims and plays YouTube audio on Linux and Windows.
+- **[Waypoint](https://github.com/khoryz666/waypoint)**: Kotlin Android goal tracker with DeepSeek that keeps all data on the phone.
+- **[nixos-config](https://github.com/khoryz666/nixos-config)**: whole desktop in one Nix flake, restored with two install commands.
 
 ## Education
 
 **Universiti Tunku Abdul Rahman** | 3.7/4.0 | *B.S. Computer Science | Expected December 2027*
 
 **SMJK Jit Sin** | *SPM 10A | Science Stream | February 2022*
-
-## Work Experience
-
-### KYODO ENGINEERING SDN BHD *March 2026 - Present*
-
-- Tested and fixed frontend bugs of Kyodo Engineering Fabrication Optimization System (KEFOS), which involves React, TypeScript, and Tailwind CSS.
-- Proposed and implemented missing elements in prototype for better user experience (UX), e.g. confirmation dialog before user switching between different pages in KEFOS.
-- Maintaining KEFOS's codebase, meanwhile refactoring and writing documentation for ease of future maintenance.
-
-## Open Source Projects
-
-### (FYP) QorFinder: A Semantic Search Desktop Application
-
-- Utilizes all-MiniLM-L6-v2 for Lightweight Performance
-- Uses Tauri framework to make use of web technologies (frontend) and Rust's high speed performance (backend)
-
-### RustDB: A Re-implementation of Database Engine
-
-- Machine learning as a built in feature
-- Built in Rust and C++

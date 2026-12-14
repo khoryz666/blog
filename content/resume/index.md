@@ -18,10 +18,10 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
-- **Situation:** Kyodo Engineering costs pipe fabrication projects and plans pipe cuts in an in-house web app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) built with React, TypeScript and Supabase. Pages were slow to open and save, and purchasers had no way to raise requisitions in it.
+- **Situation:** Kyodo Engineering costs pipe fabrication projects and plans pipe cuts in an in-house React, TypeScript and Supabase app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)). Pages were slow to load and save, and purchasers could not raise requisitions.
 - **Task:** Speed up the app and add the missing purchasing step.
 - **Action:** Ran page queries in parallel, removed redundant database writes, and built a requisition module with access control and Excel export.
-- **Result:** Project load time fell from about 5s to 0.8s, save latency fell by 60%, and purchasers now raise requisitions in the app.
+- **Result:** Load time fell from about 5s to 0.8s, save latency fell by 60%, and purchasers now raise requisitions in the app.
 
 ## School Projects
 
@@ -58,6 +58,12 @@ ShowPostNavLinks: false
 - **[ytcut](https://github.com/khoryz666/ytcut)**: Rust terminal player that saves, trims and plays YouTube audio on Linux and Windows.
 - **[Waypoint](https://github.com/khoryz666/waypoint)**: Kotlin Android goal tracker with DeepSeek that keeps all data on the phone.
 - **[nixos-config](https://github.com/khoryz666/nixos-config)**: whole desktop in one Nix flake, restored with two install commands.
+
+## Honours and Awards
+
+- **AWS Cendekiawan Hackathon 2026**: 18th with [Noah's Ark](https://github.com/zishaan1911/Noah-Ark), AI relief drones. Built its SOS app and AWS deploy.
+- **MUBA Blockchain Hackathon 2026**: Honourable Mention with [GasX](https://github.com/zishaan1911/GASX). Fixed frontend bugs and set up Docker.
+- **Top Coders 2026**: represented UTAR in a competitive programming contest.
 
 ## Education
 

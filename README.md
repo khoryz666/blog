@@ -25,6 +25,7 @@ hugo server -D   # http://localhost:1313, drafts included, reloads on save
 | Top menu | `[[menus.main]]` in `hugo.toml` |
 | Default meta description | `description` under `[params]` in `hugo.toml` |
 | About, Friends, Resources pages | `content/<name>/index.md` |
+| Resume (its *Download PDF* button prints the page, so the PDF always matches) | `content/resume/index.md`; `### Title *Date*` puts the date on the right |
 | Example posts (delete them) | `content/posts/` |
 | Favicon | `static/favicon.svg`, `static/favicon-16x16.png`, `static/favicon-32x32.png`, `static/apple-touch-icon.png` |
 | Social preview image | `static/og-cover.png` (1200 × 630) |
@@ -145,7 +146,7 @@ In a fork, enable workflows once under the *Actions* tab. GitHub keeps them disa
 ```
 content/          ← everything you write
 ├── posts/<slug>/index.md
-├── about/ friends/ resources/
+├── about/ friends/ resume/ resources/
 ├── archives.md   ← the Archive page (no body)
 └── search.md     ← the Search page (no body)
 templates/        ← Obsidian templates for posts and pages

@@ -1,0 +1,33 @@
+/* Resume page (content/resume/): the button partial marks the article. */
+.post-single:has(.resume-pdf) { display: flex; flex-direction: column; }
+.post-single:has(.resume-pdf) .post-header { order: -2; margin-bottom: 4px; }
+.resume-pdf { order: -1; text-align: center; margin-bottom: 24px; }
+.resume-pdf button {
+  padding: 6px 16px; border-radius: var(--radius);
+  background: var(--tertiary); color: var(--primary); cursor: pointer;
+}
+.resume-pdf button:hover { background: var(--border); }
+
+.post-single:has(.resume-pdf) .post-title { text-align: center; font-weight: 400; }
+.post-single:has(.resume-pdf) .post-content > p:first-child { text-align: center; }
+.post-single:has(.resume-pdf) .post-content p { margin-bottom: 4px; }
+.post-single:has(.resume-pdf) .post-content h2 {
+  text-transform: uppercase; font-weight: 400; font-size: 1.1rem;
+  color: var(--secondary); margin: 24px 0 12px;
+}
+.post-single:has(.resume-pdf) .post-content h3 { font-size: 1rem; margin: 12px 0 4px; }
+/* "### Title *Date*" puts the date on the right. */
+.post-single:has(.resume-pdf) .post-content h3 em { float: right; font-weight: 400; }
+.post-single:has(.resume-pdf) .post-content ul { margin-bottom: 4px; }
+.post-single:has(.resume-pdf) .post-content li { margin-bottom: 2px; }
+
+@media print {
+  @page { margin: 15mm; }
+  .header, .footer, .top-link, .resume-pdf, .post-footer, .anchor { display: none !important; }
+  body, .main { background: #fff !important; color: #000 !important; padding: 0; max-width: none; }
+  .post-single:has(.resume-pdf) .post-title,
+  .post-single:has(.resume-pdf) .post-content { color: #000; font-size: 11pt; }
+  .post-single:has(.resume-pdf) .post-title { font-size: 20pt; }
+  .post-single:has(.resume-pdf) .post-content h2 { color: #444; break-after: avoid; }
+  .post-single:has(.resume-pdf) .post-content h3 { break-after: avoid; }
+}

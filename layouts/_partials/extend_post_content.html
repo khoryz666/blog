@@ -1,0 +1,4 @@
+{{- /* The resume's PDF is the browser's "Save as PDF" of this page, so it always matches the Markdown. */ -}}
+{{- if eq .Type "resume" }}
+<p class="resume-pdf"><button type="button" onclick="window.print()">Download PDF</button></p>
+{{- end }}

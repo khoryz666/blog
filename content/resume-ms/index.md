@@ -12,11 +12,11 @@ ShowPostNavLinks: false
 
 ## Kemahiran Teknikal
 
-**Bahasa Pengaturcaraan:** Python, Rust, TypeScript, JavaScript, Kotlin, Bash, SQL
+**Bahasa Pengaturcaraan:** TypeScript, JavaScript, SQL, Python, Rust, Kotlin, Bash
 
-**Frontend:** React, Tailwind CSS, Vite, HTML, CSS
+**Frontend:** React, TanStack Query, React Router, Tailwind CSS, Radix UI, Vite, PWA
 
-**Backend & Data:** Node.js, npm, PostgreSQL, Supabase
+**Backend & Data:** PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), Node.js, npm
 
 **Awan:** Cloudflare, AWS
 
@@ -36,26 +36,25 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Jurutera Perisian (Pekerja Bebas) *Mac 2026 - Kini*
 
-- Halaman projek dalam sistem pengekosan fabrikasi paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) mengambil masa 5 saat untuk dimuatkan. Mengurangkan masa muat kepada 0.8 saat, lebih 6 kali ganda lebih pantas, dengan melaksanakan kueri halaman secara selari.
-- Mengurangkan kependaman simpanan projek sebanyak 60% dengan menghapuskan penulisan pangkalan data yang berlebihan.
-- Permohonan pembelian dikendalikan di luar sistem. Mereka bentuk dan menyiapkan modul permohonan pembelian dengan kawalan akses dan eksport Excel, membawa aliran kerja perolehan ke dalam aplikasi.
+- Membangunkan ciri dalam sistem pengekosan fabrikasi paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)), aplikasi React, TypeScript dan Supabase untuk pereka, pembeli, pentadbir dan penjaga stor. Menulis 783 daripada 1,486 commit.
+- Menghantar versi 5.0 yang menambah lejar stok, tempahan paip dan pengeluaran paip. Memperluas pelan pemotongan knapsack dalam Supabase Edge Function supaya menggunakan paip stok dahulu, dan membahagikan pelan besar kepada kelompok supaya setiap satu kekal di bawah had CPU edge.
+- Halaman projek mengambil masa 5 saat untuk dimuatkan. Mengurangkannya kepada 0.8 saat dengan memuatkan projek, sub-projek dan data rujukan secara selari. Mengurangkan kependaman simpanan sebanyak 60% dengan menghapuskan penulisan pangkalan data yang berlebihan, dan menjadikan semakan row-level security berjalan sekali setiap kueri, bukan sekali setiap baris.
+- Menguatkuasakan akses setiap peranan dalam PostgreSQL, bukan dalam UI. Row-level security memastikan draf projek kekal peribadi dan margin kos hanya dilihat oleh penyemak, log masuk hanya melalui jemputan, dan 25 suite ujian SQL menyemak peraturan stok, pengekosan dan akses.
+- Membawa permohonan pembelian ke dalam sistem dengan kawalan akses dan eksport Excel, dan menjadikan aplikasi sebuah PWA boleh dipasang dengan notis luar talian dan gesaan kemas kini.
 
 ## Projek
 
 ### [QorFinder: Carian Semantik Luar Talian untuk Dokumen Undang-Undang](https://github.com/khoryz666/qorfinder)
 
-- Carian kata kunci gagal menemui klausa kontrak yang ditulis dengan perkataan berbeza. Membangunkan enjin carian AI dalam Rust yang mencari klausa mengikut makna, mencapai kualiti susunan hasil hampir 4 kali ganda berbanding carian kata kunci pada kueri parafrasa (nDCG@10 0.39 berbanding 0.10 untuk BM25) dengan model all-MiniLM-L6-v2 yang ditala halus.
-- Firma guaman tidak boleh menghantar dokumen klien ke awan. Merekayasa sistem untuk berjalan sepenuhnya luar talian pada komputer riba biasa, mengindeks fail PDF, Word dan teks serta mencari 37,626 petikan dalam 32 milisaat pada CPU.
+- Membina enjin carian dalam Rust dengan UI React dan TypeScript yang dihidangkan pada localhost, dengan setiap panggilan API memerlukan token sesi. Ia mencari klausa kontrak mengikut makna, dengan kualiti susunan hasil hampir 4 kali ganda carian kata kunci pada kueri parafrasa, dan mencari 37,626 petikan dalam 32 ms pada CPU komputer riba.
 
 ### [Waypoint: Penjejakan Matlamat Berbantukan AI untuk Android](https://github.com/khoryz666/waypoint)
 
-- Membangunkan aplikasi Android yang menjejak matlamat, masa fokus, perbelanjaan dan tidur daripada catatan bahasa semula jadi, menggunakan API DeepSeek untuk merangka pelan dan menjana ulasan kemajuan mingguan.
-- Kebanyakan aplikasi matlamat menyimpan data peribadi di pelayan pihak ketiga. Semua data kekal dalam peranti, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri, dan fungsi teras berfungsi tanpa AI.
+- Membangunkan aplikasi Android yang menjejak matlamat, masa fokus, perbelanjaan dan tidur daripada catatan bahasa semula jadi, menggunakan API DeepSeek untuk merangka pelan dan ulasan mingguan. Semua data kekal dalam peranti, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri.
 
 ### [nixos-config: Persekitaran Desktop Boleh Dihasilkan Semula](https://github.com/khoryz666/nixos-config)
 
-- Persediaan stesen kerja secara manual adalah lambat dan mudah tersilap. Mentakrifkan persekitaran desktop lengkap dalam satu Nix flake, merangkumi log masuk, aplikasi, tetapan, input bahasa Cina dan pengesahan cap jari, di atas pemasangan NixOS minimum.
-- Memulihkan sistem yang sama pada perkakasan baharu dengan dua arahan pemasangan dan persediaan berpandu yang ringkas.
+- Mentakrifkan persekitaran desktop lengkap dalam satu Nix flake, merangkumi log masuk, aplikasi, tetapan, input bahasa Cina dan pengesahan cap jari. Ia memulihkan sistem yang sama pada perkakasan baharu dengan dua arahan pemasangan.
 
 ## Anugerah dan Penghargaan
 

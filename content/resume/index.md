@@ -12,11 +12,11 @@ ShowPostNavLinks: false
 
 ## Technical Skills
 
-**Languages:** Python, Rust, TypeScript, JavaScript, Kotlin, Bash, SQL
+**Languages:** TypeScript, JavaScript, SQL, Python, Rust, Kotlin, Bash
 
-**Frontend:** React, Tailwind CSS, Vite, HTML, CSS
+**Frontend:** React, TanStack Query, React Router, Tailwind CSS, Radix UI, Vite, PWA
 
-**Backend & Data:** Node.js, npm, PostgreSQL, Supabase
+**Backend & Data:** PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), Node.js, npm
 
 **Cloud:** Cloudflare, AWS
 
@@ -36,26 +36,25 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
-- Project pages in the company's in-house pipe fabrication costing system ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5 seconds to load. Reduced load time to 0.8 seconds, over 6x faster, by parallelising page queries.
-- Reduced project save latency by 60% by eliminating redundant database writes.
-- Purchase requisitions were handled outside the system. Designed and delivered a requisition module with access control and Excel export, bringing the purchasing workflow into the application.
+- Developed features across the company's in-house pipe fabrication costing system ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)), a React, TypeScript and Supabase app for designers, purchasers, admins and storekeepers. Wrote 783 of its 1,486 commits.
+- Shipped version 5.0, which added a stock ledger, pipe reservations and issuing. Extended the knapsack cutting plan in a Supabase Edge Function to use stock pipes first, and split large plans into batches so each stays under the edge CPU limit.
+- Project pages took 5 seconds to load. Cut this to 0.8 seconds by loading a project, its sub-projects and reference data in parallel. Reduced save latency by 60% by removing redundant database writes, and made row-level security checks run once per query instead of once per row.
+- Enforced each role's access in PostgreSQL rather than in the UI. Row-level security keeps draft projects private and cost margins visible only to reviewers, logins are invite-only, and 25 SQL test suites check stock, costing and access rules.
+- Brought purchase requisitions into the system with access control and Excel export, and made the app an installable PWA with an offline notice and update prompt.
 
 ## Projects
 
 ### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder)
 
-- Keyword search fails to find contract clauses phrased in different words. Developed an AI search engine in Rust that retrieves clauses by meaning, achieving nearly 4x the ranking quality of keyword search on paraphrased queries (nDCG@10 0.39 vs 0.10 for BM25) with a fine-tuned all-MiniLM-L6-v2 model.
-- Law firms cannot send client documents to the cloud. Engineered the system to run entirely offline on a standard laptop, indexing PDF, Word and text files and searching 37,626 passages in 32 ms on the CPU.
+- Built a Rust search engine with a React and TypeScript UI served on localhost, where every API call needs a per-session token. It finds contract clauses by meaning, at nearly 4x the ranking quality of keyword search on paraphrased queries, and searches 37,626 passages in 32 ms on a laptop CPU.
 
 ### [Waypoint: AI-Assisted Goal Tracking for Android](https://github.com/khoryz666/waypoint)
 
-- Developed an Android app that tracks goals, focus time, spending and sleep from natural-language entries, using the DeepSeek API to draft plans and generate weekly progress reviews.
-- Most goal apps store personal data on third-party servers. Kept all data on the device, with optional encrypted backup to the user's own Google Drive, and core features work without AI.
+- Developed an Android app that tracks goals, focus time, spending and sleep from natural-language entries, using the DeepSeek API to draft plans and weekly reviews. All data stays on the device, with optional encrypted backup to the user's own Google Drive.
 
 ### [nixos-config: Reproducible Desktop Environment](https://github.com/khoryz666/nixos-config)
 
-- Manual workstation setup is slow and error-prone. Declared a complete desktop environment in a single Nix flake, covering login, applications, settings, Chinese input and fingerprint authentication, on top of a minimal NixOS install.
-- Restores an identical system on new hardware with two install commands and a short guided setup.
+- Declared a complete desktop environment in a single Nix flake, covering login, applications, settings, Chinese input and fingerprint authentication. It restores an identical system on new hardware with two install commands.
 
 ## Honours and Awards
 

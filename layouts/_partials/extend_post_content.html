@@ -7,8 +7,10 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
     </summary>
     <nav aria-label="Resume language">
-      {{- range slice (slice "resume/" "English") (slice "resume-ms/" "Bahasa Melayu") (slice "resume-zh/" "中文") }}
-      {{- $url := index . 0 | relURL }}
+      {{- /* Stay on the same variant (web or systems) when switching language. */}}
+      {{- $base := cond (hasPrefix $here ("resume-systems" | relURL)) "resume-systems" "resume" }}
+      {{- range slice (slice "/" "English") (slice "-ms/" "Bahasa Melayu") (slice "-zh/" "中文") }}
+      {{- $url := print $base (index . 0) | relURL }}
       <a href="{{ $url }}"{{ if eq $url $here }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
       {{- end }}
     </nav>

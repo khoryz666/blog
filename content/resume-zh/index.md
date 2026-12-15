@@ -12,11 +12,11 @@ ShowPostNavLinks: false
 
 ## 专业技能
 
-**编程语言：** Python, Rust, TypeScript, JavaScript, Kotlin, Bash, SQL
+**编程语言：** TypeScript, JavaScript, SQL, Python, Rust, Kotlin, Bash
 
-**前端：** React, Tailwind CSS, Vite, HTML, CSS
+**前端：** React, TanStack Query, React Router, Tailwind CSS, Radix UI, Vite, PWA
 
-**后端与数据：** Node.js, npm, PostgreSQL, Supabase
+**后端与数据：** PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), Node.js, npm
 
 **云服务：** Cloudflare, AWS
 
@@ -36,26 +36,25 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | 软件工程师（自由职业） *2026 年 3 月至今*
 
-- 公司内部管道加工成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）的项目页面加载需 5 秒。通过并行执行页面查询，将加载时间缩短至 0.8 秒，速度提升 6 倍以上。
-- 通过消除冗余的数据库写入，将项目保存延迟降低 60%。
-- 请购流程原本在系统外处理。设计并交付带权限控制和 Excel 导出功能的请购模块，将采购流程纳入系统。
+- 参与开发公司内部的管道加工成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）。该系统基于 React、TypeScript 和 Supabase，供设计、采购、管理员和仓管人员使用。贡献了全部 1,486 次提交中的 783 次。
+- 交付 5.0 版本，新增库存台账、管材预留和出库功能。扩展 Supabase Edge Function 中的背包切割算法，使其优先使用库存管材，并将大型方案拆分为批次，确保每批不超过边缘函数的 CPU 限制。
+- 项目页面原需 5 秒加载。通过并行加载项目、子项目和基础数据，将加载时间缩短至 0.8 秒。通过消除冗余的数据库写入，将保存延迟降低 60%，并使行级安全检查从每行执行一次改为每次查询只执行一次。
+- 在 PostgreSQL 层而非界面层实施各角色的访问控制。行级安全策略确保草稿项目保持私密、成本利润率仅对审核人员可见，登录仅限受邀用户，并用 25 套 SQL 测试检验库存、成本和访问规则。
+- 将请购流程纳入系统，提供权限控制和 Excel 导出，并将应用做成可安装的 PWA，提供离线提示和更新提示。
 
 ## 项目
 
 ### [QorFinder：法律文档离线语义搜索](https://github.com/khoryz666/qorfinder)
 
-- 关键词搜索无法找到措辞不同的合同条款。使用 Rust 开发按语义检索条款的 AI 搜索引擎，基于微调的 all-MiniLM-L6-v2 模型，在改写查询上的排序质量接近关键词搜索的 4 倍（nDCG@10 0.39 对 BM25 的 0.10）。
-- 律所不能将客户文件上传至云端。系统可在普通笔记本电脑上完全离线运行，支持索引 PDF、Word 和文本文件，在 CPU 上检索 37,626 个段落仅需 32 毫秒。
+- 用 Rust 构建搜索引擎，配合 React 和 TypeScript 界面，通过 localhost 提供服务，每次 API 调用都需要会话令牌。系统按语义检索合同条款，在改写查询上的排序质量接近关键词搜索的 4 倍，在笔记本电脑 CPU 上检索 37,626 个段落仅需 32 毫秒。
 
 ### [Waypoint：AI 辅助的 Android 目标追踪应用](https://github.com/khoryz666/waypoint)
 
-- 开发 Android 应用，通过自然语言记录追踪目标、专注时间、开支和睡眠，并调用 DeepSeek API 起草计划、生成每周进度回顾。
-- 多数目标类应用将个人数据存储在第三方服务器上。本应用所有数据均保存在设备本地，可选加密备份至用户自己的 Google Drive，核心功能无需 AI 亦可使用。
+- 开发 Android 应用，通过自然语言记录追踪目标、专注时间、开支和睡眠，并调用 DeepSeek API 起草计划、生成每周回顾。所有数据保存在设备本地，可选加密备份到用户自己的 Google Drive。
 
 ### [nixos-config：可复现的桌面环境](https://github.com/khoryz666/nixos-config)
 
-- 手动配置工作站耗时且容易出错。在最小化 NixOS 安装之上，用单个 Nix flake 声明完整桌面环境，涵盖登录、应用、设置、中文输入和指纹认证。
-- 在新硬件上只需两条安装命令和简短的引导设置，即可还原完全相同的系统。
+- 用单个 Nix flake 声明完整桌面环境，涵盖登录、应用、设置、中文输入和指纹认证。在新硬件上只需两条安装命令即可还原完全相同的系统。
 
 ## 荣誉奖项
 

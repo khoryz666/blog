@@ -28,40 +28,28 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
-- **Situation:** Kyodo Engineering costs pipe fabrication projects and plans pipe cuts in an in-house React, TypeScript and Supabase app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)). Pages were slow to load and save, and purchasers could not raise requisitions.
-- **Task:** Speed up the app and add the missing purchasing step.
-- **Action:** Ran page queries in parallel, removed redundant database writes, and built a requisition module with access control and Excel export.
-- **Result:** Load time fell from about 5s to 0.8s, save latency fell by 60%, and purchasers now raise requisitions in the app.
+- Project pages in the in-house pipe costing app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5s to load; made them over 6x faster (0.8s) by running page queries in parallel.
+- Saving a project lagged; cut save latency by 60% by removing redundant database writes.
+- Purchasers had to raise requisitions outside the app; they now raise them in-app through a requisition module I built with access control and Excel export.
 
 ## School Projects
 
 ### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder) *Final Year Project*
 
-- **Situation:** Keyword search misses reworded contract clauses, and law firms cannot send client files to the cloud.
-- **Task:** Build semantic search that runs offline on an ordinary laptop.
-- **Action:** Built a Rust search engine that runs a fine-tuned all-MiniLM-L6-v2 on the CPU.
-- **Result:** Scored nDCG@10 0.39 against 0.10 for BM25 on paraphrased queries. Searches 37,626 chunks in 32 ms.
+- Keyword search misses reworded contract clauses; beat BM25 nearly 4x on paraphrased queries (nDCG@10 0.39 vs 0.10) with a fine-tuned all-MiniLM-L6-v2.
+- Law firms cannot send client files to the cloud; searches 37,626 chunks in 32 ms fully offline on an ordinary laptop by running the model on the CPU in a Rust search engine.
 
 ### [Traffic Sign Recognition](https://github.com/khoryz666/traffic-sign-recognition)
 
-- **Situation:** Course assignment on recognising Chinese traffic signs.
-- **Task:** Recognise signs without deep learning.
-- **Action:** Segmented signs by colour and shape, extracted HOG and HSV features, then compared four classifiers.
-- **Result:** 98.98% test accuracy and 100% on 84 blind images.
+- Recognising Chinese traffic signs without deep learning; reached 98.98% test accuracy and 100% on 84 blind images by segmenting signs by colour and shape, extracting HOG and HSV features, and comparing four classifiers.
 
 ### [Godot DQN Agent](https://github.com/khoryz666/godot-dqn-agent)
 
-- **Situation:** Course assignment with a custom 2D platformer built in Godot 4.
-- **Task:** Train an agent to play the game.
-- **Action:** Wrote a PyTorch DQN that trains against live Godot instances, with three hyperparameter searches in parallel.
-- **Result:** The pipeline keeps the best-scoring model and configuration from each search.
+- A custom Godot 4 platformer needed an agent to play it; ran three hyperparameter searches at once, keeping the best model from each, by training a PyTorch DQN against live Godot instances.
 
 ### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
 
-- **Situation:** Course assignment for a multi-page community website.
-- **Task:** Build a multi-page frontend for a tech club.
-- **Action:** Built the pages with HTML, CSS, JavaScript, Bootstrap and jQuery.
-- **Result:** A static site with event and workshop pages and a light and dark theme.
+- A tech club needed a website; shipped a multi-page static site with event and workshop pages and a light and dark theme, built with HTML, CSS, JavaScript, Bootstrap and jQuery.
 
 ## Hobby Projects
 

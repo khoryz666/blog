@@ -1,7 +1,30 @@
 {{- /* The resume's PDF is the browser's "Save as PDF" of this page, so it always matches the Markdown. */ -}}
 {{- if eq .Type "resume" }}
-<p class="resume-pdf">
-  <a href="{{ "resume/" | relURL }}">English</a> · <a href="{{ "resume-ms/" | relURL }}">Bahasa Melayu</a> · <a href="{{ "resume-zh/" | relURL }}">中文</a><br>
-  <button type="button" onclick="window.print()">Download PDF</button>
-</p>
+{{- $here := .RelPermalink }}
+<div class="resume-pdf">
+  <nav class="resume-lang" aria-label="Resume language">
+    {{- range slice (slice "resume/" "English") (slice "resume-ms/" "Melayu") (slice "resume-zh/" "中文") }}
+    {{- $url := index . 0 | relURL }}
+    <a href="{{ $url }}"{{ if eq $url $here }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
+    {{- end }}
+  </nav>
+  <button type="button" onclick="window.print()">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+    Download PDF
+  </button>
+</div>
+{{- end }}
+{{- if eq .Type "resume" }}
+<script>
+  // Keep the achievements line on one line: measure its width in em once, then size it in
+  // container units so it rescales on resize and in print without more script.
+  document.fonts.ready.then(() => {
+    const p = document.querySelector('.post-content > p:first-child');
+    p.style.whiteSpace = 'nowrap'; // before measuring, or a wrapped line reads as the container's width
+    const r = document.createRange();
+    r.selectNodeContents(p);
+    const em = r.getBoundingClientRect().width / parseFloat(getComputedStyle(p).fontSize);
+    p.style.fontSize = `min(1em, ${(98 / em).toFixed(3)}cqi)`;
+  });
+</script>
 {{- end }}

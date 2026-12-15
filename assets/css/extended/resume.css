@@ -1,23 +1,23 @@
 /* Resume page (content/resume/): the button partial marks the article. */
 .post-single:has(.resume-pdf) { display: flex; flex-direction: column; }
-.post-single:has(.resume-pdf) .post-header { order: -2; margin-bottom: 4px; }
-/* Language switch and PDF button share one compact row under the name. */
-.resume-pdf {
-  order: -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-  gap: 10px; margin-bottom: 28px; font-size: 14px; line-height: 1.4;
+.post-single:has(.resume-pdf) .post-header { order: -2; margin-bottom: 28px; }
+/* Language menu and PDF button: two icon buttons at the top left, above the name. */
+.resume-pdf { order: -3; display: flex; gap: 8px; font-size: 14px; line-height: 1.4; }
+.resume-pdf summary, .resume-pdf button {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px;
+  border: 1px solid var(--tertiary); background: none; color: var(--secondary); cursor: pointer; list-style: none;
 }
-.resume-lang {
-  display: inline-flex; padding: 3px; border-radius: 999px;
-  background: var(--code-bg); border: 1px solid var(--border);
+.resume-pdf summary::-webkit-details-marker { display: none; }
+.resume-pdf summary:hover, .resume-pdf button:hover, .resume-lang[open] summary { background: var(--code-bg); color: var(--primary); }
+.resume-lang { position: relative; }
+.resume-lang nav {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; display: flex; flex-direction: column;
+  min-width: 150px; padding: 4px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--entry); box-shadow: 0 6px 20px rgb(0 0 0 / .15);
 }
-.resume-lang a { padding: 4px 12px; border-radius: 999px; color: var(--secondary); text-decoration: none; }
-.resume-lang a:hover { color: var(--primary); }
-.resume-lang a[aria-current] { background: var(--theme); color: var(--primary); box-shadow: 0 1px 2px rgb(0 0 0 / .15); }
-.resume-pdf button {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-  border: 1px solid var(--tertiary); background: none; color: var(--primary); font: inherit; cursor: pointer;
-}
-.resume-pdf button:hover { background: var(--code-bg); }
+.resume-lang a { padding: 6px 10px; border-radius: 6px; color: var(--secondary); text-decoration: none; }
+.resume-lang a:hover { background: var(--code-bg); color: var(--primary); }
+.resume-lang a[aria-current] { color: var(--primary); font-weight: 500; }
 
 .post-single:has(.resume-pdf) .post-title { text-align: center; justify-content: center; font-weight: 400; }
 .post-single:has(.resume-pdf) .post-content > p:nth-child(-n+2) { text-align: center; } /* achievements line, then contacts */

@@ -88,5 +88,5 @@ enableRobotsTXT = true
     weight = 40
   [[menus.main]]
     name = "Resume"
-    pageRef = "/resume"
+    pageRef = "/resumes"
     weight = 50

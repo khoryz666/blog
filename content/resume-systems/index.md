@@ -28,9 +28,9 @@ ShowPostNavLinks: false
 
 ## Education
 
-**Universiti Tunku Abdul Rahman** | CGPA 3.95/4.0 | *B.S. Computer Science | Expected December 2027*
+**Universiti Tunku Abdul Rahman** | CGPA 3.95/4.0 | *B.S. Computer Science* | *Expected December 2027*
 
-**SMJK Jit Sin** | *SPM 10A | Science Stream | February 2022*
+**SMJK Jit Sin** | *SPM 10A* | *Science Stream* | *February 2022*
 
 ## Projects
 

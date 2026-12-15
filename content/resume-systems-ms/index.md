@@ -28,9 +28,9 @@ ShowPostNavLinks: false
 
 ## Pendidikan
 
-**Universiti Tunku Abdul Rahman** | PNGK 3.95/4.0 | *Sarjana Muda Sains Komputer | Dijangka tamat pada Disember 2027*
+**Universiti Tunku Abdul Rahman** | PNGK 3.95/4.0 | *Sarjana Muda Sains Komputer* | *Dijangka tamat pada Disember 2027*
 
-**SMJK Jit Sin** | *SPM 10A | Aliran Sains | Februari 2022*
+**SMJK Jit Sin** | *SPM 10A* | *Aliran Sains* | *Februari 2022*
 
 ## Projek
 

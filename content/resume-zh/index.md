@@ -28,9 +28,9 @@ ShowPostNavLinks: false
 
 ## 教育背景
 
-**拉曼大学 (Universiti Tunku Abdul Rahman)** | CGPA 3.95/4.0 | *计算机科学学士 | 预计 2027 年 12 月毕业*
+**拉曼大学 (Universiti Tunku Abdul Rahman)** | CGPA 3.95/4.0 | *计算机科学学士* | *预计 2027 年 12 月毕业*
 
-**日新国民型中学 (SMJK Jit Sin)** | *SPM 10A | 理科 | 2022 年 2 月*
+**日新国民型中学 (SMJK Jit Sin)** | *SPM 10A* | *理科* | *2022 年 2 月*
 
 ## 工作经历
 

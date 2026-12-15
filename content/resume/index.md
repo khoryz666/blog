@@ -6,7 +6,7 @@ hideMeta: true
 ShowPostNavLinks: false
 ---
 
-**President's List ×5 · Dean's List · AWS Hackathon 18th · MUBA Hackathon Honourable Mention · Top Coders 2026**
+President's List ×5 · Dean's List · #45 GitHub Committer, Malaysia · Hackathons: AWS 18th, MUBA Hon. Mention · Top Coders
 
 [khoryz666@gmail.com](mailto:khoryz666@gmail.com) · [github](https://github.com/khoryz666) · [linkedin](https://www.linkedin.com/in/khoryuzhuang/) · [blog](https://hongyeblog.pages.dev)
 

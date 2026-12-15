@@ -36,26 +36,26 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Jurutera Perisian (Pekerja Bebas) *Mac 2026 - Kini*
 
-- Halaman projek dalam aplikasi yang digunakan Kyodo Engineering untuk menetapkan harga kerja fabrikasi paip ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) mengambil masa 5 saat untuk dibuka. Saya mempercepatkannya lebih 6 kali ganda, kepada 0.8 saat, dengan memuatkan data halaman secara selari.
-- Proses menyimpan projek juga lambat. Saya memendekkan masa simpanan sebanyak 60% dengan membuang penulisan pangkalan data yang berlebihan.
-- Pegawai perolehan terpaksa mengemukakan permohonan pembelian di luar aplikasi. Saya membina modul permohonan dengan kawalan akses dan eksport Excel, jadi kini mereka boleh mengemukakan dan mengeksportnya dalam aplikasi.
+- Halaman projek dalam sistem pengekosan fabrikasi paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) mengambil masa 5 saat untuk dimuatkan. Mengurangkan masa muat kepada 0.8 saat, lebih 6 kali ganda lebih pantas, dengan melaksanakan kueri halaman secara selari.
+- Mengurangkan kependaman simpanan projek sebanyak 60% dengan menghapuskan penulisan pangkalan data yang berlebihan.
+- Permohonan pembelian dikendalikan di luar sistem. Mereka bentuk dan menyiapkan modul permohonan pembelian dengan kawalan akses dan eksport Excel, membawa aliran kerja perolehan ke dalam aplikasi.
 
 ## Projek
 
-### [QorFinder: Carian AI Peribadi untuk Dokumen Undang-Undang](https://github.com/khoryz666/qorfinder)
+### [QorFinder: Carian Semantik Luar Talian untuk Dokumen Undang-Undang](https://github.com/khoryz666/qorfinder)
 
-- Carian kata kunci tidak menemui klausa kontrak yang ditulis dengan perkataan berbeza. Saya membina carian AI yang mencari klausa mengikut makna dan menyusun hasil hampir 4 kali ganda lebih baik daripada carian kata kunci pada soalan yang ditulis semula (nDCG@10 0.39 berbanding 0.10 untuk BM25), menggunakan model all-MiniLM-L6-v2 yang ditala halus.
-- Firma guaman tidak boleh memuat naik fail klien ke awan. QorFinder berjalan sepenuhnya luar talian pada komputer riba biasa, membaca fail PDF, Word dan teks, serta mencari 37,626 petikan dalam 32 milisaat, lebih pantas daripada kelipan mata. Enjin Rust menjalankan model pada CPU.
+- Carian kata kunci gagal menemui klausa kontrak yang ditulis dengan perkataan berbeza. Membangunkan enjin carian AI dalam Rust yang mencari klausa mengikut makna, mencapai kualiti susunan hasil hampir 4 kali ganda berbanding carian kata kunci pada kueri parafrasa (nDCG@10 0.39 berbanding 0.10 untuk BM25) dengan model all-MiniLM-L6-v2 yang ditala halus.
+- Firma guaman tidak boleh menghantar dokumen klien ke awan. Merekayasa sistem untuk berjalan sepenuhnya luar talian pada komputer riba biasa, mengindeks fail PDF, Word dan teks serta mencari 37,626 petikan dalam 32 milisaat pada CPU.
 
-### [Waypoint: Jurulatih Matlamat AI untuk Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: Penjejakan Matlamat Berbantukan AI untuk Android](https://github.com/khoryz666/waypoint)
 
-- Aplikasi matlamat lazimnya menyimpan rancangan anda di pelayan pihak lain. Saya membina aplikasi Android yang menjejak matlamat, masa fokus, wang dan tidur daripada catatan bahasa biasa, dengan AI DeepSeek yang merangka pelan dan menulis ulasan mingguan.
-- Semua data kekal dalam telefon, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri. Aplikasi ini masih berfungsi tanpa AI.
+- Membangunkan aplikasi Android yang menjejak matlamat, masa fokus, perbelanjaan dan tidur daripada catatan bahasa semula jadi, menggunakan API DeepSeek untuk merangka pelan dan menjana ulasan kemajuan mingguan.
+- Kebanyakan aplikasi matlamat menyimpan data peribadi di pelayan pihak ketiga. Semua data kekal dalam peranti, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri, dan fungsi teras berfungsi tanpa AI.
 
-### [nixos-config: Seluruh Desktop dalam Dua Arahan](https://github.com/khoryz666/nixos-config)
+### [nixos-config: Persekitaran Desktop Boleh Dihasilkan Semula](https://github.com/khoryz666/nixos-config)
 
-- Menyediakan komputer baharu secara manual adalah lambat dan mudah tersilap. Saya menukar pemasangan NixOS kosong, yang hanya membuka konsol teks, kepada desktop lengkap dengan skrin log masuk, aplikasi, tetapan, input bahasa Cina dan buka kunci cap jari, semuanya ditakrifkan dalam satu Nix flake.
-- Komputer baharu mendapat semula sistem yang sama dengan dua arahan pemasangan dan dialog persediaan yang ringkas.
+- Persediaan stesen kerja secara manual adalah lambat dan mudah tersilap. Mentakrifkan persekitaran desktop lengkap dalam satu Nix flake, merangkumi log masuk, aplikasi, tetapan, input bahasa Cina dan pengesahan cap jari, di atas pemasangan NixOS minimum.
+- Memulihkan sistem yang sama pada perkakasan baharu dengan dua arahan pemasangan dan persediaan berpandu yang ringkas.
 
 ## Anugerah dan Penghargaan
 

@@ -36,26 +36,26 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
-- Project pages in the app Kyodo Engineering uses to price pipe fabrication jobs ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5 seconds to open. Made them over 6x faster, down to 0.8 seconds, by loading page data in parallel.
-- Saving a project lagged. Cut save time by 60% by removing redundant database writes.
-- Purchasers had to raise purchase requests outside the app. Built a requisition module with access control and Excel export, so they now raise and export them in the app.
+- Project pages in the company's in-house pipe fabrication costing system ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5 seconds to load. Reduced load time to 0.8 seconds, over 6x faster, by parallelising page queries.
+- Reduced project save latency by 60% by eliminating redundant database writes.
+- Purchase requisitions were handled outside the system. Designed and delivered a requisition module with access control and Excel export, bringing the purchasing workflow into the application.
 
 ## Projects
 
-### [QorFinder: Private AI Search for Legal Documents](https://github.com/khoryz666/qorfinder)
+### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder)
 
-- Keyword search misses a contract clause when it is worded differently. Built an AI search that finds clauses by meaning and ranks results nearly 4x better than keyword search on reworded questions (nDCG@10 0.39 vs 0.10 for BM25), using a fine-tuned all-MiniLM-L6-v2 model.
-- Law firms cannot upload client files to the cloud. QorFinder runs fully offline on an ordinary laptop, reads PDF, Word and text files, and searches 37,626 passages in 32 ms, faster than a blink. A Rust engine runs the model on the CPU.
+- Keyword search fails to find contract clauses phrased in different words. Developed an AI search engine in Rust that retrieves clauses by meaning, achieving nearly 4x the ranking quality of keyword search on paraphrased queries (nDCG@10 0.39 vs 0.10 for BM25) with a fine-tuned all-MiniLM-L6-v2 model.
+- Law firms cannot send client documents to the cloud. Engineered the system to run entirely offline on a standard laptop, indexing PDF, Word and text files and searching 37,626 passages in 32 ms on the CPU.
 
-### [Waypoint: AI Goal Coach for Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: AI-Assisted Goal Tracking for Android](https://github.com/khoryz666/waypoint)
 
-- Goal apps keep your plans on someone else's server. Built an Android app that tracks goals, focus time, money and sleep from plain-language notes, with DeepSeek AI drafting plans and writing weekly reviews.
-- All data stays on the phone, with an optional encrypted backup to the user's own Google Drive. The app still works without AI.
+- Developed an Android app that tracks goals, focus time, spending and sleep from natural-language entries, using the DeepSeek API to draft plans and generate weekly progress reviews.
+- Most goal apps store personal data on third-party servers. Kept all data on the device, with optional encrypted backup to the user's own Google Drive, and core features work without AI.
 
-### [nixos-config: A Whole Desktop in Two Commands](https://github.com/khoryz666/nixos-config)
+### [nixos-config: Reproducible Desktop Environment](https://github.com/khoryz666/nixos-config)
 
-- Setting up a new computer by hand is slow and easy to get wrong. Turned a bare NixOS install, which boots to a text console, into a full desktop with a login screen, apps, settings, Chinese input and fingerprint unlock, all declared in one Nix flake.
-- A new computer gets the same system back with two install commands and a short setup dialog.
+- Manual workstation setup is slow and error-prone. Declared a complete desktop environment in a single Nix flake, covering login, applications, settings, Chinese input and fingerprint authentication, on top of a minimal NixOS install.
+- Restores an identical system on new hardware with two install commands and a short guided setup.
 
 ## Honours and Awards
 

@@ -36,24 +36,26 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
-- Project pages in the in-house pipe costing app ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5s to load; made them over 6x faster (0.8s) by running page queries in parallel.
-- Saving a project lagged; cut save latency by 60% by removing redundant database writes.
-- Purchasers had to raise requisitions outside the app; they now raise them in-app through a requisition module I built with access control and Excel export.
+- Project pages in the app Kyodo Engineering uses to price pipe fabrication jobs ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) took 5 seconds to open. Made them over 6x faster, down to 0.8 seconds, by loading page data in parallel.
+- Saving a project lagged. Cut save time by 60% by removing redundant database writes.
+- Purchasers had to raise purchase requests outside the app. Built a requisition module with access control and Excel export, so they now raise and export them in the app.
 
 ## Projects
 
-### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder)
+### [QorFinder: Private AI Search for Legal Documents](https://github.com/khoryz666/qorfinder)
 
-- Keyword search misses reworded contract clauses; beat BM25 nearly 4x on paraphrased queries (nDCG@10 0.39 vs 0.10) with a fine-tuned all-MiniLM-L6-v2.
-- Law firms cannot send client files to the cloud; searches 37,626 chunks in 32 ms fully offline on an ordinary laptop by running the model on the CPU in a Rust search engine.
+- Keyword search misses a contract clause when it is worded differently. Built an AI search that finds clauses by meaning and ranks results nearly 4x better than keyword search on reworded questions (nDCG@10 0.39 vs 0.10 for BM25), using a fine-tuned all-MiniLM-L6-v2 model.
+- Law firms cannot upload client files to the cloud. QorFinder runs fully offline on an ordinary laptop, reads PDF, Word and text files, and searches 37,626 passages in 32 ms, faster than a blink. A Rust engine runs the model on the CPU.
 
-### [Waypoint](https://github.com/khoryz666/waypoint)
+### [Waypoint: AI Goal Coach for Android](https://github.com/khoryz666/waypoint)
 
-- Goal trackers keep your plans on someone else's server; built a Kotlin Android goal tracker with DeepSeek built in that keeps all data on the phone.
+- Goal apps keep your plans on someone else's server. Built an Android app that tracks goals, focus time, money and sleep from plain-language notes, with DeepSeek AI drafting plans and writing weekly reviews.
+- All data stays on the phone, with an optional encrypted backup to the user's own Google Drive. The app still works without AI.
 
-### [nixos-config](https://github.com/khoryz666/nixos-config)
+### [nixos-config: A Whole Desktop in Two Commands](https://github.com/khoryz666/nixos-config)
 
-- Rebuilding a desktop by hand is slow and error-prone; the whole desktop now restores with two install commands from one Nix flake.
+- Setting up a new computer by hand is slow and easy to get wrong. Turned a bare NixOS install, which boots to a text console, into a full desktop with a login screen, apps, settings, Chinese input and fingerprint unlock, all declared in one Nix flake.
+- A new computer gets the same system back with two install commands and a short setup dialog.
 
 ## Honours and Awards
 

@@ -36,24 +36,26 @@ ShowPostNavLinks: false
 
 ### KYODO ENGINEERING SDN BHD | 软件工程师（自由职业） *2026 年 3 月至今*
 
-- 公司内部管道成本核算应用（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）的项目页面原本需要 5 秒才能加载；将页面查询改为并行执行后，加载时间缩短至 0.8 秒，速度提升 6 倍以上。
-- 保存项目时存在卡顿；移除冗余的数据库写入后，保存延迟降低了 60%。
-- 采购人员原本需要在应用之外提交请购单；我开发了带权限控制和 Excel 导出功能的请购模块，现在他们可以直接在应用内提交。
+- Kyodo Engineering 用来为管道加工项目报价的应用（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）中，项目页面原本需要 5 秒才能打开。我将页面数据改为并行加载，打开时间缩短至 0.8 秒，速度提升 6 倍以上。
+- 保存项目时存在卡顿。我移除了冗余的数据库写入，保存时间缩短了 60%。
+- 采购人员原本需要在应用之外提交采购申请。我开发了带权限控制和 Excel 导出功能的请购模块，现在他们可以直接在应用内提交和导出。
 
 ## 项目
 
-### [QorFinder：法律文档离线语义搜索](https://github.com/khoryz666/qorfinder)
+### [QorFinder：保护隐私的法律文档 AI 搜索](https://github.com/khoryz666/qorfinder)
 
-- 关键词搜索容易漏掉换了一种说法的合同条款；使用微调后的 all-MiniLM-L6-v2 模型，在改写查询上的检索效果达到 BM25 的近 4 倍（nDCG@10 0.39 对 0.10）。
-- 律所不能把客户文件上传到云端；我用 Rust 编写搜索引擎，在 CPU 上运行模型，普通笔记本电脑即可完全离线检索 37,626 个文本片段，仅需 32 毫秒。
+- 合同条款换一种说法，关键词搜索就找不到。我开发了按语义查找条款的 AI 搜索，在改写过的问题上，排序效果接近关键词搜索的 4 倍（nDCG@10 0.39 对 BM25 的 0.10），使用的是微调后的 all-MiniLM-L6-v2 模型。
+- 律所不能把客户文件上传到云端。QorFinder 在普通笔记本电脑上完全离线运行，可读取 PDF、Word 和文本文件，检索 37,626 个段落只需 32 毫秒，比眨眼还快。模型由 Rust 引擎在 CPU 上运行。
 
-### [Waypoint](https://github.com/khoryz666/waypoint)
+### [Waypoint：Android 上的 AI 目标教练](https://github.com/khoryz666/waypoint)
 
-- 常见的目标追踪应用会把计划保存在第三方服务器上；我用 Kotlin 开发了一款内置 DeepSeek 的 Android 目标追踪应用，所有数据都只保存在手机本地。
+- 常见的目标应用会把你的计划保存在第三方服务器上。我开发了一款 Android 应用，用日常语言记录即可追踪目标、专注时间、开支和睡眠，并由 DeepSeek AI 起草计划、撰写每周回顾。
+- 所有数据都保存在手机本地，可选择加密备份到用户自己的 Google Drive。即使不用 AI，应用也能正常使用。
 
-### [nixos-config](https://github.com/khoryz666/nixos-config)
+### [nixos-config：两条命令还原整套桌面](https://github.com/khoryz666/nixos-config)
 
-- 手动重装和配置桌面既慢又容易出错；现在整套桌面环境都写在一个 Nix flake 里，只需两条安装命令就能恢复。
+- 手动配置一台新电脑既慢又容易出错。我把只能进入文字终端的 NixOS 基础系统，变成带登录界面、应用、设置、中文输入和指纹解锁的完整桌面，全部写在一个 Nix flake 里。
+- 新电脑只需两条安装命令和一个简短的设置向导，就能还原同一套系统。
 
 ## 荣誉奖项
 

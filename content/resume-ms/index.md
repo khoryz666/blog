@@ -47,29 +47,13 @@ ShowPostNavLinks: false
 - Carian kata kunci tidak menemui klausa kontrak yang ditulis semula; carian ini mengatasi BM25 hampir 4 kali ganda pada kueri parafrasa (nDCG@10 0.39 berbanding 0.10) menggunakan all-MiniLM-L6-v2 yang ditala halus.
 - Firma guaman tidak boleh menghantar fail klien ke awan; enjin carian Rust ini menjalankan model pada CPU dan mampu mencari 37,626 segmen teks dalam 32 milisaat sepenuhnya luar talian pada komputer riba biasa.
 
-### [Pengecaman Papan Tanda Lalu Lintas](https://github.com/khoryz666/traffic-sign-recognition)
-
-- Mengecam papan tanda lalu lintas China tanpa pembelajaran mendalam; mencapai ketepatan ujian 98.98% dan 100% pada 84 imej buta dengan membahagikan papan tanda mengikut warna dan bentuk, mengekstrak ciri HOG dan HSV, serta membandingkan empat pengelas.
-
-### [Ejen DQN Godot](https://github.com/khoryz666/godot-dqn-agent)
-
-- Permainan platform Godot 4 tersuai memerlukan ejen untuk memainkannya; saya menjalankan tiga carian hiperparameter serentak dan menyimpan model terbaik daripada setiap satu dengan melatih DQN PyTorch terhadap instans Godot yang sedang berjalan.
-
 ### [Waypoint](https://github.com/khoryz666/waypoint)
 
 - Aplikasi penjejak matlamat lazimnya menyimpan rancangan anda di pelayan pihak lain; saya membina aplikasi penjejak matlamat Android dalam Kotlin dengan DeepSeek terbina dalam, dan semua data hanya disimpan dalam telefon.
 
-### [ytcut](https://github.com/khoryz666/ytcut)
-
-- Menyimpan dan memotong audio YouTube memerlukan beberapa alat berasingan; saya membina pemain terminal Rust yang boleh menyimpan, memotong dan memainkan audio di satu tempat pada Linux dan Windows.
-
 ### [nixos-config](https://github.com/khoryz666/nixos-config)
 
 - Membina semula desktop secara manual adalah lambat dan mudah tersilap; kini seluruh desktop boleh dipulihkan dengan dua arahan pemasangan daripada satu Nix flake.
-
-### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
-
-- Sebuah kelab teknologi memerlukan laman web; saya membina laman statik berbilang halaman dengan halaman acara dan bengkel serta tema cerah dan gelap menggunakan HTML, CSS, JavaScript, Bootstrap dan jQuery.
 
 ## Anugerah dan Penghargaan
 

@@ -37,7 +37,7 @@ ShowPostNavLinks: false
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
 
 - Developed features across the company's in-house pipe fabrication costing system ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)), a React, TypeScript and Supabase app for designers, purchasers, admins and storekeepers. Wrote 783 of its 1,486 commits.
-- Shipped version 5.0, which added a stock ledger, pipe reservations and issuing. Extended the knapsack cutting plan in a Supabase Edge Function to use stock pipes first, and split large plans into batches so each stays under the edge CPU limit.
+- Built the stock ledger, pipe reservations and issuing for the system's fifth iteration. Extended the knapsack cutting plan in a Supabase Edge Function to use stock pipes first, and split large plans into batches so each stays under the edge CPU limit.
 - Project pages took 5 seconds to load. Cut this to 0.8 seconds by loading a project, its sub-projects and reference data in parallel. Reduced save latency by 60% by removing redundant database writes, and made row-level security checks run once per query instead of once per row.
 - Enforced each role's access in PostgreSQL rather than in the UI. Row-level security keeps draft projects private and cost margins visible only to reviewers, logins are invite-only, and 25 SQL test suites check stock, costing and access rules.
 - Brought purchase requisitions into the system with access control and Excel export, and made the app an installable PWA with an offline notice and update prompt.

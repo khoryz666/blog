@@ -37,7 +37,7 @@ ShowPostNavLinks: false
 ### KYODO ENGINEERING SDN BHD | Jurutera Perisian (Pekerja Bebas) *Mac 2026 - Kini*
 
 - Membangunkan ciri dalam sistem pengekosan fabrikasi paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)), aplikasi React, TypeScript dan Supabase untuk pereka, pembeli, pentadbir dan penjaga stor. Menulis 783 daripada 1,486 commit.
-- Menghantar versi 5.0 yang menambah lejar stok, tempahan paip dan pengeluaran paip. Memperluas pelan pemotongan knapsack dalam Supabase Edge Function supaya menggunakan paip stok dahulu, dan membahagikan pelan besar kepada kelompok supaya setiap satu kekal di bawah had CPU edge.
+- Membina lejar stok, tempahan paip dan pengeluaran paip untuk iterasi kelima sistem. Memperluas pelan pemotongan knapsack dalam Supabase Edge Function supaya menggunakan paip stok dahulu, dan membahagikan pelan besar kepada kelompok supaya setiap satu kekal di bawah had CPU edge.
 - Halaman projek mengambil masa 5 saat untuk dimuatkan. Mengurangkannya kepada 0.8 saat dengan memuatkan projek, sub-projek dan data rujukan secara selari. Mengurangkan kependaman simpanan sebanyak 60% dengan menghapuskan penulisan pangkalan data yang berlebihan, dan menjadikan semakan row-level security berjalan sekali setiap kueri, bukan sekali setiap baris.
 - Menguatkuasakan akses setiap peranan dalam PostgreSQL, bukan dalam UI. Row-level security memastikan draf projek kekal peribadi dan margin kos hanya dilihat oleh penyemak, log masuk hanya melalui jemputan, dan 25 suite ujian SQL menyemak peraturan stok, pengekosan dan akses.
 - Membawa permohonan pembelian ke dalam sistem dengan kawalan akses dan eksport Excel, dan menjadikan aplikasi sebuah PWA boleh dipasang dengan notis luar talian dan gesaan kemas kini.

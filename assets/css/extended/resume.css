@@ -22,19 +22,26 @@
 .post-single:has(.resume-pdf) .post-content li { margin-bottom: 2px; }
 
 @media print {
-  @page { size: A4; margin: 10mm; }
+  @page { size: A4; margin: 10mm 12mm; }
+  /* PaperMod's dark theme sets these on :root; paper is always light, or headings and links print near-white. */
+  :root, :root[data-theme=dark] {
+    --theme: #fff; --entry: #fff; --primary: #111; --secondary: #444;
+    --tertiary: #ccc; --content: #111; --border: #999; color-scheme: light;
+  }
   .header, .footer, .top-link, .resume-pdf, .post-footer, .anchor { display: none !important; }
-  body, .main { background: #fff !important; color: #000 !important; padding: 0; max-width: none; }
-  .post-single:has(.resume-pdf) .post-title,
-  .post-single:has(.resume-pdf) .post-content { color: #000; font-size: 9.25pt; line-height: 1.25; } /* Inter runs wider; 9.5pt spills to a 2nd page */
-  /* Tight spacing so the STAR lists fit one A4 page. */
-  .post-single:has(.resume-pdf) .post-content li { margin-bottom: 0; }
-  .post-single:has(.resume-pdf) .post-content ul { margin: 0 0 2px; }
-  .post-single:has(.resume-pdf) .post-content h2 { margin: 4px 0 1px; }
-  .post-single:has(.resume-pdf) .post-content h3 { margin: 4px 0 0; }
-  .post-single:has(.resume-pdf) .post-header { margin: 0; padding: 0; }
+  html, body, .main { background: #fff !important; color: #111 !important; padding: 0; max-width: none; }
   .main, .post-single { margin: 0 !important; padding: 0 !important; }
-  .post-single:has(.resume-pdf) .post-title { font-size: 16pt; margin: 0; }
-  .post-single:has(.resume-pdf) .post-content h2 { color: #444; break-after: avoid; }
-  .post-single:has(.resume-pdf) .post-content h3 { break-after: avoid; }
+  .post-single:has(.resume-pdf) .post-header { margin: 0 0 2px; padding: 0; }
+  .post-single:has(.resume-pdf) .post-title { font-size: 17pt; margin: 0; line-height: 1.2; }
+  .post-single:has(.resume-pdf) .post-content { font-size: 9.25pt; line-height: 1.28; }
+  .post-single:has(.resume-pdf) .post-content a { color: inherit; text-underline-offset: 1.5px; } /* theme's .3rem offset lands on the next line at print size */
+  .post-single:has(.resume-pdf) .post-content p { margin: 0 0 1px; }
+  .post-single:has(.resume-pdf) .post-content h2 {
+    font-size: 10.5pt; letter-spacing: .06em; color: #333;
+    border-bottom: 1px solid #999; padding-bottom: 1px; margin: 6px 0 2px; break-after: avoid;
+  }
+  .post-single:has(.resume-pdf) .post-content h3 { font-size: 9.75pt; margin: 3px 0 0; break-after: avoid; }
+  .post-single:has(.resume-pdf) .post-content ul { margin: 0 0 2px; padding-inline-start: 16px; }
+  .post-single:has(.resume-pdf) .post-content li { margin: 0; }
+  .post-single:has(.resume-pdf) .post-content li, .post-single:has(.resume-pdf) .post-content h3 { break-inside: avoid; }
 }

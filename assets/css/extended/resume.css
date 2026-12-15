@@ -9,7 +9,7 @@
 .resume-pdf button:hover { background: var(--border); }
 
 .post-single:has(.resume-pdf) .post-title { text-align: center; justify-content: center; font-weight: 400; }
-.post-single:has(.resume-pdf) .post-content > p:first-child { text-align: center; }
+.post-single:has(.resume-pdf) .post-content > p:nth-child(-n+2) { text-align: center; } /* achievements line, then contacts */
 .post-single:has(.resume-pdf) .post-content p { margin-bottom: 4px; }
 .post-single:has(.resume-pdf) .post-content h2 {
   text-transform: uppercase; font-weight: 400; font-size: 1.1rem;

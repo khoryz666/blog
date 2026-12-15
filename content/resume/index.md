@@ -6,6 +6,8 @@ hideMeta: true
 ShowPostNavLinks: false
 ---
 
+**President's List ×5 · Dean's List · AWS Hackathon 18th · MUBA Hackathon Honourable Mention · Top Coders 2026**
+
 [khoryz666@gmail.com](mailto:khoryz666@gmail.com) · [github](https://github.com/khoryz666) · [linkedin](https://www.linkedin.com/in/khoryuzhuang/) · [blog](https://hongyeblog.pages.dev)
 
 ## Technical Skills
@@ -71,6 +73,6 @@ ShowPostNavLinks: false
 
 ## Education
 
-**Universiti Tunku Abdul Rahman** | 3.7/4.0 | *B.S. Computer Science | Expected December 2027*
+**Universiti Tunku Abdul Rahman** | CGPA 3.95/4.0 | *B.S. Computer Science | Expected December 2027*
 
 **SMJK Jit Sin** | *SPM 10A | Science Stream | February 2022*

@@ -3,12 +3,12 @@
 .post-single:has(.resume-pdf) .post-header { order: -2; margin-bottom: 28px; }
 /* Language menu and PDF button: two icon buttons at the top left, above the name. */
 .resume-pdf { order: -3; display: flex; gap: 8px; font-size: 14px; line-height: 1.4; }
-.resume-pdf summary, .resume-pdf button {
+.resume-pdf summary, .resume-pdf > a {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px;
   border: 1px solid var(--tertiary); background: none; color: var(--secondary); cursor: pointer; list-style: none;
 }
 .resume-pdf summary::-webkit-details-marker { display: none; }
-.resume-pdf summary:hover, .resume-pdf button:hover, .resume-lang[open] summary { background: var(--code-bg); color: var(--primary); }
+.resume-pdf summary:hover, .resume-pdf > a:hover, .resume-lang[open] summary { background: var(--code-bg); color: var(--primary); }
 .resume-lang { position: relative; }
 .resume-lang nav {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; display: flex; flex-direction: column;

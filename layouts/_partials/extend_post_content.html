@@ -13,9 +13,10 @@
       {{- end }}
     </nav>
   </details>
-  <button type="button" onclick="window.print()" aria-label="Download PDF" title="Download PDF">
+  {{- /* A link, so it can be copied and shared: opening ?download prints straight away. */}}
+  <a href="?download" onclick="print(); return false" aria-label="Download PDF" title="Download PDF">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
-  </button>
+  </a>
 </div>
 <script>
   // Close the language menu on a click outside it.
@@ -36,6 +37,10 @@
     r.selectNodeContents(p);
     const em = r.getBoundingClientRect().width / parseFloat(getComputedStyle(p).fontSize);
     p.style.fontSize = `min(1em, ${(98 / em).toFixed(3)}cqi)`;
+    if (new URLSearchParams(location.search).has('download')) {
+      history.replaceState(null, '', location.pathname); // so a refresh doesn't print again
+      requestAnimationFrame(() => print()); // after the new font size is laid out
+    }
   });
 </script>
 {{- end }}

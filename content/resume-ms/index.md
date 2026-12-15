@@ -6,7 +6,7 @@ hideMeta: true
 ShowPostNavLinks: false
 ---
 
-**Senarai Presiden ×5 · #45 Committer GitHub, Malaysia · Hackathon AWS ke-18 · Sebutan Kehormat Hackathon MUBA**
+**Senarai Presiden ×5 · Komiter GitHub ke-45, Malaysia · Tempat ke-18 Hackathon AWS · Sebutan Kehormat Hackathon MUBA**
 
 [khoryz666@gmail.com](mailto:khoryz666@gmail.com) · [github](https://github.com/khoryz666) · [linkedin](https://www.linkedin.com/in/khoryuzhuang/) · [blog](https://hongyeblog.pages.dev)
 
@@ -28,51 +28,51 @@ ShowPostNavLinks: false
 
 ## Pendidikan
 
-**Universiti Tunku Abdul Rahman** | PNGK 3.95/4.0 | *Sarjana Muda Sains Komputer | Dijangka Tamat Disember 2027*
+**Universiti Tunku Abdul Rahman** | PNGK 3.95/4.0 | *Sarjana Muda Sains Komputer | Dijangka tamat pada Disember 2027*
 
 **SMJK Jit Sin** | *SPM 10A | Aliran Sains | Februari 2022*
 
 ## Pengalaman Kerja
 
-### KYODO ENGINEERING SDN BHD | Jurutera Perisian (Bebas) *Mac 2026 - Kini*
+### KYODO ENGINEERING SDN BHD | Jurutera Perisian (Pekerja Bebas) *Mac 2026 - Kini*
 
-- Halaman projek dalam aplikasi pengekosan paip dalaman ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) mengambil masa 5s untuk dimuatkan; menjadikannya lebih 6x lebih pantas (0.8s) dengan menjalankan pertanyaan halaman secara selari.
-- Menyimpan projek terasa lambat; mengurangkan kependaman simpanan sebanyak 60% dengan membuang penulisan pangkalan data yang berlebihan.
-- Pembeli terpaksa membuat permohonan pembelian di luar aplikasi; kini mereka membuatnya dalam aplikasi melalui modul permohonan yang saya bina dengan kawalan akses dan eksport Excel.
+- Halaman projek dalam aplikasi pengekosan paip dalaman ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) mengambil masa 5 saat untuk dimuatkan; saya mempercepatkannya lebih 6 kali ganda (0.8 saat) dengan melaksanakan kueri halaman secara selari.
+- Proses menyimpan projek juga lambat; saya mengurangkan kependaman simpanan sebanyak 60% dengan membuang penulisan pangkalan data yang tidak perlu.
+- Pegawai perolehan terpaksa mengemukakan permohonan pembelian di luar aplikasi; kini mereka boleh berbuat demikian dalam aplikasi melalui modul permohonan yang saya bina dengan kawalan akses dan eksport Excel.
 
 ## Projek
 
 ### [QorFinder: Carian Semantik Luar Talian untuk Dokumen Undang-Undang](https://github.com/khoryz666/qorfinder)
 
-- Carian kata kunci terlepas klausa kontrak yang diolah semula; mengatasi BM25 hampir 4x pada pertanyaan parafrasa (nDCG@10 0.39 berbanding 0.10) dengan all-MiniLM-L6-v2 yang ditala halus.
-- Firma guaman tidak boleh menghantar fail klien ke awan; mencari 37,626 cebisan dalam 32 ms sepenuhnya luar talian pada komputer riba biasa dengan menjalankan model pada CPU dalam enjin carian Rust.
+- Carian kata kunci tidak menemui klausa kontrak yang ditulis semula; carian ini mengatasi BM25 hampir 4 kali ganda pada kueri parafrasa (nDCG@10 0.39 berbanding 0.10) menggunakan all-MiniLM-L6-v2 yang ditala halus.
+- Firma guaman tidak boleh menghantar fail klien ke awan; enjin carian Rust ini menjalankan model pada CPU dan mampu mencari 37,626 segmen teks dalam 32 milisaat sepenuhnya luar talian pada komputer riba biasa.
 
-### [Pengecaman Papan Tanda Jalan Raya](https://github.com/khoryz666/traffic-sign-recognition)
+### [Pengecaman Papan Tanda Lalu Lintas](https://github.com/khoryz666/traffic-sign-recognition)
 
-- Mengecam papan tanda jalan raya China tanpa pembelajaran mendalam; mencapai ketepatan ujian 98.98% dan 100% pada 84 imej buta dengan membahagikan papan tanda mengikut warna dan bentuk, mengekstrak ciri HOG dan HSV, serta membandingkan empat pengelas.
+- Mengecam papan tanda lalu lintas China tanpa pembelajaran mendalam; mencapai ketepatan ujian 98.98% dan 100% pada 84 imej buta dengan membahagikan papan tanda mengikut warna dan bentuk, mengekstrak ciri HOG dan HSV, serta membandingkan empat pengelas.
 
 ### [Ejen DQN Godot](https://github.com/khoryz666/godot-dqn-agent)
 
-- Permainan platform Godot 4 tersuai memerlukan ejen untuk memainkannya; menjalankan tiga carian hiperparameter serentak, menyimpan model terbaik daripada setiap satu, dengan melatih DQN PyTorch terhadap instans Godot yang sedang berjalan.
+- Permainan platform Godot 4 tersuai memerlukan ejen untuk memainkannya; saya menjalankan tiga carian hiperparameter serentak dan menyimpan model terbaik daripada setiap satu dengan melatih DQN PyTorch terhadap instans Godot yang sedang berjalan.
 
 ### [Waypoint](https://github.com/khoryz666/waypoint)
 
-- Penjejak matlamat menyimpan rancangan anda di pelayan orang lain; membina penjejak matlamat Android dalam Kotlin dengan DeepSeek terbina dalam yang menyimpan semua data dalam telefon.
+- Aplikasi penjejak matlamat lazimnya menyimpan rancangan anda di pelayan pihak lain; saya membina aplikasi penjejak matlamat Android dalam Kotlin dengan DeepSeek terbina dalam, dan semua data hanya disimpan dalam telefon.
 
 ### [ytcut](https://github.com/khoryz666/ytcut)
 
-- Menyimpan dan memotong audio YouTube memerlukan beberapa alat; membina pemain terminal Rust yang menyimpan, memotong dan memainkannya di satu tempat pada Linux dan Windows.
+- Menyimpan dan memotong audio YouTube memerlukan beberapa alat berasingan; saya membina pemain terminal Rust yang boleh menyimpan, memotong dan memainkan audio di satu tempat pada Linux dan Windows.
 
 ### [nixos-config](https://github.com/khoryz666/nixos-config)
 
-- Membina semula desktop secara manual adalah lambat dan mudah tersilap; kini seluruh desktop dipulihkan dengan dua arahan pemasangan daripada satu Nix flake.
+- Membina semula desktop secara manual adalah lambat dan mudah tersilap; kini seluruh desktop boleh dipulihkan dengan dua arahan pemasangan daripada satu Nix flake.
 
 ### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
 
-- Sebuah kelab teknologi memerlukan laman web; menghasilkan laman statik berbilang halaman dengan halaman acara dan bengkel serta tema terang dan gelap, dibina dengan HTML, CSS, JavaScript, Bootstrap dan jQuery.
+- Sebuah kelab teknologi memerlukan laman web; saya membina laman statik berbilang halaman dengan halaman acara dan bengkel serta tema cerah dan gelap menggunakan HTML, CSS, JavaScript, Bootstrap dan jQuery.
 
 ## Anugerah dan Penghargaan
 
-- **AWS Cendekiawan Hackathon 2026**: Tempat ke-18 dengan [Noah's Ark](https://github.com/zishaan1911/Noah-Ark), dron bantuan bencana berkuasa AI. Membina aplikasi SOS dan deployment AWS.
-- **MUBA Blockchain Hackathon 2026**: Sebutan Kehormat dengan [GasX](https://github.com/zishaan1911/GASX). Membaiki pepijat frontend dan menyediakan Docker.
+- **AWS Cendekiawan Hackathon 2026**: Mendapat tempat ke-18 bersama [Noah's Ark](https://github.com/zishaan1911/Noah-Ark), dron bantuan bencana dikuasakan AI. Saya membina aplikasi SOS dan melaksanakan deployment AWS.
+- **MUBA Blockchain Hackathon 2026**: Meraih Sebutan Kehormat bersama [GasX](https://github.com/zishaan1911/GASX). Membaiki pepijat frontend dan menyediakan persekitaran Docker.
 - **Top Coders 2026**: mewakili UTAR dalam pertandingan pengaturcaraan kompetitif.

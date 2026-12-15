@@ -26,6 +26,12 @@ ShowPostNavLinks: false
 
 **AI & LLMs:** Agentic AI, PyTorch, DeepSeek API, Sentence Embeddings
 
+## Education
+
+**Universiti Tunku Abdul Rahman** | CGPA 3.95/4.0 | *B.S. Computer Science | Expected December 2027*
+
+**SMJK Jit Sin** | *SPM 10A | Science Stream | February 2022*
+
 ## Work Experience
 
 ### KYODO ENGINEERING SDN BHD | Software Engineer (Freelance) *March 2026 - Present*
@@ -70,9 +76,3 @@ ShowPostNavLinks: false
 - **AWS Cendekiawan Hackathon 2026**: 18th with [Noah's Ark](https://github.com/zishaan1911/Noah-Ark), AI relief drones. Built its SOS app and AWS deploy.
 - **MUBA Blockchain Hackathon 2026**: Honourable Mention with [GasX](https://github.com/zishaan1911/GASX). Fixed frontend bugs and set up Docker.
 - **Top Coders 2026**: represented UTAR in a competitive programming contest.
-
-## Education
-
-**Universiti Tunku Abdul Rahman** | CGPA 3.95/4.0 | *B.S. Computer Science | Expected December 2027*
-
-**SMJK Jit Sin** | *SPM 10A | Science Stream | February 2022*

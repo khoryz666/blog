@@ -12,7 +12,17 @@ ShowPostNavLinks: false
 
 **Languages:** Python, Rust, TypeScript, JavaScript, Kotlin, Bash, SQL
 
-**Technologies:** HTML, CSS, React, Tailwind CSS, Vite, Node.js, npm, PostgreSQL, Supabase, Cloudflare, Docker, GitHub Actions, Git, Linux, Nix, Agentic AI
+**Frontend:** React, Tailwind CSS, Vite, HTML, CSS
+
+**Backend & Data:** Node.js, npm, PostgreSQL, Supabase
+
+**Cloud:** Cloudflare, AWS
+
+**CI/CD & DevOps:** Docker, GitHub Actions, Nix, Git, Linux
+
+**Mobile:** Android (Kotlin)
+
+**AI & LLMs:** Agentic AI, PyTorch, DeepSeek API, Sentence Embeddings
 
 ## Work Experience
 

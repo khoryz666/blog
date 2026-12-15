@@ -32,9 +32,9 @@ ShowPostNavLinks: false
 - Saving a project lagged; cut save latency by 60% by removing redundant database writes.
 - Purchasers had to raise requisitions outside the app; they now raise them in-app through a requisition module I built with access control and Excel export.
 
-## School Projects
+## Projects
 
-### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder) *Final Year Project*
+### [QorFinder: Offline Semantic Search for Legal Documents](https://github.com/khoryz666/qorfinder)
 
 - Keyword search misses reworded contract clauses; beat BM25 nearly 4x on paraphrased queries (nDCG@10 0.39 vs 0.10) with a fine-tuned all-MiniLM-L6-v2.
 - Law firms cannot send client files to the cloud; searches 37,626 chunks in 32 ms fully offline on an ordinary laptop by running the model on the CPU in a Rust search engine.
@@ -47,15 +47,21 @@ ShowPostNavLinks: false
 
 - A custom Godot 4 platformer needed an agent to play it; ran three hyperparameter searches at once, keeping the best model from each, by training a PyTorch DQN against live Godot instances.
 
+### [Waypoint](https://github.com/khoryz666/waypoint)
+
+- Goal trackers keep your plans on someone else's server; built a Kotlin Android goal tracker with DeepSeek built in that keeps all data on the phone.
+
+### [ytcut](https://github.com/khoryz666/ytcut)
+
+- Saving and trimming YouTube audio took several tools; built a Rust terminal player that saves, trims and plays it in one place on Linux and Windows.
+
+### [nixos-config](https://github.com/khoryz666/nixos-config)
+
+- Rebuilding a desktop by hand is slow and error-prone; the whole desktop now restores with two install commands from one Nix flake.
+
 ### [LogicKlub](https://github.com/khoryz666/logicklub.pages.dev)
 
 - A tech club needed a website; shipped a multi-page static site with event and workshop pages and a light and dark theme, built with HTML, CSS, JavaScript, Bootstrap and jQuery.
-
-## Hobby Projects
-
-- **[ytcut](https://github.com/khoryz666/ytcut)**: Rust terminal player that saves, trims and plays YouTube audio on Linux and Windows.
-- **[Waypoint](https://github.com/khoryz666/waypoint)**: Kotlin Android goal tracker with DeepSeek that keeps all data on the phone.
-- **[nixos-config](https://github.com/khoryz666/nixos-config)**: whole desktop in one Nix flake, restored with two install commands.
 
 ## Honours and Awards
 

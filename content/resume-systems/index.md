@@ -46,10 +46,10 @@ ShowPostNavLinks: false
 - Manual workstation setup is slow and error-prone. Declared a complete desktop environment in a single Nix flake, covering login, applications, settings, Chinese input and fingerprint authentication, on top of a minimal NixOS install.
 - Restores an identical system on new hardware with two install commands and a short guided setup.
 
-### [Waypoint: AI-Assisted Goal Tracking for Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: Day Tracker for Android](https://github.com/khoryz666/waypoint)
 
-- Developed an Android app that tracks goals, focus time, spending and sleep from natural-language entries, using the DeepSeek API to draft plans and generate weekly progress reviews.
-- Most goal apps store personal data on third-party servers. Kept all data on the device, with optional encrypted backup to the user's own Google Drive, and core features work without AI.
+- Built an Android app with three timers, Work, Self and Sleep, that counts scrolling time in the apps the user picks and offers 10 minutes of work after 10 minutes of scrolling. It fills in the night from when the phone lay still, and the user confirms or fixes it.
+- Android apps usually depend on Gradle and many libraries. Wrote it in Kotlin with none, built with Nix and R8 into a 195 KB APK, and kept the day logic and every screen in plain Kotlin, covered by 50 tests that run without a phone.
 
 ## Work Experience
 

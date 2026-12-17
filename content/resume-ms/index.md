@@ -48,9 +48,9 @@ ShowPostNavLinks: false
 
 - Membina enjin carian dalam Rust dengan UI React dan TypeScript yang dihidangkan pada localhost, dengan setiap panggilan API memerlukan token sesi. Ia mencari klausa kontrak mengikut makna, dengan kualiti susunan hasil hampir 4 kali ganda carian kata kunci pada kueri parafrasa, dan mencari 37,626 petikan dalam 32 ms pada CPU komputer riba.
 
-### [Waypoint: Penjejakan Matlamat Berbantukan AI untuk Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: Penjejak Hari untuk Android](https://github.com/khoryz666/waypoint)
 
-- Membangunkan aplikasi Android yang menjejak matlamat, masa fokus, perbelanjaan dan tidur daripada catatan bahasa semula jadi, menggunakan API DeepSeek untuk merangka pelan dan ulasan mingguan. Semua data kekal dalam peranti, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri.
+- Membina aplikasi Android dengan tiga pemasa, Work, Self dan Sleep, yang memaparkan seluruh hari sebagai satu jalur dan mengira masa menatal dalam aplikasi pilihan pengguna. Selepas 10 minit menatal, ia menawarkan 10 minit kerja, dan ia mengisi waktu malam berdasarkan tempoh telefon tidak digunakan. Ditulis dalam Kotlin tanpa sebarang pustaka dan dibina dengan Nix, bukan Gradle, menjadi APK bersaiz 195 KB. Data kekal dalam telefon, dengan sandaran pilihan ke Google Drive milik pengguna sendiri.
 
 ### [nixos-config: Persekitaran Desktop Boleh Dihasilkan Semula](https://github.com/khoryz666/nixos-config)
 

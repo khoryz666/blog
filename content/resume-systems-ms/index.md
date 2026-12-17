@@ -46,10 +46,10 @@ ShowPostNavLinks: false
 - Persediaan stesen kerja secara manual adalah lambat dan mudah tersilap. Mentakrifkan persekitaran desktop lengkap dalam satu Nix flake, merangkumi log masuk, aplikasi, tetapan, input bahasa Cina dan pengesahan cap jari, di atas pemasangan NixOS minimum.
 - Memulihkan sistem yang sama pada perkakasan baharu dengan dua arahan pemasangan dan persediaan berpandu yang ringkas.
 
-### [Waypoint: Penjejakan Matlamat Berbantukan AI untuk Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: Penjejak Hari untuk Android](https://github.com/khoryz666/waypoint)
 
-- Membangunkan aplikasi Android yang menjejak matlamat, masa fokus, perbelanjaan dan tidur daripada catatan bahasa semula jadi, menggunakan API DeepSeek untuk merangka pelan dan menjana ulasan kemajuan mingguan.
-- Kebanyakan aplikasi matlamat menyimpan data peribadi di pelayan pihak ketiga. Semua data kekal dalam peranti, dengan sandaran disulitkan pilihan ke Google Drive milik pengguna sendiri, dan fungsi teras berfungsi tanpa AI.
+- Membina aplikasi Android dengan tiga pemasa, Work, Self dan Sleep, yang mengira masa menatal dalam aplikasi pilihan pengguna dan menawarkan 10 minit kerja selepas 10 minit menatal. Ia mengisi waktu malam berdasarkan tempoh telefon tidak digunakan, dan pengguna mengesahkan atau membetulkannya.
+- Aplikasi Android lazimnya bergantung pada Gradle dan banyak pustaka. Menulisnya dalam Kotlin tanpa sebarang pustaka, membinanya dengan Nix dan R8 menjadi APK bersaiz 195 KB, dan menyimpan logik hari serta setiap skrin dalam Kotlin biasa, diliputi 50 ujian yang berjalan tanpa telefon.
 
 ## Pengalaman Kerja
 

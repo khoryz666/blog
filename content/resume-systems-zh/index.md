@@ -46,10 +46,10 @@ ShowPostNavLinks: false
 - 手动配置工作站耗时且容易出错。在最小化安装的 NixOS 基础上，用单个 Nix flake 声明完整桌面环境，涵盖登录、应用、设置、中文输入和指纹认证。
 - 在新硬件上只需两条安装命令和简短的引导设置，即可还原完全相同的系统。
 
-### [Waypoint：AI 辅助的 Android 目标追踪应用](https://github.com/khoryz666/waypoint)
+### [Waypoint：Android 每日时间追踪应用](https://github.com/khoryz666/waypoint)
 
-- 开发 Android 应用，通过自然语言记录追踪目标、专注时间、开支和睡眠，并调用 DeepSeek API 起草计划、生成每周进度回顾。
-- 许多目标追踪应用会把个人数据存储在第三方服务器上。本应用所有数据均保存在设备本地，可选加密备份到用户自己的 Google Drive，核心功能不依赖 AI 也能正常使用。
+- 开发 Android 应用，用 Work、Self、Sleep 三个计时器记录时间，统计用户所选应用中的刷屏时间，刷屏满 10 分钟时提示用 10 分钟工作替代。根据手机静置的时段自动补全夜间睡眠，由用户确认或修改。
+- Android 应用通常依赖 Gradle 和大量第三方库。本应用用 Kotlin 编写，不依赖任何库，以 Nix 和 R8 构建出仅 195 KB 的 APK；每日逻辑和所有界面都用纯 Kotlin 实现，由 50 个无需手机即可运行的测试覆盖。
 
 ## 工作经历
 

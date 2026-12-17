@@ -48,9 +48,9 @@ ShowPostNavLinks: false
 
 - 用 Rust 构建搜索引擎，配合 React 和 TypeScript 界面，通过 localhost 提供服务，每次 API 调用都需要会话令牌。系统按语义检索合同条款，在改写查询上的排序质量接近关键词搜索的 4 倍，在笔记本电脑 CPU 上检索 37,626 个段落仅需 32 毫秒。
 
-### [Waypoint：AI 辅助的 Android 目标追踪应用](https://github.com/khoryz666/waypoint)
+### [Waypoint：Android 每日时间追踪应用](https://github.com/khoryz666/waypoint)
 
-- 开发 Android 应用，通过自然语言记录追踪目标、专注时间、开支和睡眠，并调用 DeepSeek API 起草计划、生成每周回顾。所有数据保存在设备本地，可选加密备份到用户自己的 Google Drive。
+- 开发 Android 应用，用 Work、Self、Sleep 三个计时器记录时间，把一整天显示为一条时间轴，并统计用户所选应用中的刷屏时间。刷屏满 10 分钟时提示用 10 分钟工作替代，并根据手机静置的时段自动补全夜间睡眠。使用 Kotlin 编写，不依赖任何第三方库，以 Nix 而非 Gradle 构建，APK 仅 195 KB。数据保存在手机本地，可选备份到用户自己的 Google Drive。
 
 ### [nixos-config：可复现的桌面环境](https://github.com/khoryz666/nixos-config)
 

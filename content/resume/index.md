@@ -48,9 +48,9 @@ ShowPostNavLinks: false
 
 - Built a Rust search engine with a React and TypeScript UI served on localhost, where every API call needs a per-session token. It finds contract clauses by meaning, at nearly 4x the ranking quality of keyword search on paraphrased queries, and searches 37,626 passages in 32 ms on a laptop CPU.
 
-### [Waypoint: AI-Assisted Goal Tracking for Android](https://github.com/khoryz666/waypoint)
+### [Waypoint: Day Tracker for Android](https://github.com/khoryz666/waypoint)
 
-- Developed an Android app that tracks goals, focus time, spending and sleep from natural-language entries, using the DeepSeek API to draft plans and weekly reviews. All data stays on the device, with optional encrypted backup to the user's own Google Drive.
+- Built an Android app with three timers, Work, Self and Sleep, that shows the whole day as one strip and counts scrolling time in the apps the user picks. After 10 minutes of scrolling it offers 10 minutes of work, and it fills in the night from when the phone lay still. Written in Kotlin with no libraries and built with Nix instead of Gradle into a 195 KB APK. Data stays on the phone, with optional backup to the user's own Google Drive.
 
 ### [nixos-config: Reproducible Desktop Environment](https://github.com/khoryz666/nixos-config)
 

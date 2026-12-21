@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797024251,
-        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5845f98838c97f955775009bea141c8e442b692c",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -19,7 +19,7 @@
     "obsidian-git-main": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-dh3Zzfxz0jxXv2Biw5I9rSUpkDKu/HXXlx93NB/l9R8=",
+        "narHash": "sha256-0MJ0CxieE+EtkhACWFYWyBo6v9vZyD8R2i3QVBhvrAA=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/main.js"
       },
@@ -31,7 +31,7 @@
     "obsidian-git-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Ht09xHQr8aNhR5XuI4R/uiUp6J+sk9JsH9V/Org+H6c=",
+        "narHash": "sha256-HvorX0t6JDFswxO1R/4VdshkejJF7f50kQq3Tszhtpg=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/manifest.json"
       },
@@ -43,7 +43,7 @@
     "obsidian-git-styles": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-mtEIF7OdHdOT48h6C+j9tPKioKNS0D3KLm8wzycS60k=",
+        "narHash": "sha256-Zny2CRrdiAZj7hI7oI3e+eNuCXi3IOTREEO29qZpdHM=",
         "type": "file",
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/styles.css"
       },
@@ -55,11 +55,11 @@
     "papermod": {
       "flake": false,
       "locked": {
-        "lastModified": 1797182499,
-        "narHash": "sha256-VREcgOSwJekYzQUkv2ePKrdN1Q9rpqZlYFiJW4q3ZaA=",
+        "lastModified": 1797774352,
+        "narHash": "sha256-385ByvsWH43sp8oPTxELSyHued94IwQAzd//73BwpDo=",
         "owner": "adityatelange",
         "repo": "hugo-PaperMod",
-        "rev": "e7295f36c2a2746245332ee57c06ff99afb64e98",
+        "rev": "2ede2cdb9cdbfffdf2419a40d238bc80dd87c227",
         "type": "github"
       },
       "original": {

@@ -1,0 +1,25 @@
+{{- /* The RSS feed, with whole posts, so people never have to leave their reader. */ -}}
+{{- $home := strings.TrimSuffix "/" .Permalink -}}
+{{- $posts := where .Site.RegularPages "Section" "posts" -}}
+{{ printf `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ .Site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Site.Params.description }}</description>
+    <language>en</language>
+    <image><url>{{ "apple-touch-icon.png" | absURL }}</url><title>{{ .Site.Title }}</title><link>{{ .Permalink }}</link></image>
+    {{ with index $posts 0 }}<lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+    <atom:link href="{{ "rss.xml" | absURL }}" rel="self" type="application/rss+xml"/>
+    {{- range first 30 $posts }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ .RawSummary | default (.Summary | plainify) }}</description>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (replaceRE `(src|href)="/` (printf `$1="%s/` $home) (replace .Content "]]>" "]]&gt;")) | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

@@ -1,0 +1,14 @@
+{{- /* /moderate/: approve and delete comments. Useless without the key, which is checked on the server. */}}
+{{ define "main" }}
+<div class="wrap narrow">
+  <h1>Comments</h1>
+  <form id="key-form" class="comment-form">
+    <label for="key">Your key</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button class="button" type="submit">Open</button>
+  </form>
+  <p class="status" id="status" role="status"></p>
+  <div id="moderate-list"></div>
+</div>
+{{ partial "script.html" "moderate" }}
+{{ end }}

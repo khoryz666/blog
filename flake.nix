@@ -1,14 +1,10 @@
 {
-  description = "A Hugo + PaperMod blog";
+  description = "hongye's blog";
 
-  # Every dependency is pinned in flake.lock; `nix flake update` bumps them all.
+  # Every tool is pinned in flake.lock. .github/workflows/update.yml bumps them all, every week.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    papermod = {
-      url = "github:adityatelange/hugo-PaperMod";
-      flake = false;
-    };
-    # The Obsidian Git plugin's release files, committed under .obsidian/ by `nix run .#obsidian-plugins`.
+    # The Obsidian Git plugin's release files, committed under .obsidian/ by `nix run .#obsidian`.
     obsidian-git-main = {
       url = "file+https://github.com/Vinzent03/obsidian-git/releases/latest/download/main.js";
       flake = false;
@@ -23,33 +19,46 @@
     };
   };
 
-  outputs = { self, nixpkgs, papermod, ... }@inputs:
+  outputs = { self, nixpkgs, ... }@inputs:
     let
       forAllSystems = f:
-        nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ]
+        nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ]
           (system: f nixpkgs.legacyPackages.${system});
 
-      # Hugo looks a theme up by directory name, so expose PaperMod as themes/PaperMod.
-      themesDir = pkgs: pkgs.linkFarm "hugo-themes" [ { name = "PaperMod"; path = papermod; } ];
+      # A script from scripts/ as a command, with its tools and the built site.
+      script = pkgs: name: tools: pkgs.writeShellApplication {
+        inherit name;
+        runtimeInputs = tools;
+        runtimeEnv = {
+          SITE = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}";
+          SOURCE = "${self}";
+        };
+        text = builtins.readFile ./scripts/${name}.sh;
+      };
     in
     {
       packages = forAllSystems (pkgs: {
-        # `nix build` renders the site into ./result.
+        # `nix build` puts the site in ./result.
         default = pkgs.stdenvNoCC.mkDerivation {
           name = "blog";
           src = self;
           nativeBuildInputs = [ pkgs.hugo ];
           buildPhase = ''
-            hugo build --minify --panicOnWarning \
-              --themesDir ${themesDir pkgs} \
-              --cacheDir "$TMPDIR/hugo-cache" \
-              --destination "$out"
+            hugo build --minify --cacheDir "$TMPDIR/hugo-cache" --destination "$out"
           '';
           dontInstall = true;
         };
 
-        obsidian-plugins = pkgs.writeShellApplication {
-          name = "obsidian-plugins";
+        deploy = script pkgs "deploy" [ pkgs.wrangler pkgs.jq ];
+        preview = script pkgs "preview" [ pkgs.wrangler ];
+        rank = pkgs.writeShellApplication {
+          name = "rank";
+          runtimeInputs = [ pkgs.curl ];
+          text = builtins.readFile ./scripts/rank.sh;
+        };
+
+        obsidian = pkgs.writeShellApplication {
+          name = "obsidian";
           text = ''
             dir=.obsidian/plugins/obsidian-git
             mkdir -p "$dir"
@@ -60,16 +69,17 @@
         };
       });
 
+      # `nix flake check` builds the site and tests the comment server and the Obsidian buttons.
+      checks = forAllSystems (pkgs: {
+        site = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        tests = pkgs.runCommand "blog-tests" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
+          cd ${self} && node --test tests/*.test.ts && touch $out
+        '';
+      });
+
+      # `nix develop`, or direnv, gives you Hugo for `hugo server -D`.
       devShells = forAllSystems (pkgs: {
-        # `nix develop` (or direnv) gives you the same Hugo and theme for `hugo server`.
-        default = pkgs.mkShell {
-          packages = [ pkgs.hugo ];
-          HUGO_THEMESDIR = themesDir pkgs;
-        };
-        # `nix develop .#deploy` adds wrangler for Cloudflare Pages.
-        deploy = pkgs.mkShell {
-          packages = [ pkgs.wrangler ];
-        };
+        default = pkgs.mkShell { packages = [ pkgs.hugo pkgs.nodejs ]; };
       });
     };
 }

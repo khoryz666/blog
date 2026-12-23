@@ -1,0 +1,9 @@
+{
+  "id": "hongye-blog",
+  "name": "hongye blog",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Two buttons for this blog: New post and Publish.",
+  "author": "hongye",
+  "isDesktopOnly": true
+}

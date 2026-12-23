@@ -1,7 +1,7 @@
 name: Update
 
-# Every week: bump everything in flake.lock (Hugo, PaperMod, the Obsidian Git
-# plugin), and push to main only if the site still builds.
+# Every week: newest Hugo, Wrangler and Obsidian Git, and the current GitHub rank for the resumes.
+# Pushed only if everything still passes, so a bad update never reaches the live site.
 on:
   schedule:
     - cron: '0 3 * * 1'
@@ -18,17 +18,18 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
       - run: nix flake update
-      - run: nix run .#obsidian-plugins
-      - run: nix build -L
+      - run: nix run .#obsidian
+      - run: nix run .#rank
+      - run: nix flake check -L
       - name: Push and deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add flake.lock .obsidian/plugins
+          git add flake.lock .obsidian/plugins/obsidian-git data/github.json
           git diff --cached --quiet && { echo "already up to date"; exit 0; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'build(deps): update flake.lock'
+          git commit -m 'build(deps): weekly update'
           git push
           # A push made with GITHUB_TOKEN doesn't start other workflows, so start CI by hand.
           gh workflow run ci.yml --ref main

@@ -1,0 +1,29 @@
+/* Comments, and the page that moderates them. */
+.comments { margin-top: 40px; }
+.friends ~ .comments { margin-top: 24px; }
+.friends ~ .comments > h2 { font-size: 1.375rem; }
+.comment-form { margin-top: 16px; }
+.comment-form label { font-weight: 500; }
+.comment-form textarea { height: 112px; padding-block: 14px; resize: vertical; }
+.comment-who { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 14px; }
+.comment-who p { flex: 1 1 200px; font-size: 1rem; }
+.comment-who input { height: 48px; margin-top: 4px; font-size: 1.125rem; }
+.hint, .status { margin-top: 12px; color: var(--soft); font-size: 1rem; }
+.status:empty { display: none; }
+.status { color: var(--ink); font-weight: 500; }
+.trap { position: absolute; left: -9999px; }
+.comment-list { margin-top: 28px; }
+.comment { display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.comment.reply { margin-left: 34px; }
+.comment-mark svg { display: block; width: 44px; height: 44px; }
+/* Each name gets one leaf colour: js/comments.ts sets --hue. */
+.comment-mark > svg:not(.logo) path { fill: light-dark(oklch(.6 .11 var(--hue)), oklch(.72 .11 var(--hue))); stroke: light-dark(oklch(.6 .11 var(--hue)), oklch(.72 .11 var(--hue))); stroke-width: 18; stroke-linejoin: round; }
+.comment-body { flex: 1; min-width: 0; }
+.comment-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.comment-top time, .comment-top .note { color: var(--soft); font-size: 1rem; }
+.comment-top .author { color: var(--accent); font-size: 1rem; font-weight: 600; }
+.comment-text { margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
+.comment-actions { display: flex; gap: 20px; }
+.comment-actions button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 1rem; font-weight: 500; }
+.comment-body .comment-form { margin: 4px 0 12px; }
+@media (max-width: 480px) { .comment.reply { margin-left: 18px; } .comment-who .button { flex: 1; } }

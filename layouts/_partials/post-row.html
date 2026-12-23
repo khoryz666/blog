@@ -1,0 +1,5 @@
+{{- /* One line in a list of posts. */}}
+<article class="row"{{ with .id }} data-post="{{ . }}"{{ end }}>
+  <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format .format }}</time>
+  <div><h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>{{ with .page.RawSummary }}<p>{{ . }}</p>{{ end }}</div>
+</article>

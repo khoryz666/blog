@@ -1,0 +1,3 @@
+{{- /* A script for one kind of page: {{ partial "script.html" "search" }} loads assets/js/search.ts. */ -}}
+{{- $js := resources.Get (printf "js/%s.ts" .) | js.Build (dict "format" "esm" "minify" true "target" "es2022") | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}"></script>

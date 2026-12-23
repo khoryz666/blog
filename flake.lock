@@ -52,29 +52,12 @@
         "url": "https://github.com/Vinzent03/obsidian-git/releases/latest/download/styles.css"
       }
     },
-    "papermod": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797774352,
-        "narHash": "sha256-385ByvsWH43sp8oPTxELSyHued94IwQAzd//73BwpDo=",
-        "owner": "adityatelange",
-        "repo": "hugo-PaperMod",
-        "rev": "2ede2cdb9cdbfffdf2419a40d238bc80dd87c227",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adityatelange",
-        "repo": "hugo-PaperMod",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
         "obsidian-git-main": "obsidian-git-main",
         "obsidian-git-manifest": "obsidian-git-manifest",
-        "obsidian-git-styles": "obsidian-git-styles",
-        "papermod": "papermod"
+        "obsidian-git-styles": "obsidian-git-styles"
       }
     }
   },

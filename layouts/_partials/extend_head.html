@@ -1,8 +1,0 @@
-{{- /* Fetch the body font with the HTML instead of after the CSS, so text swaps in sooner. */}}
-<link rel="preload" href="{{ "fonts/inter-latin.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
-{{- if eq .Type "resume" }}
-<script>
-  // Phones get the desktop layout zoomed out to fit, so the resume looks like its PDF.
-  if (screen.width < 800) document.querySelector('meta[name=viewport]').content = 'width=800';
-</script>
-{{- end }}

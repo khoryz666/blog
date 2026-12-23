@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  <div class="prose friends-intro">{{ .Content }}</div>
+  <ul class="friends">
+    {{- range .Params.friends }}
+    <li><a href="{{ .url }}"><span class="initial" aria-hidden="true">{{ substr .name 0 1 }}</span><span><strong>{{ .name }}</strong>{{ (urls.Parse .url).Host }}</span></a></li>
+    {{- end }}
+  </ul>
+  <h2>Want to be friends?</h2>
+  <p class="soft">Say hello here. No sign-up.</p>
+  {{ partial "comments.html" . }}
+</div>
+{{ end }}

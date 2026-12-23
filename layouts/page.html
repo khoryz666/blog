@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="wrap narrow">
+  <div class="page-head"><h1>{{ .Title }}</h1>{{ if .Params.showLogo }}{{ partial "logo.html" (dict "size" 120) }}{{ end }}</div>
+  <div class="prose">{{ .Content }}</div>
+  {{ if .Params.comments }}{{ partial "comments.html" . }}{{ end }}
+</article>
+{{ end }}

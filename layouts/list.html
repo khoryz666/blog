@@ -1,0 +1,28 @@
+{{- /* All posts, and the posts of one tag. */}}
+{{ define "main" }}
+{{- $here := . }}
+{{- $tag := eq .Kind "term" }}
+{{- $posts := where .Site.RegularPages "Section" "posts" }}
+{{- if $tag }}{{ $posts = .RegularPages }}{{ end }}
+<div class="wrap narrow">
+  <h1>Posts</h1>
+  <form class="search" role="search" onsubmit="return false">
+    <label for="search">Search posts</label>
+    <input id="search" type="search" autocomplete="off" enterkeyhint="search">
+  </form>
+  <nav class="tags" aria-label="Tags">
+    <a class="chip" href="/posts/"{{ if not $tag }} aria-current="page"{{ end }}>All</a>
+    {{- range .Site.Taxonomies.tags.ByCount }}
+    <a class="chip" href="{{ .Page.RelPermalink }}"{{ if eq .Page $here }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a>
+    {{- end }}
+  </nav>
+  <p class="soft" id="no-results" role="status" hidden>No post matches. Try another word.</p>
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="year">
+    <h2>{{ .Key }}</h2>
+    {{- range .Pages }}{{ partial "post-row.html" (dict "page" . "format" "2 Jan" "id" .RelPermalink) }}{{ end }}
+  </section>
+  {{- end }}
+</div>
+{{ partial "script.html" "search" }}
+{{ end }}

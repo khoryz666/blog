@@ -1,0 +1,14 @@
+# Cloudflare settings. scripts/deploy.sh uses this file, and fills in the database's ID on the way.
+name = "hongyeblog" # the site's address: https://hongyeblog.pages.dev
+pages_build_output_dir = "result"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hongyeblog-comments"
+database_id = "filled-in-by-deploy"
+migrations_dir = "migrations"
+
+[vars]
+# Optional. Paste a Google client ID here and "sign in with Google" appears under the comment box. See README.
+GOOGLE_CLIENT_ID = ""

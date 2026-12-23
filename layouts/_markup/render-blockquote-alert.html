@@ -1,0 +1,2 @@
+{{- /* Obsidian callouts: > [!note] Title */ -}}
+<aside class="callout"><strong>{{ with .AlertTitle }}{{ . }}{{ else }}{{ title .AlertType }}{{ end }}</strong>{{ .Text }}</aside>

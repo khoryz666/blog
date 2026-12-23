@@ -1,0 +1,14 @@
+{{- /* Images as pasted in Obsidian. Known width and height stop the page from jumping; big ones are shrunk. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if $url.IsAbs -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+{{- else -}}
+  {{- with partial "find-image.html" (dict "page" .PageInner "src" .Destination) -}}
+    {{- if in (slice "svg" "gif") .MediaType.SubType -}}
+<img src="{{ .RelPermalink }}" alt="{{ $.PlainText }}" loading="lazy" decoding="async">
+    {{- else -}}
+      {{- $image := .Process (cond (gt .Width 1400) "resize 1400x webp q82" "webp q82") -}}
+<a href="{{ .RelPermalink }}"><img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $.PlainText }}" loading="lazy" decoding="async"></a>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

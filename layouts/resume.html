@@ -1,0 +1,32 @@
+{{- /* One resume. "Download PDF" is the browser's own "Save as PDF", so the PDF always matches the page. */}}
+{{ define "main" }}
+{{- $here := . }}
+<div class="wrap paper">
+  <div class="resume-bar">
+    <nav class="tabs" aria-label="Language">
+      {{- range partial "resume-languages.html" . }}
+      <a href="{{ .page.RelPermalink }}" lang="{{ .language }}"{{ if eq .page $here }} aria-current="page"{{ end }}>{{ .name }}</a>
+      {{- end }}
+    </nav>
+    {{- /* A link, so it can be shared: opening ?download saves the PDF straight away. */}}
+    <a class="button small" href="?download" data-print>Download PDF</a>
+  </div>
+  <article class="resume">
+    <header>
+      <div>
+        <h1>{{ .Title }}</h1>
+        {{- $email := partial "email.html" . }}
+        <p class="spread">
+          <a href="{{ $email | safeURL }}">{{ strings.TrimPrefix "mailto:" $email }}</a>
+          {{- range where .Site.Params.contacts "name" "in" (slice "GitHub" "LinkedIn") }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+          <a href="{{ .Site.Home.Permalink }}">Blog</a>
+        </p>
+      </div>
+      {{ partial "logo.html" (dict "size" 76) }}
+    </header>
+    {{- $rank := string hugo.Data.github.malaysia_rank }}
+    <ul class="spread highlights">{{ range .Params.highlights }}<li>{{ replace . "{rank}" $rank }}</li>{{ end }}</ul>
+    {{ .Content }}
+  </article>
+</div>
+{{ end }}

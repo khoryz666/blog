@@ -1,0 +1,8 @@
+{{- /* The three languages of the resume this page belongs to. */ -}}
+{{- $names := dict "en" "English" "ms" "Bahasa Melayu" "zh" "中文" -}}
+{{- $list := slice -}}
+{{- $base := .CurrentSection -}}
+{{- range slice $base ($base.GetPage "ms") ($base.GetPage "zh") -}}
+  {{- $list = $list | append (dict "language" .Params.language "name" (index $names .Params.language) "page" .) -}}
+{{- end -}}
+{{- return $list -}}

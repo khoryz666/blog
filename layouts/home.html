@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-words">
+      <h1>hongye</h1>
+      <p class="motto" lang="zh">{{ .Params.motto }}</p>
+      <p>{{ .RawSummary }}</p>
+      <p class="actions"><a class="button" href="/resumes/">See my resume</a><a class="button line" href="#subscribe">Subscribe</a></p>
+    </div>
+    {{- /* js/site.ts brings this to life. The plain logo is what shows first, and without scripts. */}}
+    <div class="hero-mark" data-leaf-hero role="img" aria-label="hongye logo"><div class="hero-logo">{{ partial "logo.html" (dict) }}</div></div>
+  </div>
+</section>
+<div class="wrap sections">
+  <section>
+    <div class="section-head"><h2>Latest posts</h2><a href="/posts/">All posts</a></div>
+    {{- range first 5 (where .Site.RegularPages "Section" "posts") }}{{ partial "post-row.html" (dict "page" . "format" "2 Jan 2006") }}{{ end }}
+  </section>
+  <section>
+    <h2>Things I built</h2>
+    <div class="projects">
+      {{- range .Params.projects }}
+      <div><h3><a href="{{ .url }}">{{ .name }}</a></h3><p>{{ .text }}</p></div>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

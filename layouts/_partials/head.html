@@ -1,0 +1,64 @@
+{{- $title := cond .IsHome (printf "%s, %s" .Site.Title .Site.Params.author) (printf "%s | %s" .Title .Site.Title) }}
+{{- $summary := .RawSummary | default (.Summary | plainify | htmlUnescape | truncate 160) | default .Site.Params.description }}
+{{- $post := and .IsPage (eq .Section "posts") }}
+{{- $hidden := or (eq .Kind "404") (eq .Layout "moderate") }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $summary }}">
+{{- if $hidden }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "rss.xml" | absURL }}">
+<meta name="theme-color" content="#F6ECDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4A2620" media="(prefers-color-scheme: dark)">
+{{- /* Link previews on social apps. */}}
+{{- $card := partial "card.html" . }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $summary }}">
+<meta property="og:type" content="{{ cond $post "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $card }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{- if $post }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- /* The other languages of a resume, so search engines offer the right one. */}}
+{{- if eq .Layout "resume" }}
+{{- range partial "resume-languages.html" . }}
+<link rel="alternate" hreflang="{{ .language }}" href="{{ .page.Permalink }}">
+{{- end }}
+{{- end }}
+{{- /* Structured data: who wrote this. */}}
+{{- $links := slice }}{{ range where .Site.Params.contacts "name" "in" (slice "GitHub" "LinkedIn") }}{{ $links = $links | append .url }}{{ end }}
+{{- $me := dict "@type" "Person" "name" .Site.Params.author "alternateName" (slice "hongye" "红叶") "url" .Site.Home.Permalink "sameAs" $links }}
+{{- if $post }}
+{{- $data := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $summary "url" .Permalink "image" $card "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" $me }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+{{- $data := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Permalink "description" $summary "author" $me }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end }}
+{{- /* Runs before the first paint, so a saved theme never flashes. */}}
+<script>try{var t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+{{- /* All CSS is in the page: it is small, and the page paints after a single request. */}}
+{{- $names := slice "tokens" "base" "parts" "home" "resume" }}
+{{- if $post }}{{ $names = $names | append "code" }}{{ end }}
+{{- if or $post .Params.comments (eq .Layout "moderate") }}{{ $names = $names | append "comments" }}{{ end }}
+{{- $css := slice }}{{ range $names }}{{ $css = $css | append (resources.Get (printf "css/%s.css" .)) }}{{ end }}
+<style>{{ ($css | resources.Concat (printf "css/%s.css" (delimit $names "-")) | minify).Content | safeCSS }}</style>
+{{- /* The leaf is its own file. js/site.ts fetches it later, only where it is shown. */}}
+{{- $options := dict "format" "esm" "minify" true "target" "es2022" }}
+{{- $leaf := resources.Get "js/leaf.js" | js.Build $options | fingerprint }}
+{{- $site := resources.Get "js/site.ts" | js.Build $options | fingerprint }}
+<script type="module" src="{{ $site.RelPermalink }}" data-leaf="{{ $leaf.RelPermalink }}" id="site"></script>

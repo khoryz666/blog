@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $headings := len (findRE `<h[23]` .Content) }}
+<div class="wrap post">
+  <article>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>Updated {{ .Lastmod.Format "2 January 2006" }}</span>{{ end }}
+      <span>{{ .ReadingTime }} min read</span>
+      {{- range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </p>
+    <div class="prose" data-reading>{{ .Content }}</div>
+    <div class="signature">
+      <span class="by">{{ partial "logo.html" (dict "size" 48) }}Written by hongye</span>
+      <span class="actions"><button class="chip" type="button" data-copy="{{ .Permalink }}">Copy link</button><a class="chip" href="#subscribe">Subscribe</a></span>
+    </div>
+    {{- if or .PrevInSection .NextInSection }}
+    <nav class="more" aria-label="More posts">
+      {{- with .PrevInSection }}<p>Older post<br><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+      {{- with .NextInSection }}<p>Newer post<br><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    </nav>
+    {{- end }}
+    {{ if ne .Params.comments false }}{{ partial "comments.html" . }}{{ end }}
+  </article>
+  {{- if gt $headings 1 }}
+  <aside class="toc"><strong>On this page</strong>{{ .TableOfContents }}</aside>
+  {{- end }}
+</div>
+{{ end }}

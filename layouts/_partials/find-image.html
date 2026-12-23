@@ -1,0 +1,5 @@
+{{- /* An image as Obsidian links it: in content/posts/attachments. Stops the build when it is missing. */ -}}
+{{- $src := .src | urls.PathUnescape -}}
+{{- $image := (site.GetPage "/posts").Resources.Get (printf "attachments/%s" (path.Base $src)) -}}
+{{- if not $image }}{{ errorf "Image not found: %q in %s" $src .page.File.Path }}{{ end -}}
+{{- return $image -}}

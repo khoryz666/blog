@@ -1,0 +1,3 @@
+{{- /* The mailto link, from the Email contact in hugo.toml. */ -}}
+{{- $contact := index (where .Site.Params.contacts "name" "Email") 0 -}}
+{{- return $contact.url -}}

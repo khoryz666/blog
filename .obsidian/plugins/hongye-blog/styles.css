@@ -1,0 +1,3 @@
+/* The file list shows only what you write. The site's own files are hidden here, not gone. */
+.nav-folder:not(.mod-root):has(> .nav-folder-title:not([data-path^="content"])),
+.nav-file:has(> .nav-file-title:not([data-path^="content"]):not([data-path="README.md"])) { display: none; }

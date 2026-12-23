@@ -1,0 +1,19 @@
+{{- /*
+  The picture shown when a page is shared. A post gets its own title on the card.
+  `image: name.png` in the front matter (a file in posts/attachments) replaces it.
+  The card font has no Chinese, so a Chinese title uses the plain cover instead.
+*/ -}}
+{{- $url := (resources.Get "card/cover.png").Permalink -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- if .Params.image -}}
+    {{- $url = (partial "find-image.html" (dict "page" . "src" (printf "attachments/%s" .Params.image))).Permalink -}}
+  {{- else if not (findRE `[^\x{0000}-\x{024F}\x{2010}-\x{2026}]` .Title) -}}
+    {{- $font := resources.Get "card/Figtree-Bold.ttf" -}}
+    {{- $size := cond (gt (len .Title) 44) 58.0 72.0 -}}
+    {{- /* Hugo wraps text at the picture's edge, so the title is set on its own narrower piece first. */ -}}
+    {{- $title := (resources.Get "card/title.png").Filter (images.Text .Title (dict "color" "#3A211A" "size" $size "font" $font "x" 0 "y" 0 "linespacing" 14)) -}}
+    {{- $date := images.Text (.Date.Format "2 January 2006") (dict "color" "#6B4A3E" "size" 28.0 "font" $font "x" 80 "y" 524) -}}
+    {{- $url = ((resources.Get "card/post.png").Filter (slice (images.Overlay $title 80 190) $date)).Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

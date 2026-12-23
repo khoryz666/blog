@@ -1,17 +1,8 @@
 {
+  "newFileLocation": "folder",
+  "newFileFolderPath": "content/posts",
+  "attachmentFolderPath": "content/posts/attachments",
   "useMarkdownLinks": true,
   "newLinkFormat": "relative",
-  "attachmentFolderPath": "./",
-  "userIgnoreFilters": [
-    "public/",
-    "result"
-  ],
-  "alwaysUpdateLinks": true,
-  "pdfExportSettings": {
-    "includeName": true,
-    "pageSize": "A4",
-    "landscape": false,
-    "margin": "2",
-    "downscalePercent": 100
-  }
+  "alwaysUpdateLinks": true
 }

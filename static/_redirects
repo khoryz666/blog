@@ -1,0 +1,11 @@
+# Addresses from before the December 2026 rebrand, so shared links still work.
+/resume /web-resume/ 301
+/resume/ /web-resume/ 301
+/resume-ms/ /web-resume/ms/ 301
+/resume-zh/ /web-resume/zh/ 301
+/resume-systems/ /ai-resume/ 301
+/resume-systems-ms/ /ai-resume/ms/ 301
+/resume-systems-zh/ /ai-resume/zh/ 301
+/archives/ /posts/ 301
+/search/ /posts/ 301
+/post/* /posts/:splat 301

@@ -1,0 +1,16 @@
+<footer class="site-footer" id="subscribe">
+  <div class="wrap">
+    <div class="subscribe">
+      <h2>Get new posts</h2>
+      <p>Paste this address into any RSS reader.</p>
+      {{- $feed := "rss.xml" | absURL }}
+      <div class="copy-field"><a href="{{ $feed }}">{{ $feed | strings.TrimPrefix "https://" }}</a><button type="button" data-copy="{{ $feed }}">Copy</button></div>
+    </div>
+    <nav class="contacts" aria-label="Contact">
+      {{- range .Site.Params.contacts }}
+      <a href="{{ .url | safeURL }}" rel="me">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    <p class="copyright">© {{ now.Year }} {{ .Site.Copyright }}</p>
+  </div>
+</footer>

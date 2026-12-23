@@ -1,0 +1,13 @@
+{{- /* Links as Obsidian writes them: [text](Other%20post.md) becomes the address of that post. */ -}}
+{{- $href := .Destination -}}
+{{- $url := urls.Parse $href -}}
+{{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
+  {{- with .PageInner.GetPage (urls.PathUnescape $url.Path) -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href (anchorize .) }}{{ end -}}
+  {{- else -}}
+    {{- errorf "Link to a post that does not exist or is still a draft: %q in %s" $href .PageInner.File.Path -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

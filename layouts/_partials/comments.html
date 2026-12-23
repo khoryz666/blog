@@ -1,0 +1,23 @@
+{{- /* js/comments.ts fills this in when it scrolls into view. The server side is functions/api/comments.ts. */}}
+<section class="comments" id="comments" data-page="{{ .RelPermalink }}">
+  <h2>Comments</h2>
+  <form class="comment-form">
+    <label for="comment-text">Leave a comment</label>
+    <textarea id="comment-text" name="text" maxlength="4000" required></textarea>
+    <div class="comment-who">
+      <p><label for="comment-name">Name (optional)</label><input id="comment-name" name="name" maxlength="40" autocomplete="nickname"></p>
+      <button class="button" type="submit">Post comment</button>
+    </div>
+    {{- /* A trap: people never see it, simple bots fill it in. */}}
+    <p class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <p class="hint">No account needed.<span data-google hidden> You can also <button class="link" type="button">sign in with Google</button>.</span></p>
+    <p class="status" role="status"></p>
+  </form>
+  <div class="comment-list"></div>
+  <template id="comment">
+    <article class="comment"><span class="comment-mark"><svg viewBox="-190 -190 380 380" aria-hidden="true"><path d="M96.6 -154.6C-89 -153 -176.5 -12.9 -96.6 154.6C-117.4 48.3 -56.2 5.5 0 0C56.2 -5.5 117.4 -48.3 96.6 -154.6Z"/></svg></span><div class="comment-body"><p class="comment-top"><strong></strong><time></time></p><p class="comment-text"></p><p class="comment-actions"></p></div></article>
+  </template>
+  <template id="author-mark">{{ partial "logo.html" (dict) }}</template>
+  <noscript><p>Comments need JavaScript. You can also <a href="{{ partial "email.html" . | safeURL }}">send me an email</a>.</p></noscript>
+</section>
+{{ partial "script.html" "comments" }}

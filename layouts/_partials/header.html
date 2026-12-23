@@ -1,0 +1,25 @@
+{{- $page := . }}
+{{- $post := and .IsPage (eq .Section "posts") }}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">{{ partial "logo.html" (dict "size" 40 "reading" $post) }}hongye</a>
+    <nav class="menu" aria-label="Main">
+      {{- partial "menu.html" $page }}
+      <a class="icon" href="/posts/#search" aria-label="Search posts" title="Search posts">{{ partial "icon.html" "search" }}</a>
+      <button class="icon" type="button" data-theme-toggle aria-label="Light or dark" title="Light or dark">{{ partial "icon.html" "theme" }}</button>
+    </nav>
+    <button class="icon menu-open" type="button" popovertarget="phone-menu" aria-label="Open menu">{{ partial "icon.html" "menu" }}</button>
+  </div>
+</header>
+{{- /* A native popover: it opens and closes, with Escape too, without any script. */}}
+<div class="phone-menu" id="phone-menu" popover>
+  <div class="phone-menu-top">
+    <a class="brand" href="/">{{ partial "logo.html" (dict "size" 40) }}hongye</a>
+    <button class="icon" type="button" popovertarget="phone-menu" popovertargetaction="hide" aria-label="Close menu">{{ partial "icon.html" "close" }}</button>
+  </div>
+  <nav aria-label="Main">{{ partial "menu.html" $page }}</nav>
+  <div class="phone-menu-bottom">
+    <a class="button line" href="/posts/#search">Search</a>
+    <button class="button line" type="button" data-theme-toggle>Light or dark</button>
+  </div>
+</div>

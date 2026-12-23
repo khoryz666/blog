@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap medium">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.intro }}</p>
+  <div class="versions">
+    {{- range $version := .Params.versions }}
+    {{- with $.Site.GetPage .page }}
+    <section>
+      <h2>{{ $version.title }}</h2>
+      <p>{{ $version.text }}</p>
+      <a class="button" href="{{ .RelPermalink }}" aria-label="Open resume, {{ $version.title }}">Open resume</a>
+      <p class="languages">{{ range after 1 (partial "resume-languages.html" .) }}<a href="{{ .page.RelPermalink }}" lang="{{ .language }}">{{ .name }}</a>{{ end }}</p>
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
+</div>
+{{ end }}

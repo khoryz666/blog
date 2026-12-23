@@ -1,0 +1,32 @@
+/* Every colour and size of the site. Light is 霜叶, dark is 暮秋: the two versions of the logo.
+   light-dark() picks by color-scheme, so nothing else in the CSS needs to know about themes. */
+@font-face {
+  font-family: Figtree;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(/fonts/figtree-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono-latin.woff2) format("woff2");
+}
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#FFFDFA, #211210);   /* the page */
+  --band: light-dark(#F6ECDD, #4A2620);    /* header, hero, footer: the logo's own background */
+  --shade: light-dark(#F8F1E7, #2E1A17);   /* code, callouts */
+  --ink: light-dark(#3A211A, #F3DFC2);     /* text */
+  --soft: light-dark(#6B4A3E, #D9BC9F);    /* less important text */
+  --rule: light-dark(#EADCCB, #4D302A);    /* lines between things */
+  --edge: light-dark(#A98B76, #9A7363);    /* borders of things you can use */
+  --accent: light-dark(#A63A28, #F09A78);  /* links, main buttons */
+  --leaf: light-dark(#B8432F, #D65F3C);    /* the logo's leaf */
+  --line: light-dark(#5A3226, #F3DFC2);    /* the logo's line */
+  --track: light-dark(#E3CDB8, #6E453B);   /* the logo's line before it is drawn */
+  --sans: Figtree, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }

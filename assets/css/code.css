@@ -1,0 +1,8 @@
+/* Code colours, from the leaf's own autumn. Class names are Chroma's. */
+.chroma :is(.k, .kd, .kn, .kr, .kc, .ow) { color: light-dark(#A63A28, #F09A78); }
+.chroma :is(.s, .s1, .s2, .sa, .sb, .se, .sc, .si) { color: light-dark(#56642A, #B9C37F); }
+.chroma :is(.c, .c1, .cm, .cs, .cp, .ch) { color: light-dark(#7A5A4E, #B8988A); }
+.chroma :is(.m, .mi, .mf, .mh, .il, .kt, .nb, .bp) { color: light-dark(#8A5A0B, #E3B25E); }
+.chroma :is(.nf, .fm, .nc, .nt, .nd) { color: light-dark(#7A2F52, #E3A0BC); }
+.chroma .gd { color: light-dark(#A63A28, #F09A78); }
+.chroma .gi { color: light-dark(#56642A, #B9C37F); }

@@ -1,0 +1,7 @@
+{{- /* Resume pages live at /web-resume and /ai-resume, but belong to the Resume entry. Tags belong to Posts. */}}
+{{- $here := .Section | default (path.Base .Path) }}
+{{- if in (slice "web-resume" "ai-resume") $here }}{{ $here = "resumes" }}{{ end }}
+{{- if eq $here "tags" }}{{ $here = "posts" }}{{ end }}
+{{- range .Site.Menus.main }}
+      <a href="{{ .URL }}"{{ if eq (path.Base .PageRef) $here }} aria-current="true"{{ end }}>{{ .Name }}</a>
+{{- end }}

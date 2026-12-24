@@ -21,3 +21,4 @@
 !.obsidian/templates.json
 !.obsidian/community-plugins.json
 !.obsidian/plugins/
+.obsidian/plugins/obsidian-git/obsidian_askpass.sh

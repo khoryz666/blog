@@ -1,7 +1,6 @@
 baseURL = "https://hongyeblog.pages.dev/" # the live URL, with a trailing slash
 locale = "en"
 title = "hongye"
-copyright = "hongye"
 enableRobotsTXT = true
 hasCJKLanguage = true # counts Chinese words properly for "min read"
 timeZone = "Asia/Kuala_Lumpur" # so a post dated today is live today
@@ -40,12 +39,9 @@ disableKinds = ["rss"] # one feed only, made from the home page: see [outputs]
 
 [params]
   author = "Khor Yu Zhuang"
-  description = "活着最大的乐趣，就在于可以看到变数" # for pages and the feed without their own summary
+  description = "活着最大的乐趣，在于可以看到变数" # for pages and the feed without their own summary
 
   # The contact links in the footer and on the resumes.
-  [[params.contacts]]
-    name = "Email"
-    url = "mailto:khoryz666@gmail.com"
   [[params.contacts]]
     name = "GitHub"
     url = "https://github.com/khoryz666"
@@ -55,22 +51,29 @@ disableKinds = ["rss"] # one feed only, made from the home page: see [outputs]
   [[params.contacts]]
     name = "Discord"
     url = "https://discordapp.com/users/759381914548568094"
+  [[params.contacts]]
+    name = "Email"
+    url = "mailto:khoryz666@gmail.com"
 
 # The top menu. pageRef points at a page in content/.
 [menus]
   [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 1
+  [[menus.main]]
     name = "Posts"
     pageRef = "/posts"
-    weight = 1
+    weight = 2
   [[menus.main]]
     name = "Resume"
     pageRef = "/resumes"
-    weight = 2
+    weight = 3
   [[menus.main]]
     name = "Friends"
     pageRef = "/friends"
-    weight = 3
+    weight = 4
   [[menus.main]]
     name = "About"
     pageRef = "/about"
-    weight = 4
+    weight = 5

@@ -1,27 +1,61 @@
-/* Home. The hero is exactly as tall as the leaf's scene, and the logo in it is drawn at the scene's own scale,
-   so when the scene ends the logo is already in its place. js/leaf.js relies on these numbers: 480 and 380. */
-.hero { background: var(--band); overflow: hidden; }
-.hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; min-height: 480px; }
-.hero-words { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; max-width: 480px; font-size: 1.1875rem; color: var(--soft); }
-.hero h1 { color: var(--ink); font-size: clamp(3rem, 2.2rem + 3vw, 4.25rem); line-height: 1.05; letter-spacing: -.025em; }
-.motto { color: var(--ink); font-size: 1.375rem; line-height: 1.6; }
-.hero p { text-wrap: balance; }
-.hero .actions { padding-top: 8px; }
-.hero-mark { position: relative; flex: none; width: 380px; height: 380px; }
-.hero-logo, .hero-logo svg { width: 100%; height: 100%; }
-/* The living logo draws on a 480 box around the 380 one. */
-.hero-live { position: absolute; inset: -13.158%; }
-.hero-scene { position: absolute; top: 50%; left: 50%; width: max(100vw - 596px, 444px); height: 480px; transform: translate(-50%, -50%);
-  mask-image: linear-gradient(90deg, transparent calc(50% - 340px), #000 calc(50% - 190px)); }
-.sections { display: flex; flex-direction: column; gap: 64px; padding-block: 64px 72px; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; }
-.section-head a { font-weight: 500; }
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px 40px; margin-top: 20px; }
-.projects h3 { font-size: 1.25rem; font-weight: 700; }
-.projects p { margin-top: 4px; color: var(--soft); }
-@media (max-width: 900px) { .hero-mark { width: 280px; height: 280px; } }
-@media (max-width: 720px) {
-  .hero .wrap { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 20px; min-height: 0; padding-block: 24px 40px; }
-  .hero-mark { width: 148px; height: 148px; margin-left: -14px; }
-  .motto { font-size: 1.25rem; text-wrap: balance; }
+/* Home. Two columns of slabs from 760 px: the name at the bottom left, the writing on the right.
+   Below that the writing stands above the name. js/hero.ts measures all of this, so it can change freely. */
+.home .site-header { position: absolute; inset: 0 0 auto; }
+.hero { --split: 52%; position: relative; height: clamp(700px, 100svh, 1000px); overflow: hidden; background: url(/grain.png); touch-action: pan-y; } /* a finger draws sideways and still scrolls up and down */
+.hero canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The joints between the hero's slabs */
+.hero::before, .hero::after { content: ""; position: absolute; background: var(--joint); }
+.hero::before { left: var(--split); top: 0; width: 3px; height: 100%; box-shadow: 1px 0 0 var(--joint-light); }
+.hero::after { left: 0; top: 44.4%; width: var(--split); height: 3px; box-shadow: 0 1px 0 var(--joint-light); }
+.hero-motto { position: absolute; z-index: 2; inset: 96px 24px 12px calc(var(--split) + 24px); pointer-events: none; }
+.motto { display: block; width: 100%; height: 100%; overflow: visible; }
+.motto-ink { fill: var(--wet); }
+.hero-words { position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(40px, 6.4vh, 64px); max-width: calc(var(--split) - var(--gutter) - 10px); pointer-events: none; }
+.hero h1 { margin-left: -.045em; font-size: clamp(5.75rem, 13.1vw, 15rem); line-height: .86; }
+.hero-words p { max-width: 480px; margin-top: 34px; font-size: clamp(1.1875rem, 1rem + .7vw, 1.625rem); line-height: 1.4; text-wrap: balance; }
+.hero-hint { position: absolute; z-index: 2; left: var(--gutter); top: 134px; color: var(--soft); font-size: 1.25rem; pointer-events: none; }
+.hero-again { position: absolute; z-index: 2; left: calc(var(--split) + 40px); top: 124px; }
+
+.job { position: relative; display: grid; grid-template-columns: 39% minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 64px; margin-bottom: 6px; padding: 0 var(--gutter); }
+.deep .job { min-height: 100px; }
+.slab { padding: 38px 0 34px; }
+.slab:nth-of-type(odd) { background: var(--stone-2); }
+.slab.reading { padding: 52px var(--gutter) 56px; background: var(--reading); }
+.slab > h2 { margin-bottom: 14px; padding-inline: var(--gutter); color: var(--soft); font-size: 1.25rem; font-weight: 500; letter-spacing: 0; }
+.slab.reading > h2 { padding: 0; }
+.job > :not(.band) { position: relative; }
+.job h3 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -.03em; }
+.deep .job h3 { font-size: clamp(2.75rem, 5.3vw, 5rem); }
+.job p { font-size: 1.1875rem; }
+.job .job-date { font-size: 1.0625rem; }
+.all { display: inline-block; margin-top: 18px; padding: 10px 0; font-size: 1.1875rem; font-weight: 600; }
+/* Water. It starts across the whole slab and dries back to --k. Pointing at a project wets it again. */
+.band { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; transform: scaleX(var(--k)); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .8, .2, 1); animation: dry 1.8s cubic-bezier(.3, 0, .2, 1); }
+.band path, .pools path { fill: var(--water); stroke: var(--tide); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.job:is(:hover, :focus-within) .band { transform: scaleX(1); }
+@keyframes dry { from { transform: scaleX(1); } }
+
+@media (max-width: 1099px) {
+  .hero-again { left: var(--gutter); top: 176px; }
+}
+@media (max-width: 759px) {
+  /* The writing's slab is --tall high; the name follows under it. */
+  .hero { --tall: clamp(610px, 110vw, 800px); height: auto; padding-top: var(--tall); }
+  .hero::before { display: none; }
+  .hero::after { top: var(--tall); width: 100%; }
+  .hero-motto { inset: 78px 20px auto 94px; height: calc(var(--tall) - 118px); }
+  .hero-words { position: relative; left: 0; bottom: 0; max-width: none; padding: 40px 20px 26px 24px; }
+  .hero h1 { font-size: clamp(4.5rem, 23.6vw, 10rem); }
+  .hero-words p { margin-top: 18px; }
+  .hero-hint { display: none; }
+  .hero-again { left: 20px; top: calc(var(--tall) - 62px); }
+  .slab { padding: 26px 0 22px; }
+  .slab.reading { padding-block: 36px 40px; }
+  .slab > h2 { margin-bottom: 10px; font-size: 1.125rem; }
+  .job { grid-template-columns: 1fr; align-content: center; gap: 3px; min-height: 88px; }
+  .deep .job { min-height: 108px; }
+  .job h3 { font-size: 1.75rem; }
+  .deep .job h3 { font-size: 2.375rem; }
+  .job p { font-size: 1rem; line-height: 1.35; }
+  .job .job-date { display: none; }
 }

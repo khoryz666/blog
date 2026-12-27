@@ -1,0 +1,37 @@
+{{- /* Six months from left to right, one row per project, water where there was work. The right edge is today, under the leaf. */}}
+{{ define "main" }}
+{{- $from := time.AsTime hugo.Data.water.from }}
+{{- $end := $from.AddDate 0 0 182 }}
+{{- $months := slice }}
+{{- $start := $from }}
+{{- range seq 7 }}
+  {{- $next := (time.AsTime (printf "%s-01" ($start.Format "2006-01"))).AddDate 0 1 0 }}
+  {{- if $next.After $end }}{{ $next = $end }}{{ end }}
+  {{- $days := math.Round (div ($next.Sub $start).Hours 24) }}
+  {{- if gt $days 0 }}{{ $months = $months | append (dict "days" $days "name" (cond (lt $days 14) "" ($start.Format "Jan"))) }}{{ end }}
+  {{- $start = $next }}
+{{- end }}
+<h1 class="big">{{ .Title }}</h1>
+<div class="timeline">
+  <div class="months" aria-hidden="true">{{ range $months }}<span style="flex-grow:{{ .days }}"></span>{{ end }}</div>
+  <div class="months month-names" aria-hidden="true">{{ range $months }}<span style="flex-grow:{{ .days }}">{{ .name }}</span>{{ end }}{{ partial "logo.html" (dict "size" 46) }}</div>
+  {{- $projects := partial "projects.html" . }}
+  {{- range .Params.groups }}
+  <section class="lane-group{{ if eq . "Deep work" }} deep{{ end }}">
+    <h2>{{ . }}</h2>
+    {{- range where $projects "group" . }}
+    <article class="lane" id="{{ .key }}">
+      <div class="lane-words">
+        <h3>{{ partial "project-name.html" . }}</h3>
+        <p>{{ .line }}</p>
+        {{- with .posts }}
+        <p>{{ cond (eq (len .) 1) "Post:" "Posts:" }} {{ range $i, $post := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
+        {{- end }}
+      </div>
+      {{- if .waiting }}<p class="lane-waiting">Starts in {{ .start }}</p>{{ else }}{{ partial "water-pools.html" . }}{{ end }}
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

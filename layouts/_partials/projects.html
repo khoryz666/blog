@@ -1,0 +1,15 @@
+{{- /* Every project from content/projects.md, with its link, its posts and its water. Home and /projects both start here. */ -}}
+{{- $page := site.GetPage "/projects" -}}
+{{- $water := hugo.Data.water -}}
+{{- $list := slice -}}
+{{- range $page.Params.projects -}}
+  {{- if not (in $page.Params.groups .group) }}{{ errorf "content/projects.md: %q is in the group %q, which is not in groups" .key .group }}{{ end -}}
+  {{- if and .private .repo }}{{ errorf "content/projects.md: %q is private, so its repo must not be written here. Put it in PRIVATE_REPOS." .key }}{{ end -}}
+  {{- $link := .url | default (cond (isset . "repo") (printf "https://github.com/%s" .repo) "") -}}
+  {{- $list = $list | append (merge . (dict
+    "link" $link
+    "waiting" (gt (int (.start | default 0)) now.Year)
+    "posts" (where site.RegularPages "Params.project" .key)
+    "water" (index $water.projects .key | default dict))) -}}
+{{- end -}}
+{{- return $list -}}

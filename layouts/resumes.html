@@ -1,6 +1,6 @@
 {{ define "main" }}
-<div class="wrap medium">
-  <h1>{{ .Title }}</h1>
+<div class="wrap">
+  <h1 class="big">{{ .Title }}</h1>
   <p class="lead">{{ .Params.intro }}</p>
   <div class="versions">
     {{- range $version := .Params.versions }}

@@ -1,0 +1,21 @@
+{{- /*
+  The finished writing: three columns read from the right, with the leaf as the seal under the signature.
+  This is what shows without JavaScript, and what js/hero.ts writes towards: it reads each character's place from data-at,
+  so the layout lives only here. The numbers are units of the viewBox; css/home.css decides how big that is.
+*/ -}}
+{{- $strokes := resources.Get "handwriting/strokes.json" | transform.Unmarshal -}}
+{{- $columns := slice
+  (dict "name" "motto-1" "x" 1120 "y" 150 "step" 98 "size" 0.106)
+  (dict "name" "motto-2" "x" 962 "y" 150 "step" 98 "size" 0.106)
+  (dict "name" "signature" "x" 812 "y" 470 "step" 74 "size" 0.078) -}}
+<svg class="motto" role="img" aria-label="{{ .Params.motto }}" lang="zh" viewBox="766 100 412 788"><g class="motto-ink" fill-rule="evenodd">
+{{- range $column := $columns -}}
+  {{- $paths := findRESubmatch ` d="([^"]+)"` (resources.Get (printf "handwriting/%s.svg" .name)).Content -}}
+  {{- range $i, $char := index $strokes .name -}}
+    {{- $y := add $column.y (mul $i $column.step) -}}
+    {{- /* cx and cy are the character's own middle. */ -}}
+<path data-at="{{ $column.x }} {{ $y }} {{ $column.size }}" transform="translate({{ printf "%.1f" (sub $column.x (mul $char.cx $column.size)) }} {{ printf "%.1f" (sub $y (mul $char.cy $column.size)) }}) scale({{ $column.size }})" d="{{ index (index $paths $i) 1 }}"/>
+  {{- end -}}
+{{- end -}}
+</g><g class="logo" transform="translate(815 799) scale(.163)"><g class="motto-seal">{{ partial "logo-paths.html" . }}</g></g></svg>
+{{- /**/ -}}

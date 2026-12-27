@@ -1,7 +1,7 @@
 {{- /* One resume. "Download PDF" is the browser's own "Save as PDF", so the PDF always matches the page. */}}
 {{ define "main" }}
 {{- $here := . }}
-<div class="wrap paper">
+<div class="column paper">
   <div class="resume-bar">
     <nav class="tabs" aria-label="Language">
       {{- range partial "resume-languages.html" . }}

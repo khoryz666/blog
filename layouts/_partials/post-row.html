@@ -1,5 +1,6 @@
-{{- /* One line in a list of posts. */}}
-<article class="row"{{ with .id }} data-post="{{ . }}"{{ end }}>
-  <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format .format }}</time>
-  <div><h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>{{ with .page.RawSummary }}<p>{{ . }}</p>{{ end }}</div>
+{{- /* One post in a list. */}}
+<article class="entry" data-post="{{ .RelPermalink }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+  <h3><a class="wash" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- with .RawSummary }}<p>{{ . }}</p>{{ end }}
 </article>

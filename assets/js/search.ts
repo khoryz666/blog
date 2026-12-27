@@ -2,7 +2,6 @@
 // which has no spaces to split on. The index is fetched when someone starts to search.
 const box = document.querySelector<HTMLInputElement>("#search")!;
 const rows = [...document.querySelectorAll<HTMLElement>("[data-post]")];
-const years = [...document.querySelectorAll<HTMLElement>(".year")];
 const none = document.getElementById("no-results")!;
 let index: Promise<Map<string, string>> | undefined;
 const load = () => (index ??= fetch("/search.json").then((r) => r.json())
@@ -17,7 +16,6 @@ async function find() {
     row.hidden = !words.every((w) => text.includes(w));
     if (!row.hidden) found++;
   }
-  for (const y of years) y.hidden = !y.querySelector("[data-post]:not([hidden])");
   none.hidden = found > 0;
 }
 box.addEventListener("focus", () => void load().catch(() => (index = undefined)), { once: true });

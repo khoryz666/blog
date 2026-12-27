@@ -1,28 +1,30 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-words">
-      <h1>hongye</h1>
-      <p class="motto" lang="zh">{{ .Params.motto }}</p>
-      <p>{{ .RawSummary }}</p>
-      <p class="actions"><a class="button" href="/resumes/">See my resume</a><a class="button line" href="#subscribe">Subscribe</a></p>
-    </div>
-    {{- /* js/site.ts brings this to life. The plain logo is what shows first, and without scripts. */}}
-    <div class="hero-mark" data-leaf-hero role="img" aria-label="hongye logo"><div class="hero-logo">{{ partial "logo.html" (dict) }}</div></div>
-  </div>
+{{- $hero := resources.Get "js/hero.ts" | js.Build (dict "format" "esm" "minify" true "target" "es2022") | fingerprint }}
+{{- /* js/site.ts fetches the hero's script after the page has rendered. Without it, the finished writing simply stays. */}}
+<section class="hero" data-hero="{{ $hero.RelPermalink }}">
+  <div class="hero-motto">{{ partial "motto.html" . }}</div>
+  <p class="hero-hint" hidden>Draw on the stone. Touch a character.</p>
+  <button class="button line hero-again" type="button" hidden>Write it again</button>
+  <div class="hero-words"><h1>hongye</h1><p>{{ .RawSummary }}</p></div>
 </section>
-<div class="wrap sections">
-  <section>
-    <div class="section-head"><h2>Latest posts</h2><a href="/posts/">All posts</a></div>
-    {{- range first 5 (where .Site.RegularPages "Section" "posts") }}{{ partial "post-row.html" (dict "page" . "format" "2 Jan 2006") }}{{ end }}
-  </section>
-  <section>
-    <h2>Things I built</h2>
-    <div class="projects">
-      {{- range .Params.projects }}
-      <div><h3><a href="{{ .url }}">{{ .name }}</a></h3><p>{{ .text }}</p></div>
-      {{- end }}
-    </div>
-  </section>
-</div>
+{{- $projects := partial "projects.html" . }}
+{{- $most := 1 }}{{ range $projects }}{{ $most = math.Max $most (.water.month | default 0) }}{{ end }}
+{{- range (site.GetPage "/projects").Params.groups }}
+<section class="slab{{ if eq . "Deep work" }} deep{{ end }}">
+  <h2>{{ . }}</h2>
+  {{- range where $projects "group" . }}
+  <article class="job">
+    {{- if .water.month }}{{ partial "water-band.html" (dict "key" .key "month" .water.month "most" $most) }}{{ end }}
+    <h3>{{ partial "project-name.html" . }}</h3>
+    <p>{{ .line }}</p>
+    <p class="job-date">{{ if .waiting }}{{ .start }}{{ else }}{{ with .water.last }}{{ $last := time.AsTime . }}{{ $last.Format (cond (eq $last.Year now.Year) "2 Jan" "2 Jan 2006") }}{{ end }}{{ end }}</p>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+<section class="slab reading">
+  <h2>Posts</h2>
+  {{- range first 5 (where .Site.RegularPages "Section" "posts") }}{{ partial "post-row.html" . }}{{ end }}
+  <a class="all" href="/posts/">All posts</a>
+</section>
 {{ end }}

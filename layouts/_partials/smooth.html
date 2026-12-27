@@ -1,0 +1,10 @@
+{{- /* A closed, soft outline through a list of points (dict "x" "y"): each point pulls the line, and the line passes midway between them. */ -}}
+{{- $points := . -}}
+{{- $last := index $points (sub (len $points) 1) -}}
+{{- $first := index $points 0 -}}
+{{- $d := printf "M%.1f %.1f" (div (add $last.x $first.x) 2.0) (div (add $last.y $first.y) 2.0) -}}
+{{- range $i, $p := $points -}}
+  {{- $next := index $points (mod (add $i 1) (len $points)) -}}
+  {{- $d = printf "%sQ%.1f %.1f %.1f %.1f" $d (float $p.x) (float $p.y) (div (add $p.x $next.x) 2.0) (div (add $p.y $next.y) 2.0) -}}
+{{- end -}}
+{{- return printf "%sZ" $d -}}

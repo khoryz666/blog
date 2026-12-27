@@ -19,6 +19,7 @@ Press Publish again to update a post. Run *Unpublish* from the command palette (
 
 - The file name is the address. `My first post.md` is at `/posts/my-first-post/`.
 - `summary` and `tags` at the top are optional.
+- `project: qorfinder` at the top links the post and that project to each other. Use a `key` from `content/projects.md`.
 - Publish sends every vault change, including drafts. Drafts stay hidden.
 - Inline maths is `$x^2$`. Display maths uses `$$`. Write a price range as `USD 5 to 10`.
 - Callouts such as `> [!note] Title` work.
@@ -30,7 +31,9 @@ If a picture or link is missing, GitHub emails you and the live blog stays as it
 
 | What | Where |
 | --- | --- |
-| Home: motto, intro, things I built | `content/_index.md` |
+| Home: intro | `content/_index.md` |
+| Projects, on the home page and `/projects` | `content/projects.md` |
+| My handwriting | `assets/handwriting/`: the finished shapes, and the pen strokes in writing order |
 | About | `content/about.md` |
 | Friends | `content/friends.md` |
 | Resumes | `content/web-resume/` and `content/ai-resume/`: `_index.md` is English, `ms.md` Malay, `zh.md` Chinese |
@@ -39,6 +42,23 @@ If a picture or link is missing, GitHub emails you and the live blog stays as it
 | Colours, fonts, sizes | `assets/css/tokens.css` |
 
 On a resume, `### Title *Date*` puts the date on the right. *Download PDF* prints the page. `/web-resume/?download` opens the print view directly.
+
+## Projects and their water
+
+Water means work. On the home page a longer band is more commits in the last 30 days. On `/projects` wider water is more commits that week.
+
+To add a project, add an entry to `content/projects.md`. The comments there explain each field. Then:
+
+- **Public repo:** set `repo: owner/name`. Nothing else to do.
+- **Private repo:** set `private: true` and never write the repo there. Add it to the `PRIVATE_REPOS` secret of [khoryz666/khoryz666](https://github.com/khoryz666/khoryz666), which is JSON: `{"kefos":"owner/repo"}`.
+- **Not started:** set `start: 2027`.
+
+How the numbers get here:
+
+1. Every six hours the bot in khoryz666/khoryz666 reads `content/projects.md` and counts my commits. It writes only counts and dates to `assets/water.json`, never a repo name.
+2. Once a day `.github/workflows/water.yml` downloads that file, checks it, and commits `data/water.json` if it changed. If the download fails, the last good file stays.
+
+To bring new numbers in now, run *Water* under *Actions*, or `nix run .#water`.
 
 ## Comments and setup
 
@@ -51,6 +71,8 @@ Set these secrets in the GitHub repo under *Settings, Secrets and variables, Act
 | `CLOUDFLARE_API_TOKEN` | A token with *Cloudflare Pages: Edit* and *D1: Edit* |
 | `CLOUDFLARE_ACCOUNT_ID` | Your account ID |
 | `COMMENTS_KEY` | A long password you choose. It opens `/moderate/`. Without it comments work but moderation does not. |
+
+The water needs no secret here. Its two, `STATS_TOKEN` and `PRIVATE_REPOS`, belong to khoryz666/khoryz666.
 
 Then push. The first run creates the Cloudflare project and the database. If you delete the project, the next push brings it back.
 
@@ -73,16 +95,19 @@ Nix sees only files that git knows, so `git add` new files first.
 
 - **Every push** builds, tests and deploys the site.
 - **Every Monday** updates Hugo, Wrangler, the Obsidian Git plugin and the GitHub rank on the resumes. An update that breaks something is not used.
+- **Every day** brings in the water.
 - **Every month** updates the GitHub Actions.
 
 If Monday updates fail for several weeks in a row, run `nix flake update && nix flake check -L` and fix what it names. The blog keeps working in the meantime.
 
 ## How it is made
 
-Hugo builds the pages from `content/`, `layouts/` and `assets/`. `functions/api/` holds the comment server. `assets/logo/` holds the logo package and the living leaf. `scripts/` holds deploy and preview helpers. `tests/` covers the comment server and Obsidian buttons.
+Hugo builds the pages from `content/`, `layouts/` and `assets/`. `functions/api/` holds the comment server. `assets/js/hero.ts` writes the motto on the home page. `assets/logo/` holds the logo for this page. `scripts/` holds the commands below `nix run`. `tests/` covers the comment server, the water and the Obsidian buttons.
 
-The page needs one request to show. The leaf loads later and falls once on the first visit. It does not run for people who asked for less motion or less data, and it stops when scrolled past or when the device is slow. No outside theme, npm package or server is needed.
+The look is 地书, calligraphy written with water on stone. `assets/css/tokens.css` holds its three rules and every colour.
+
+The page needs one request to show. The writing loads later and is different every time. It draws only while something moves and is on screen, and uses fewer pixels on a slow device. People who asked for less motion or less data get the finished writing. No outside theme, npm package or server is needed.
 
 ## License
 
-[MIT](./LICENSE). The fonts [Figtree](https://github.com/erikdkennedy/figtree) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) are under the SIL Open Font License.
+[MIT](./LICENSE). The fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), [Literata](https://github.com/googlefonts/literata), [Figtree](https://github.com/erikdkennedy/figtree) (link previews) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) are under the SIL Open Font License.

@@ -1,0 +1,2 @@
+{{- /* A number from 0 to 1 made from a text. The same text always gives the same number, so water keeps its shape between builds. */ -}}
+{{- return div (mod (hash.FNV32a .) 1000) 1000.0 -}}

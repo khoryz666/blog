@@ -28,18 +28,17 @@ for (const pre of $$(".prose pre")) {
   box.replaceWith(frame); frame.append(box, b);
 }
 
-// Reading a post: the logo in the header draws itself, and the contents list follows along.
+// Reading a post: the water along the top spreads, and the contents list follows along.
 const text = document.querySelector<HTMLElement>("[data-reading]");
-const logo = document.querySelector<SVGElement>(".logo-reading");
-if (text && logo) {
-  root.classList.add("reading");
+const line = document.querySelector<HTMLElement>(".read-line");
+if (text && line) {
   const links = $$<HTMLAnchorElement>(".toc a");
   const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   let due = false;
   const update = () => {
     due = false;
     const r = text.getBoundingClientRect(), way = r.height - innerHeight * 0.6;
-    logo.style.setProperty("--read", String(way > 0 ? Math.min(1, Math.max(0, -r.top / way)) : 1));
+    line.style.setProperty("--read", String(way > 0 ? Math.min(1, Math.max(0, -r.top / way)) : 1));
     let now = -1;
     heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) now = i; });
     links.forEach((a, i) => (i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
@@ -60,16 +59,12 @@ if (print) {
   }
 }
 
-// The leaf. Fetched after everything else, and not at all for people who asked for less motion or less data.
-const hero = document.querySelector<HTMLElement>("[data-leaf-hero]");
-const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+// The writing on the home page. Fetched after everything else, and not at all for people who asked for less motion
+// or less data: they get the finished writing, which is already in the page.
+const hero = document.querySelector<HTMLElement>("[data-hero]");
+const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData || matchMedia("(prefers-reduced-data: reduce)").matches;
 if (hero && !saver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const begin = async () => {
-    let scene = false;
-    try { scene = !localStorage.leaf && innerWidth > 900; localStorage.leaf = "seen"; } catch {} // once per person
-    const { start } = await import(document.getElementById("site")!.dataset.leaf!);
-    start(hero, { scene: scene && scrollY < 200 });
-  };
+  const begin = async () => (await import(hero.dataset.hero!)).start(hero);
   const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(begin, { timeout: 2000 }) : setTimeout(begin, 200));
   document.readyState === "complete" ? idle() : addEventListener("load", idle);
 }

@@ -1,21 +1,23 @@
 /* Resumes: the chooser, the page, and the A4 sheet it prints to. */
 .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 48px 56px; }
-.versions section { border-top: 3px solid var(--leaf); padding-top: 22px; }
+.versions section { border-top: 3px solid var(--joint); box-shadow: inset 0 1px 0 var(--joint-light); padding-top: 24px; }
 .versions p { margin: 8px 0 20px; color: var(--soft); }
 .versions section > p:first-of-type { min-height: 3.3em; }
 .languages { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .languages a { padding: 8px 0; }
 
-.paper { max-width: 860px; padding-block: 40px 88px; }
+.column.paper { padding-top: 48px; }
+.paper > * { max-width: 800px; }
 .resume-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -16px; }
-.tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; color: var(--ink); font-size: 1rem; font-weight: 500; text-decoration: none; }
-.tabs a:hover, .tabs a[aria-current] { background: var(--band); }
+.tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: var(--ink); font-size: 1rem; font-weight: 500; text-decoration: none; }
+.tabs a:hover { background: var(--water); }
+.tabs a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .resume { font-size: 1.0625rem; line-height: 1.6; }
 .resume header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .spread { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 10px 0 0; padding: 0; list-style: none; }
 .highlights { font-weight: 600; }
-.resume h2 { margin: 30px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); color: var(--accent); font-size: 1.25rem; }
+.resume h2 { margin: 30px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--joint); font-size: 1.25rem; }
 .resume h3 { display: flow-root; margin: 14px 0 4px; font-size: 1.0625rem; line-height: 1.6; font-weight: 700; }
 /* "### Title *Date*" puts the date on the right. */
 .resume h3 em { float: right; margin-left: 24px; color: var(--soft); font-style: normal; font-weight: 400; }
@@ -26,7 +28,6 @@
 .resume dt { font-weight: 700; }
 .resume dd { margin: 0; }
 @media (max-width: 720px) {
-  .paper { padding-block: 24px 64px; }
   .tabs { margin-left: 0; }
   .tabs a { padding: 0 12px; }
   .resume dl { display: block; }
@@ -37,9 +38,10 @@
 
 @media print {
   @page { size: A4; margin: 9mm 12mm; }
-  :root:has(.resume) { color-scheme: light !important; --paper: #fff; --ink: #111; --soft: #444; --rule: #aaa; }
+  :root:has(.resume) { color-scheme: light !important; --reading: #fff; --ink: #111; --soft: #444; --joint: #aaa; }
   .resume-bar { display: none; }
-  .paper { max-width: none; padding: 0; }
+  .column.paper { padding: 0; }
+  .paper > * { max-width: none; }
   .resume { font-size: 9.25pt; line-height: 1.27; }
   .resume h1 { font-size: 18pt; line-height: 1.2; }
   .resume header .logo { display: block; width: 44px; height: 44px; }

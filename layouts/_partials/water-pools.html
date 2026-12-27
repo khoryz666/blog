@@ -1,0 +1,44 @@
+{{- /*
+  Six months of one project, as pools of water: 26 weeks of 30 units across, 100 units high.
+  A busy week swells the water, up to full width at 90 commits. Neighbouring busy weeks run into one pool.
+  The uneven edge comes from the project's key and the week's own date, so old water moves left but never changes shape.
+*/ -}}
+{{- $key := .key -}}
+{{- $weeks := .water.weeks | default slice -}}
+{{- $from := time.AsTime hugo.Data.water.from -}}
+{{- $total := 0 -}}
+{{- $pools := slice -}}
+{{- $top := slice -}}
+{{- $low := slice -}}
+{{- $tips := slice -}}
+{{- range $i, $n := $weeks -}}
+  {{- if $n -}}
+    {{- $total = add $total $n -}}
+    {{- $monday := $from.AddDate 0 0 (mul 7 $i) -}}
+    {{- $seed := printf "%s %s" $key ($monday.Format "2006-01-02") -}}
+    {{- $tips = $tips | append (dict "week" $i "text" (printf "Week of %s, %d %s" ($monday.Format "2 Jan") (int $n) (cond (eq (int $n) 1) "commit" "commits"))) -}}
+    {{- $x := add (mul 30 $i) 15 -}}
+    {{- $half := math.Max 6 (mul 46 (math.Sqrt (div (math.Min $n 90) 90.0))) -}}
+    {{- $up := mul $half (add 0.86 (mul 0.24 (partial "seeded.html" (printf "%s up" $seed)))) -}}
+    {{- $down := mul $half (add 0.86 (mul 0.24 (partial "seeded.html" (printf "%s down" $seed)))) -}}
+    {{- if not $top }}{{ $top = slice (dict "x" (sub $x 11.4) "y" 51) }}{{ end -}}
+    {{- $top = $top | append (dict "x" $x "y" (sub 50 $up)) -}}
+    {{- $low = slice (dict "x" $x "y" (add 50 $down)) | append $low -}}
+    {{- $lastWeek := eq (add $i 1) (len $weeks) -}}
+    {{- if $lastWeek -}}
+      {{- /* This week is not over, so its water runs off the edge. */ -}}
+      {{- $top = $top | append (dict "x" (add $x 45) "y" (sub 50 $up)) (dict "x" (add $x 45) "y" (add 50 $down)) -}}
+    {{- end -}}
+    {{- if or $lastWeek (not (index $weeks (add $i 1))) -}}
+      {{- if not $lastWeek }}{{ $top = $top | append (dict "x" (add $x 11.4) "y" 49) }}{{ end -}}
+      {{- $pools = $pools | append (partial "smooth.html" ($top | append $low)) -}}
+      {{- $top = slice -}}
+      {{- $low = slice -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $pools -}}
+{{- $pace := partial "seeded.html" (printf "%s flow" $key) -}}
+<div class="pools"><svg role="img" aria-label="{{ $total }} commits in the last 26 weeks" viewBox="0 0 780 100" preserveAspectRatio="none" style="animation-duration:{{ printf "%.2f" (add 1.3 (mul 1.4 $pace)) }}s">{{ range $pools }}<path d="{{ . }}"/>{{ end }}</svg>
+{{- range $tips }}<i style="--week:{{ .week }}"{{ if gt .week 17 }} class="late"{{ end }} data-tip="{{ .text }}"></i>{{ end }}</div>
+{{- end -}}

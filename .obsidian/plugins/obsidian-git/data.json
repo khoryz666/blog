@@ -3,6 +3,7 @@
   "commitDateFormat": "YYYY-MM-DD HH:mm",
   "listChangedFilesInMessageBody": true,
   "autoPullOnBoot": true,
+  "pullBeforePush": true,
   "syncMethod": "rebase",
   "importShellEnvironment": false
 }

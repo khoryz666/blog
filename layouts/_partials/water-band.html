@@ -1,0 +1,19 @@
+{{- /* The band of water behind a project on the home page: the longer it is, the more commits in the last 30 days.
+       Drawn full length, then squeezed with --k, so it can dry back to size when the page opens. A short band gets
+       fewer ripples and a longer tip, so they look the same once squeezed. */ -}}
+{{- $k := mul 0.93 (math.Sqrt (div (float .month) .most)) -}}
+{{- $ripples := math.Max 2 (math.Round (mul 17 $k)) -}}
+{{- $tip := math.Min 500 (div 44 $k) -}}
+{{- $step := div (sub 1296 $tip) $ripples -}}
+{{- $top := slice -}}
+{{- $low := slice -}}
+{{- range $i := seq 0 $ripples -}}
+  {{- $x := sub (mul $i $step) 40 -}}
+  {{- $top = $top | append (dict "x" $x "y" (add 4 (mul 7 (partial "seeded.html" (printf "%s top %d" $.key $i))))) -}}
+  {{- $low = slice (dict "x" $x "y" (sub 96 (mul 7 (partial "seeded.html" (printf "%s low %d" $.key $i))))) | append $low -}}
+{{- end -}}
+{{- $end := mul $tip 0.3 (partial "seeded.html" (printf "%s end" .key)) -}}
+{{- /* It comes from beyond the left edge. */ -}}
+{{- $points := slice (dict "x" -900 "y" 8) | append $top | append (dict "x" 1274 "y" 10) (dict "x" 1282 "y" 36) (dict "x" (sub 1274 $end) "y" 78) | append $low | append (dict "x" -900 "y" 92) -}}
+<svg class="band" aria-hidden="true" viewBox="0 0 1280 100" preserveAspectRatio="none" style="--k:{{ printf "%.3f" $k }}"><path d="{{ partial "smooth.html" $points }}"/></svg>
+{{- /**/ -}}

@@ -3,7 +3,8 @@
 <head>
 {{ partial "head.html" . }}
 </head>
-<body>
+{{- /* Home and /projects are bare stone. Every other page is for reading, on a paler one. */}}
+<body{{ if .IsHome }} class="stone home"{{ else if eq .Layout "projects" }} class="stone"{{ end }}>
 <a class="skip" href="#main">Skip to content</a>
 {{ partial "header.html" . }}
 <main id="main">{{ block "main" . }}{{ end }}</main>

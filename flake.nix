@@ -57,6 +57,12 @@
           text = builtins.readFile ./scripts/rank.sh;
         };
 
+        water = pkgs.writeShellApplication {
+          name = "water";
+          runtimeInputs = [ pkgs.nodejs ];
+          text = "node ${./scripts/water.ts}";
+        };
+
         obsidian = pkgs.writeShellApplication {
           name = "obsidian";
           text = ''
@@ -69,7 +75,7 @@
         };
       });
 
-      # `nix flake check` builds the site and tests the comment server and the Obsidian buttons.
+      # `nix flake check` builds the site and tests the comment server, the water and the Obsidian buttons.
       checks = forAllSystems (pkgs: {
         site = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
         tests = pkgs.runCommand "blog-tests" { nativeBuildInputs = [ pkgs.nodejs ]; } ''

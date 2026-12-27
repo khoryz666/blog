@@ -57,3 +57,7 @@ test("Nothing is sent from another file, and a missing Git plugin is explained",
 test("the Git plugin still has the command that Publish uses", () => {
   assert.match(read(".obsidian/plugins/obsidian-git/main.js"), /id:"push",name:"Commit-and-sync"/);
 });
+test("Publish takes in what the bots pushed before it pushes", () => {
+  const { pullBeforePush, syncMethod } = JSON.parse(read(".obsidian/plugins/obsidian-git/data.json"));
+  assert.deepEqual([pullBeforePush, syncMethod], [true, "rebase"]);
+});

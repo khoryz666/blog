@@ -15,8 +15,8 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "rss.xml" | absURL }}">
-<meta name="theme-color" content="#F6ECDD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#4A2620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#CBD6D3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D2829" media="(prefers-color-scheme: dark)">
 {{- /* Link previews on social apps. */}}
 {{- $card := partial "card.html" . }}
 <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -50,15 +50,14 @@
 {{- end }}
 {{- /* Runs before the first paint, so a saved theme never flashes. */}}
 <script>try{var t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 {{- /* All CSS is in the page: it is small, and the page paints after a single request. */}}
 {{- $names := slice "tokens" "base" "parts" "home" "resume" }}
 {{- if $post }}{{ $names = $names | append "code" }}{{ end }}
+{{- if eq .Layout "projects" }}{{ $names = $names | append "projects" }}{{ end }}
 {{- if or $post .Params.comments (eq .Layout "moderate") }}{{ $names = $names | append "comments" }}{{ end }}
 {{- $css := slice }}{{ range $names }}{{ $css = $css | append (resources.Get (printf "css/%s.css" .)) }}{{ end }}
 <style>{{ ($css | resources.Concat (printf "css/%s.css" (delimit $names "-")) | minify).Content | safeCSS }}</style>
-{{- /* The leaf is its own file. js/site.ts fetches it later, only where it is shown. */}}
 {{- $options := dict "format" "esm" "minify" true "target" "es2022" }}
-{{- $leaf := resources.Get "js/leaf.js" | js.Build $options | fingerprint }}
 {{- $site := resources.Get "js/site.ts" | js.Build $options | fingerprint }}
-<script type="module" src="{{ $site.RelPermalink }}" data-leaf="{{ $leaf.RelPermalink }}" id="site"></script>
+<script type="module" src="{{ $site.RelPermalink }}"></script>

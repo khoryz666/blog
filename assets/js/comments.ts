@@ -106,7 +106,7 @@ function offerGoogle() {
         form.querySelector(".hint")!.textContent = "Signed in with Google.";
       } });
       form.querySelector(".hint")!.replaceChildren(place);
-      id.renderButton(place, { size: "large", shape: "pill" });
+      id.renderButton(place, { size: "large", shape: "rectangular" });
     };
     document.head.append(s);
   }, { once: true });

@@ -1,10 +1,26 @@
-/* Every colour and size of the site. Light is 霜叶, dark is 暮秋: the two versions of the logo.
+/* Every colour and size of the site. 地书: calligraphy written with water on stone.
+     Water means work. It spreads when I work on something and dries when I stop.
+     Words stay dry and still, so they are easy to read.
+     The red leaf is the only strong colour.
    light-dark() picks by color-scheme, so nothing else in the CSS needs to know about themes. */
 @font-face {
-  font-family: Figtree;
-  font-weight: 300 900;
+  font-family: "Bricolage Grotesque";
+  font-weight: 400 800;
   font-display: swap;
-  src: url(/fonts/figtree-latin.woff2) format("woff2");
+  src: url(/fonts/bricolage-grotesque-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/literata-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/literata-italic-latin.woff2) format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
@@ -14,18 +30,23 @@
 }
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#FFFDFA, #211210);   /* the page */
-  --band: light-dark(#F6ECDD, #4A2620);    /* header, hero, footer: the logo's own background */
-  --shade: light-dark(#F8F1E7, #2E1A17);   /* code, callouts */
-  --ink: light-dark(#3A211A, #F3DFC2);     /* text */
-  --soft: light-dark(#6B4A3E, #D9BC9F);    /* less important text */
-  --rule: light-dark(#EADCCB, #4D302A);    /* lines between things */
-  --edge: light-dark(#A98B76, #9A7363);    /* borders of things you can use */
-  --accent: light-dark(#A63A28, #F09A78);  /* links, main buttons */
-  --leaf: light-dark(#B8432F, #D65F3C);    /* the logo's leaf */
-  --line: light-dark(#5A3226, #F3DFC2);    /* the logo's line */
-  --track: light-dark(#E3CDB8, #6E453B);   /* the logo's line before it is drawn */
-  --sans: Figtree, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  --stone: light-dark(#CBD6D3, #1D2829);       /* home, projects, footer, code */
+  --stone-2: light-dark(#D3DCD9, #212D2E);     /* every other slab */
+  --reading: light-dark(#EEF3F1, #182122);     /* where there is text to read */
+  --joint: light-dark(#A8B7B4, #101819);       /* the gap between two slabs: this dark line, */
+  --joint-light: light-dark(#DEE7E4, #2A3839); /* then this light one */
+  --ink: light-dark(#122022, #E6EEEC);         /* text */
+  --soft: light-dark(#354A4C, #B3C3C1);        /* less important text. Never on water: too little contrast there */
+  --water: light-dark(#9FB5B6, #385054);
+  --tide: light-dark(#849C9D, #54706F);        /* the line water leaves at its edge */
+  --wet: light-dark(#183033, #D5E6E4);         /* fresh writing. At night wet stone reflects light, so it is pale */
+  --damp: light-dark(#445B5E, #93ABA9);        /* writing that has dried as far as it goes: still 4.5:1 */
+  --sheen: light-dark(rgb(255 255 255 / .6), rgb(0 0 0 / .55)); /* light on the edge of fresh writing */
+  --leaf: light-dark(#B8432F, #D65F3C);        /* the logo's leaf, and nothing but the logo and focus */
+  --line: light-dark(#5A3226, #F3DFC2);        /* the logo's line */
+  --gutter: clamp(20px, 5vw, 96px);
+  --sans: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  --serif: Literata, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 :root[data-theme=light] { color-scheme: light; }

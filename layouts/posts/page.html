@@ -1,18 +1,28 @@
 {{ define "main" }}
 {{- $headings := len (findRE `<h[23]` .Content) }}
-<div class="wrap post">
+{{- /* Water that spreads as the post is read: js/site.ts sets its length. */}}
+<div class="read-line" aria-hidden="true"></div>
+<div class="column">
+  {{- if gt $headings 1 }}
+  <aside class="toc"><strong>On this page</strong>{{ .TableOfContents }}</aside>
+  {{- end }}
   <article>
-    <h1>{{ .Title }}</h1>
+    <h1 class="post-title">{{ .Title }}</h1>
     <p class="meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-      {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>Updated {{ .Lastmod.Format "2 January 2006" }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>Updated {{ .Lastmod.Format "2 Jan 2006" }}</span>{{ end }}
       <span>{{ .ReadingTime }} min read</span>
       {{- range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+      {{- with .Params.project }}
+        {{- $project := where (partial "projects.html" $) "key" . }}
+        {{- if not $project }}{{ errorf "%s: there is no project %q in content/projects.md" $.File.Path . }}{{ end }}
+        {{- range $project }}<a href="/projects/#{{ .key }}">Project: {{ .name }}</a>{{ end }}
+      {{- end }}
     </p>
     <div class="prose" data-reading>{{ .Content }}</div>
     <div class="signature">
       <span class="by">{{ partial "logo.html" (dict "size" 48) }}Written by hongye</span>
-      <span class="actions"><button class="chip" type="button" data-copy="{{ .Permalink }}">Copy link</button><a class="chip" href="#subscribe">Subscribe</a></span>
+      <span class="actions"><button class="chip" type="button" data-copy="{{ .Permalink }}">Copy link</button><a class="chip" href="/rss.xml">RSS</a></span>
     </div>
     {{- if or .PrevInSection .NextInSection }}
     <nav class="more" aria-label="More posts">
@@ -22,8 +32,5 @@
     {{- end }}
     {{ if ne .Params.comments false }}{{ partial "comments.html" . }}{{ end }}
   </article>
-  {{- if gt $headings 1 }}
-  <aside class="toc"><strong>On this page</strong>{{ .TableOfContents }}</aside>
-  {{- end }}
 </div>
 {{ end }}

@@ -4,8 +4,8 @@
 {{- $tag := eq .Kind "term" }}
 {{- $posts := where .Site.RegularPages "Section" "posts" }}
 {{- if $tag }}{{ $posts = .RegularPages }}{{ end }}
-<div class="wrap narrow">
-  <h1>Posts</h1>
+<div class="wrap">
+  <h1 class="big">Posts</h1>
   <form class="search" role="search" onsubmit="return false">
     <label for="search">Search posts</label>
     <input id="search" type="search" autocomplete="off" enterkeyhint="search">
@@ -17,12 +17,7 @@
     {{- end }}
   </nav>
   <p class="soft" id="no-results" role="status" hidden>No post matches. Try another word.</p>
-  {{- range $posts.GroupByDate "2006" }}
-  <section class="year">
-    <h2>{{ .Key }}</h2>
-    {{- range .Pages }}{{ partial "post-row.html" (dict "page" . "format" "2 Jan" "id" .RelPermalink) }}{{ end }}
-  </section>
-  {{- end }}
+  {{- range $posts }}{{ partial "post-row.html" . }}{{ end }}
 </div>
 {{ partial "script.html" "search" }}
 {{ end }}

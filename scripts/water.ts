@@ -7,6 +7,7 @@ import { writeFileSync } from "node:fs";
 const FROM = process.env.WATER || "https://raw.githubusercontent.com/khoryz666/khoryz666/main/assets/water.json";
 
 // Throws unless the water is exactly { from, projects: { key: { weeks: 26 counts, month, last } } }.
+// A public repo that joined by itself also has the name and the line GitHub shows for it.
 export function check(water: any) {
   const need = (ok: unknown, why: string) => { if (!ok) throw new Error(`water.json: ${why}`); };
   const only = (o: any, names: string) => need(o && typeof o === "object" && Object.keys(o).sort().join() === names, "unexpected fields");
@@ -15,8 +16,9 @@ export function check(water: any) {
   only(water, "from,projects"); date(water.from);
   need(water.projects && Object.keys(water.projects).length, "no projects");
   for (const [key, p] of Object.entries<any>(water.projects)) {
-    need(/^[a-z0-9-]+$/.test(key), "a key that is not a key");
-    only(p, "last,month,weeks"); count(p.month); date(p.last);
+    need(/^[a-z0-9._-]+$/.test(key), "a key that is not a key");
+    if (p?.name !== undefined) need(typeof p.line === "string" && p.line && String(p.name).toLowerCase() === key, "a name or a line that is not one");
+    only(p, p?.name === undefined ? "last,month,weeks" : "last,line,month,name,weeks"); count(p.month); date(p.last);
     need(Array.isArray(p.weeks) && p.weeks.length === 26, "not 26 weeks");
     p.weeks.forEach(count);
   }

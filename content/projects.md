@@ -3,7 +3,10 @@ title: Projects
 summary: What I am building, and the weeks I worked on it
 layout: projects
 groups: [Deep work, Daily drivers, Side quests]
-# The one list of projects. The home page, /projects and the bot in khoryz666/khoryz666 all read it.
+# Nothing needs adding here for a public repo of mine: it joins the last group by itself, with its description from GitHub, once it
+# has 10 commits in 26 weeks. It leaves when it is archived, has no description, or rests that long.
+# This list is for the rest: private and team repos, and those that deserve their own words or group.
+# The home page, /projects and the bot in khoryz666/khoryz666 all read it.
 # Keep it this flat: the bot reads "- key:" and the lines under it without a YAML library.
 #   key      the name of its GitHub repo in small letters, whoever owns it. The bot finds the repo by it, and posts point at it
 #            with `project: key`

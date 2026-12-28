@@ -15,7 +15,7 @@
       {{- range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
       {{- with .Params.project }}
         {{- $project := where (partial "projects.html" $) "key" . }}
-        {{- if not $project }}{{ errorf "%s: there is no project %q in content/projects.md" $.File.Path . }}{{ end }}
+        {{- if not $project }}{{ warnf "%s: there is no project %q now, so it is not linked" $.File.Path . }}{{ end }}
         {{- range $project }}<a href="/projects/#{{ .key }}">Project: {{ .name }}</a>{{ end }}
       {{- end }}
     </p>

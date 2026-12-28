@@ -47,11 +47,13 @@ On a resume, `### Title *Date*` puts the date on the right. *Download PDF* print
 
 Water means work. On the home page a longer band is more commits in the last 30 days. On `/projects` wider water is more commits that week.
 
-To add a project, add an entry to `content/projects.md`. Its `key` is the name of its GitHub repo in small letters, and that is all the bot needs to find it, public or private, mine or a team's. Add `private: true` when the repo is private, or `start: 2027` when it has not started.
+Public repos of mine need no work. One appears by itself, with its GitHub description, once it has 10 commits in the last 26 weeks. To hide it, archive it or clear its description on GitHub.
+
+A private repo or a team's repo appears only when `content/projects.md` lists it, so nothing private is shown by accident. Its `key` is the repo's name in small letters, and the bot finds it by that. Add `private: true` when it is private, or `start: 2027` when it has not started. List a public repo too when you want your own words or group for it.
 
 How the numbers get here:
 
-1. Every six hours the bot in khoryz666/khoryz666 looks at every repo I committed to and keeps those listed in `content/projects.md`. It writes only counts and dates to `assets/water.json`, never an owner, a commit message or a repo that is not listed.
+1. Every six hours the bot in khoryz666/khoryz666 counts my commits in those repos and writes `assets/water.json`. For a listed project that is only counts and dates, never an owner or a commit message.
 2. Once a day `.github/workflows/water.yml` downloads that file, checks it, and commits `data/water.json` if it changed. If the download fails, the last good file stays.
 
 To bring new numbers in now, run *Water* under *Actions*, or `nix run .#water`.

@@ -1,8 +1,16 @@
-{{- /* Every project from content/projects.md, with its link, its posts and its water. Home and /projects both start here. */ -}}
+{{- /* Every project with its link, its posts and its water: those in content/projects.md, then the public repos that joined by
+       themselves, in the last group. Home and /projects both start here. */ -}}
 {{- $page := site.GetPage "/projects" -}}
 {{- $water := hugo.Data.water -}}
 {{- $list := slice -}}
-{{- range $page.Params.projects -}}
+{{- $all := $page.Params.projects -}}
+{{- range $key, $repo := $water.projects -}}
+  {{- if and $repo.name (not (where $page.Params.projects "key" $key)) -}}
+    {{- $line := strings.TrimSuffix "." $repo.line | strings.FirstUpper -}}
+    {{- $all = $all | append (dict "key" $key "group" (index (last 1 $page.Params.groups) 0) "name" $repo.name "line" (printf "%s." $line)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $all -}}
   {{- if not (in $page.Params.groups .group) }}{{ errorf "content/projects.md: %q is in the group %q, which is not in groups" .key .group }}{{ end -}}
   {{- $link := .url | default (cond (default false .private) "" (printf "https://github.com/khoryz666/%s" .key)) -}}
   {{- $list = $list | append (merge . (dict

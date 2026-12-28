@@ -14,7 +14,6 @@
 .hero h1 { margin-left: -.045em; font-size: clamp(5.75rem, 13.1vw, 15rem); line-height: .86; }
 .hero-words p { max-width: 480px; margin-top: 34px; font-size: clamp(1.1875rem, 1rem + .7vw, 1.625rem); line-height: 1.4; text-wrap: balance; }
 .hero-hint { position: absolute; z-index: 2; left: var(--gutter); top: 134px; color: var(--soft); font-size: 1.25rem; pointer-events: none; }
-.hero-again { position: absolute; z-index: 2; left: calc(var(--split) + 40px); top: 124px; }
 
 .job { position: relative; display: grid; grid-template-columns: 39% minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 64px; margin-bottom: 6px; padding: 0 var(--gutter); }
 .deep .job { min-height: 100px; }
@@ -35,9 +34,6 @@
 .job:is(:hover, :focus-within) .band { transform: scaleX(1); }
 @keyframes dry { from { transform: scaleX(1); } }
 
-@media (max-width: 1099px) {
-  .hero-again { left: var(--gutter); top: 176px; }
-}
 @media (max-width: 759px) {
   /* The writing's slab is --tall high; the name follows under it. */
   .hero { --tall: clamp(610px, 110vw, 800px); height: auto; padding-top: var(--tall); }
@@ -48,7 +44,6 @@
   .hero h1 { font-size: clamp(4.5rem, 23.6vw, 10rem); }
   .hero-words p { margin-top: 18px; }
   .hero-hint { display: none; }
-  .hero-again { left: 20px; top: calc(var(--tall) - 62px); }
   .slab { padding: 26px 0 22px; }
   .slab.reading { padding-block: 36px 40px; }
   .slab > h2 { margin-bottom: 10px; font-size: 1.125rem; }

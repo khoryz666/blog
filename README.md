@@ -106,7 +106,7 @@ Hugo builds the pages from `content/`, `layouts/` and `assets/`. `functions/api/
 
 The look is 地书, calligraphy written with water on stone. `assets/css/tokens.css` holds its three rules and every colour.
 
-The page needs one request to show. The writing loads later and is different every time. It draws only while something moves and is on screen, and uses fewer pixels on a slow device. People who asked for less motion or less data get the finished writing. No outside theme, npm package or server is needed.
+The page needs one request to show. The writing loads later, writes itself again now and then, and is different every time. It draws only while something moves and is on screen, and uses fewer pixels on a slow device. People who asked for less motion or less data get the finished writing. No outside theme, npm package or server is needed.
 
 ## License
 

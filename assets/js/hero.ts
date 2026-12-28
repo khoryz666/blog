@@ -2,6 +2,7 @@
 //
 // Water on stone. Each character is written one stroke at a time, somewhere at random, lifts off, and finds its own way
 // home, leaving a wet print that dries. The end is always the same: the finished writing from layouts/_partials/motto.html.
+// It rests for a while, then writes itself again.
 // js/site.ts loads this once the page has rendered. It draws only while something moves, and only while it is seen.
 import writing from "../handwriting/strokes.json";
 
@@ -27,6 +28,7 @@ const LIFT = 90;       // the brush travels this far between two strokes
 const SPREAD = 260;    // and water keeps spreading this long behind it
 const SHEETS = 16;     // steps from wet to dry
 const TRAIL = 9000;    // water from a finger or a mouse is gone after this many milliseconds
+const REST = [20000, 60000]; // the finished writing rests this long, then it is written again
 const PIXELS = 2.4e6;  // the most the canvas may hold, so a big screen is no slower than a small one
 
 const random = (seed: number) => {
@@ -45,7 +47,6 @@ export function start(hero: HTMLElement) {
   const motto = hero.querySelector<SVGSVGElement>(".motto")!;
   const ink = motto.querySelector<SVGGElement>(".motto-ink")!, seal = motto.querySelector<SVGGElement>(".motto-seal")!;
   const header = document.querySelector<HTMLElement>(".site-header")!;
-  const again = hero.querySelector<HTMLButtonElement>(".hero-again")!;
   const canvas = document.createElement("canvas");
   canvas.ariaHidden = "true";
   const g = canvas.getContext("2d"), tmp = document.createElement("canvas").getContext("2d"), rest = document.createElement("canvas").getContext("2d");
@@ -54,7 +55,7 @@ export function start(hero: HTMLElement) {
 
   let w = 0, h = 0, q = 1, coarse = 1; // size in page pixels, canvas pixels per page pixel, and how much a slow device takes off that
   let unit = 1;                        // page pixels per unit of the motto's viewBox
-  let keep: Rect[] = [];               // the introduction, the hint and the button
+  let keep: Rect[] = [];               // the introduction and the hint
   let roof = 0;                        // the bottom of the menu
   let colour = { deep: "", damp: "", wet: "", sheen: "" };
   let rand = random(Date.now());
@@ -77,13 +78,13 @@ export function start(hero: HTMLElement) {
   });
 
   // ---- The clock stands still while nobody looks, so nothing is missed.
-  let lost = 0, slept = 0, seen = true, raf = 0;
+  let lost = 0, slept = 0, seen = true, raf = 0, again = 0;
   const time = () => (slept || performance.now()) - lost;
-  const run = () => { if (!raf && !slept) raf = requestAnimationFrame(frame); };
+  const run = () => { clearTimeout(again); if (!raf && !slept) raf = requestAnimationFrame(frame); };
   const wake = () => {
     const awake = seen && !document.hidden;
     if (awake && slept) { lost += performance.now() - slept; slept = 0; last = 0; run(); }
-    else if (!awake && !slept) { slept = performance.now(); cancelAnimationFrame(raf); raf = 0; }
+    else if (!awake && !slept) { slept = performance.now(); cancelAnimationFrame(raf); raf = 0; clearTimeout(again); }
   };
 
   // ---- Where things are. The page decides, this only measures.
@@ -92,7 +93,7 @@ export function start(hero: HTMLElement) {
     w = box.width; h = box.height; unit = at.a;
     q = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(PIXELS / (w * h))) * coarse;
     for (const c of [canvas, tmp!.canvas, rest!.canvas]) { c.width = Math.round(w * q); c.height = Math.round(h * q); }
-    keep = [...hero.querySelectorAll(".hero-words, .hero-hint, .hero-again")].map((el) => el.getBoundingClientRect()).filter((r) => r.width)
+    keep = [...hero.querySelectorAll(".hero-words, .hero-hint")].map((el) => el.getBoundingClientRect()).filter((r) => r.width)
       .map((r) => ({ left: r.left - box.left - 12, top: r.top - box.top - 12, right: r.right - box.left + 12, bottom: r.bottom - box.top + 12 }));
     roof = header.getBoundingClientRect().bottom - box.top;
     [...ink.children].forEach((el, i) => {
@@ -142,7 +143,8 @@ export function start(hero: HTMLElement) {
     if (signFirst) order.unshift(...order.splice(-writing.signature.length));
     const lanes = Array.from({ length: [2, 4, 1, 3, 2][manner] }, (_, k) => k * R(200, 500)); // hands writing at once
     const pace = R(0.8, 1.2);
-    prints = [];
+    // What stands there now is left behind as water and dries.
+    for (const c of chars) if (c.home) prints.push({ c, x: c.X, y: c.Y, s: c.S, r: 0, t: now, d: R(2200, 6400) });
     order.forEach((i, turn) => {
       const c = chars[i], lane = lanes.indexOf(Math.min(...lanes));
       const takes = (260 + c.len * R(0.1, 0.17)) * pace * (close ? 0.8 : 1);
@@ -284,7 +286,7 @@ export function start(hero: HTMLElement) {
       seal.style.opacity = "1";
       seal.style.transform = `translate(${(fall.x * m + a * fall.sway) * px}px, ${fall.y * m * px}px) rotate(${fall.spin * m + a * 0.5}rad) scale(${1 + (fall.s - 1) * m})`;
     }
-    if (busy) run(); else last = 0;
+    if (busy) run(); else { last = 0; again = setTimeout(write, R(REST[0], REST[1])); }
   }
 
   // ---- Hands
@@ -314,7 +316,6 @@ export function start(hero: HTMLElement) {
   hero.addEventListener("pointermove", paint);
   for (const type of ["pointerup", "pointerleave", "pointercancel"] as const) hero.addEventListener(type, () => { trail = undefined; });
   hero.addEventListener("click", poke); // a click, so that scrolling with a thumb on a character leaves it alone
-  again.addEventListener("click", write);
 
   // ---- Start
   for (const el of hero.querySelectorAll<HTMLElement>("[hidden]")) el.hidden = false; // before measuring: writing keeps clear of them
@@ -325,6 +326,7 @@ export function start(hero: HTMLElement) {
   const retint = () => { dye(); run(); };
   new MutationObserver(retint).observe(document.documentElement, { attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retint);
+  seal.style.transition = "opacity .4s"; // the old leaf fades before a new one falls
   ink.style.fill = "var(--damp)"; // the first frame hides it
   write();
 }

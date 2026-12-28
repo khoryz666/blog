@@ -4,7 +4,6 @@
 <section class="hero" data-hero="{{ $hero.RelPermalink }}">
   <div class="hero-motto">{{ partial "motto.html" . }}</div>
   <p class="hero-hint" hidden>Draw on the stone. Touch a character.</p>
-  <button class="button line hero-again" type="button" hidden>Write it again</button>
   <div class="hero-words"><h1>hongye</h1><p>{{ .RawSummary }}</p></div>
 </section>
 {{- $projects := partial "projects.html" . }}

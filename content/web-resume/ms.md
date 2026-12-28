@@ -2,9 +2,8 @@
 title: Khor Yu Zhuang
 summary: Resume Khor Yu Zhuang (Bahasa Melayu)
 language: ms
-highlights: # {rank} is filled in from data/github.json
+highlights:
   - "Senarai Presiden ×5"
-  - "Komiter GitHub ke-{rank}, Malaysia"
   - "Tempat ke-18 Hackathon AWS"
   - "Sebutan Kehormat Hackathon MUBA"
 ---
@@ -12,13 +11,13 @@ highlights: # {rank} is filled in from data/github.json
 ## Kemahiran Teknikal
 
 Bahasa Pengaturcaraan
-: TypeScript, JavaScript, SQL, Python, Rust, Kotlin, Bash
+: TypeScript, JavaScript, SQL, Python, Rust, C++, Kotlin, Bash
 
 Frontend
 : React, TanStack Query, React Router, Tailwind CSS, Radix UI, Vite, PWA
 
 Backend & Data
-: PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), Node.js, npm
+: PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), SQLite, Node.js, Hono, npm
 
 Awan
 : Cloudflare, AWS
@@ -30,7 +29,7 @@ Mudah Alih
 : Android (Kotlin)
 
 AI & LLM
-: Agentic AI, PyTorch, DeepSeek API, Sentence Embeddings
+: Agentic AI, PyTorch, Claude API, DeepSeek API, Sentence Embeddings
 
 ## Pendidikan
 
@@ -46,25 +45,33 @@ SPM 10A, Aliran Sains
 
 ### KYODO ENGINEERING SDN BHD, Jurutera Perisian (Pekerja Bebas) *Mac 2026 - Kini*
 
-- Membangunkan ciri dalam sistem pengekosan fabrikasi paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)), aplikasi React, TypeScript dan Supabase untuk pereka, pembeli, pentadbir dan penjaga stor. Menulis 783 daripada 1,486 commit.
-- Membina lejar stok, tempahan paip dan pengeluaran paip untuk iterasi kelima sistem. Memperluas pelan pemotongan knapsack dalam Supabase Edge Function supaya menggunakan paip stok dahulu, dan membahagikan pelan besar kepada kelompok supaya setiap satu kekal di bawah had CPU edge.
-- Halaman projek mengambil masa 5 saat untuk dimuatkan. Mengurangkannya kepada 0.8 saat dengan memuatkan projek, sub-projek dan data rujukan secara selari. Mengurangkan kependaman simpanan sebanyak 60% dengan menghapuskan penulisan pangkalan data yang berlebihan, dan menjadikan semakan row-level security berjalan sekali setiap kueri, bukan sekali setiap baris.
-- Menguatkuasakan akses setiap peranan dalam PostgreSQL, bukan dalam UI. Row-level security memastikan draf projek kekal peribadi dan margin kos hanya dilihat oleh penyemak, log masuk hanya melalui jemputan, dan 25 suite ujian SQL menyemak peraturan stok, pengekosan dan akses.
-- Membawa permohonan pembelian ke dalam sistem dengan kawalan akses dan eksport Excel, dan menjadikan aplikasi sebuah PWA boleh dipasang dengan notis luar talian dan gesaan kemas kini.
+- Sistem pengekosan paip dalaman syarikat ([kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)) merancang setiap potongan pada paip baharu dan mengabaikan paip dalam stok. Versi 5 menggunakan paip stok dahulu. Membina lejar stok, tempahan dan pengeluaran paip dalam aplikasi React, TypeScript dan Supabase yang boleh dipasang, dan memperluas pelan pemotongan knapsack.
+- Pelan pemotongan besar melebihi had CPU Supabase Edge Function. Pelan itu kini selesai dalam had tersebut kerana dibahagikan kepada kelompok.
+- Halaman projek mengambil masa 5 saat untuk dimuatkan dan simpanan kos adalah perlahan. Halaman kini dimuatkan dalam 0.8 saat dan kependaman penulisan berkurang 60%, selepas permintaan berturutan diganti dengan permintaan selari.
+- Peraturan akses dalam UI boleh dipintas dengan memanggil API secara terus. Draf projek dan margin kos kini tersembunyi daripada peranan yang tidak berkenaan, dikuatkuasakan oleh row-level security PostgreSQL dan disemak oleh ujian SQL.
+- Permohonan pembelian dibuat di luar sistem. Pembeli kini menyediakannya di dalam sistem, dengan kawalan akses dan eksport Excel.
 
 ## Projek
 
 ### [QorFinder: Carian Semantik Luar Talian untuk Dokumen Undang-Undang](https://github.com/khoryz666/qorfinder)
 
-- Membina enjin carian dalam Rust dengan UI React dan TypeScript yang dihidangkan pada localhost, dengan setiap panggilan API memerlukan token sesi. Ia mencari klausa kontrak mengikut makna, dengan kualiti susunan hasil hampir 4 kali ganda carian kata kunci pada kueri parafrasa, dan mencari 37,626 petikan dalam 32 ms pada CPU komputer riba.
+- Carian kata kunci terlepas klausa kontrak yang ditulis dengan perkataan berbeza. Kualiti susunan hasil QorFinder hampir 4 kali ganda lebih baik, dengan jawapan dalam 32 ms pada CPU komputer riba. Membina enjin Rust yang mencari mengikut makna, dengan UI React dan TypeScript.
+
+### [Wau: Jurulatih Belajar untuk Kursus Universiti](https://github.com/khoryz666/wau)
+
+- Pelajar sering mengulang kaji tanpa mengetahui topik yang penting. Wau menukar nota kuliah dan kertas peperiksaan lepas kepada peta kursus, pelajaran lima minit dan peperiksaan percubaan. Membinanya dalam TypeScript dengan React, API Hono dan SQLite.
+
+### Jelas: Rekod dan Jualan untuk Kedai Optik
+
+- Sebuah kedai optik menyimpan rekod pelanggan dan jualan dalam sistem lama yang tidak disulitkan. Jelas menggantikannya dengan program luar talian yang disulitkan, kini dalam versi beta. Membinanya dalam C++ dan Qt, dengan peranan staf dan pentadbir, kemas kini yang ditandatangani dan import yang menyemak jumlah data lama.
 
 ### [Waypoint: Penjejak Hari untuk Android](https://github.com/khoryz666/waypoint)
 
-- Membina aplikasi Android dengan tiga pemasa, Work, Self dan Sleep, yang memaparkan seluruh hari sebagai satu jalur dan mengira masa menatal dalam aplikasi pilihan pengguna. Selepas 10 minit menatal, ia menawarkan 10 minit kerja, dan ia mengisi waktu malam berdasarkan tempoh telefon tidak digunakan. Ditulis dalam Kotlin tanpa sebarang pustaka dan dibina dengan Nix, bukan Gradle, menjadi APK bersaiz 195 KB. Data kekal dalam telefon, dengan sandaran pilihan ke Google Drive milik pengguna sendiri.
+- Masa menatal mudah terlepas pandang. Waypoint memaparkan seluruh hari sebagai satu jalur dan menawarkan 10 minit kerja selepas 10 minit menatal. Menulisnya dalam Kotlin tanpa pustaka, sebagai aplikasi 195 KB yang menyimpan data dalam telefon.
 
 ### [nixos-config: Persekitaran Desktop Boleh Dihasilkan Semula](https://github.com/khoryz666/nixos-config)
 
-- Mentakrifkan persekitaran desktop lengkap dalam satu Nix flake, merangkumi log masuk, aplikasi, tetapan, input bahasa Cina dan pengesahan cap jari. Ia memulihkan sistem yang sama pada perkakasan baharu dengan dua arahan pemasangan.
+- Menyediakan stesen kerja secara manual adalah lambat dan mudah tersilap. Perkakasan baharu kini mendapat desktop yang sama dengan satu arahan pemasangan dan persediaan berpandu. Mentakrifkan semuanya dalam satu Nix flake.
 
 ## Anugerah dan Penghargaan
 

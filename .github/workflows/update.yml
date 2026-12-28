@@ -1,6 +1,6 @@
 name: Update
 
-# Every week: newest Hugo, Wrangler and Obsidian Git, and the current GitHub rank for the resumes.
+# Every week: newest Hugo, Wrangler and Obsidian Git.
 # Pushed only if everything still passes, so a bad update never reaches the live site.
 on:
   schedule:
@@ -19,13 +19,12 @@ jobs:
       - uses: cachix/install-nix-action@v32
       - run: nix flake update
       - run: nix run .#obsidian
-      - run: nix run .#rank
       - run: nix flake check -L
       - name: Push and deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add flake.lock .obsidian/plugins/obsidian-git data/github.json
+          git add flake.lock .obsidian/plugins/obsidian-git
           git diff --cached --quiet && { echo "already up to date"; exit 0; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

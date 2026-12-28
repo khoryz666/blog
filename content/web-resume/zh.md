@@ -2,9 +2,8 @@
 title: 许淯粧
 summary: 许淯粧的简历（中文）
 language: zh
-highlights: # {rank} is filled in from data/github.json
+highlights:
   - "校长嘉许名单 ×5"
-  - "GitHub 马来西亚提交者第 {rank} 名"
   - "AWS 黑客松第 18 名"
   - "MUBA 黑客松荣誉提名"
 ---
@@ -12,13 +11,13 @@ highlights: # {rank} is filled in from data/github.json
 ## 专业技能
 
 编程语言
-: TypeScript, JavaScript, SQL, Python, Rust, Kotlin, Bash
+: TypeScript, JavaScript, SQL, Python, Rust, C++, Kotlin, Bash
 
 前端
 : React, TanStack Query, React Router, Tailwind CSS, Radix UI, Vite, PWA
 
 后端与数据
-: PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), Node.js, npm
+: PostgreSQL, Supabase (Auth, Row Level Security, Edge Functions), SQLite, Node.js, Hono, npm
 
 云服务
 : Cloudflare, AWS
@@ -30,7 +29,7 @@ CI/CD 与 DevOps
 : Android (Kotlin)
 
 AI 与大语言模型
-: Agentic AI, PyTorch, DeepSeek API, Sentence Embeddings
+: Agentic AI, PyTorch, Claude API, DeepSeek API, Sentence Embeddings
 
 ## 教育背景
 
@@ -46,25 +45,33 @@ SPM 10A，理科
 
 ### KYODO ENGINEERING SDN BHD，软件工程师（自由职业） *2026 年 3 月至今*
 
-- 参与开发公司内部的管道加工成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）。该系统基于 React、TypeScript 和 Supabase，供设计、采购、管理员和仓管人员使用。贡献了全部 1,486 次提交中的 783 次。
-- 为系统的第五次迭代开发库存台账、管材预留和出库功能。扩展 Supabase Edge Function 中的背包切割算法，使其优先使用库存管材，并将大型方案拆分为批次，确保每批不超过边缘函数的 CPU 限制。
-- 项目页面原需 5 秒加载。通过并行加载项目、子项目和基础数据，将加载时间缩短至 0.8 秒。通过消除冗余的数据库写入，将保存延迟降低 60%，并使行级安全检查从每行执行一次改为每次查询只执行一次。
-- 在 PostgreSQL 层而非界面层实施各角色的访问控制。行级安全策略确保草稿项目保持私密、成本利润率仅对审核人员可见，登录仅限受邀用户，并用 25 套 SQL 测试检验库存、成本和访问规则。
-- 将请购流程纳入系统，提供权限控制和 Excel 导出，并将应用做成可安装的 PWA，提供离线提示和更新提示。
+- 公司内部的管道成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）原本只按新管材安排切割，忽略了库存。第五版优先使用库存管材。为此在可安装的 React、TypeScript 和 Supabase 应用中开发库存台账、预留和出库功能，并扩展背包切割算法。
+- 大型切割方案会超出 Supabase Edge Function 的 CPU 限制。现在均能在限制内完成，因为每个方案都会拆分为批次。
+- 项目页面需 5 秒加载，保存成本也很慢。现在页面 0.8 秒即可加载，写入延迟降低 60%，做法是将顺序请求改为并行请求。
+- 只在界面层限制访问，直接调用 API 即可绕过。现在草稿项目和成本利润率对无关角色不可见，由 PostgreSQL 行级安全策略强制执行，并以 SQL 测试检验。
+- 请购原本在系统之外进行。现在采购人员可直接在系统内编制请购单，并有权限控制和 Excel 导出。
 
 ## 项目
 
 ### [QorFinder：法律文档离线语义搜索](https://github.com/khoryz666/qorfinder)
 
-- 用 Rust 构建搜索引擎，配合 React 和 TypeScript 界面，通过 localhost 提供服务，每次 API 调用都需要会话令牌。系统按语义检索合同条款，在改写查询上的排序质量接近关键词搜索的 4 倍，在笔记本电脑 CPU 上检索 37,626 个段落仅需 32 毫秒。
+- 合同条款换一种措辞，关键词搜索就找不到。QorFinder 对这类查询的排序质量接近关键词搜索的 4 倍，在笔记本电脑 CPU 上仅需 32 毫秒。用 Rust 构建按语义检索的引擎，配合 React 和 TypeScript 界面。
+
+### [Wau：大学课程学习教练](https://github.com/khoryz666/wau)
+
+- 学生复习时往往不知道哪些内容重要。Wau 将课堂笔记和历年试卷转化为课程地图、五分钟微课和模拟考试。使用 TypeScript 开发，以 React、Hono API 和 SQLite 构建，前后端共用一套规则与数据结构。
+
+### Jelas：眼镜店客户记录与销售系统
+
+- 一家眼镜店的客户记录和销售数据存放在未加密的旧系统中。Jelas 以加密的离线程序取代它，目前为测试版。使用 C++ 和 Qt 开发，区分员工与管理员权限，更新须经签名，导入时会与旧数据核对总数。
 
 ### [Waypoint：Android 每日时间追踪应用](https://github.com/khoryz666/waypoint)
 
-- 开发 Android 应用，用 Work、Self、Sleep 三个计时器记录时间，把一整天显示为一条时间轴，并统计用户所选应用中的刷屏时间。刷屏满 10 分钟时提示用 10 分钟工作替代，并根据手机静置的时段自动补全夜间睡眠。使用 Kotlin 编写，不依赖任何第三方库，以 Nix 而非 Gradle 构建，APK 仅 195 KB。数据保存在手机本地，可选备份到用户自己的 Google Drive。
+- 刷手机花掉的时间很容易被忽略。Waypoint 把一整天显示为一条时间轴，并在刷手机满 10 分钟时提示用 10 分钟工作替代。使用 Kotlin 编写，不依赖任何第三方库，应用仅 195 KB，数据保存在手机本地。
 
 ### [nixos-config：可复现的桌面环境](https://github.com/khoryz666/nixos-config)
 
-- 用单个 Nix flake 声明完整桌面环境，涵盖登录、应用、设置、中文输入和指纹认证。在新硬件上只需两条安装命令即可还原完全相同的系统。
+- 手动配置工作站耗时且容易出错。现在新硬件只需一条安装命令和引导设置，即可获得完全相同的桌面。用单个 Nix flake 声明了从登录、应用到中文输入的全部配置。
 
 ## 荣誉奖项
 

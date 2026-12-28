@@ -2,9 +2,8 @@
 title: 许淯粧
 summary: 许淯粧的简历（系统与 AI，中文）
 language: zh
-highlights: # {rank} is filled in from data/github.json
+highlights:
   - "校长嘉许名单 ×5"
-  - "GitHub 马来西亚提交者第 {rank} 名"
   - "AWS 黑客松第 18 名"
   - "MUBA 黑客松荣誉提名"
 ---
@@ -15,7 +14,7 @@ highlights: # {rank} is filled in from data/github.json
 : Rust, Python, SQL, Bash, Kotlin, TypeScript, JavaScript
 
 AI 与大语言模型
-: Sentence Embeddings, Fine-tuning, PyTorch, sentence-transformers, candle, Retrieval Evaluation (nDCG, MRR), Agentic AI, DeepSeek API
+: Sentence Embeddings, Fine-tuning, PyTorch, sentence-transformers, candle, Retrieval Evaluation (nDCG, MRR), Agentic AI, Claude API, DeepSeek API
 
 搜索与数据
 : BM25 (tantivy), Hybrid Search (RRF), SQLite, PostgreSQL, Supabase
@@ -46,27 +45,31 @@ SPM 10A，理科
 
 ### [QorFinder：法律文档离线语义搜索](https://github.com/khoryz666/qorfinder)
 
-- 措辞略有不同，关键词搜索就找不到对应的合同条款。用 Rust 构建离线语义搜索引擎，借助 candle 在 CPU 上运行嵌入模型。在改写查询上，nDCG@10 达到 0.39，而 BM25 仅为 0.10（p = 0.004）。
-- 使用批内负样本，在 CUAD 法律数据集的 6,771 对条款上微调 all-MiniLM-L6-v2，排序质量从 nDCG@10 0.17 提升至 0.42，超过三个更大的 12 层模型（最佳为 0.23）。模型和参数均通过留一类别交叉验证选定，确保任何查询都不会用针对它调优的参数来评分。
-- 设计完整的处理流程。系统从 PDF、Word 和文本文件中提取内容，按编号条款切分为 200 token 的文本块，并保留其在原文中的位置。向量存放在 SQLite 数据库旁的平铺文件中，并将语义检索与 BM25 的排序结果以倒数排名融合（RRF）合并。
-- 律所不能将客户文件上传至云端，因此系统完全在笔记本电脑上离线运行。在 2019 年的 CPU 上检索 37,626 个段落仅需 32 毫秒，并行嵌入四个批次使建索引速度提升 2.1 倍。Linux 和 Windows 上的 CI 会检查 Rust 生成的向量与 Python sentence-transformers 是否一致（余弦相似度高于 0.99）。
+- 合同条款换一种措辞，关键词搜索就找不到。在这类查询上，nDCG@10 从 BM25 的 0.10 提升至 0.39（p = 0.004）。用 Rust 构建离线语义搜索引擎，借助 candle 在 CPU 上运行嵌入模型。
+- 通用嵌入模型对法律条款的排序效果不佳。微调后 nDCG@10 从 0.17 提升至 0.42，超过三个更大的模型（最佳为 0.23）。使用 CUAD 数据集的 6,771 对条款训练 all-MiniLM-L6-v2，并通过留一类别交叉验证选定参数。
+- 律所不能将客户文件上传至云端。系统完全在笔记本电脑上运行，在 2019 年的 CPU 上检索 37,626 个段落仅需 32 毫秒。设计了完整流程：从 PDF、Word 和文本文件中提取内容，按条款切分，存入 SQLite，并以倒数排名融合（RRF）结合 BM25。
+- 将模型从 Python 移植到 Rust 可能改变输出。生成的向量与 Python sentence-transformers 一致（余弦相似度高于 0.99），由 Linux 和 Windows 上的 CI 检查。同时并行嵌入四个批次，使建索引速度提升 2.1 倍。
+
+### [Wau：大学课程学习教练](https://github.com/khoryz666/wau)
+
+- 学生复习时往往不知道哪些内容重要。Wau 将课堂笔记和历年试卷转化为课程地图、微课和模拟考试，并批改书面答案。基于大语言模型开发，每次回复都用 Zod 数据结构校验。
+- 每次调用大语言模型都重复发送相同笔记，十分浪费。现在笔记会被缓存，简单任务也可使用更便宜的模型。加入了提示词缓存，并让每类任务单独指定 Claude 或兼容 OpenAI 接口的模型。
 
 ### [nixos-config：可复现的桌面环境](https://github.com/khoryz666/nixos-config)
 
-- 手动配置工作站耗时且容易出错。在最小化安装的 NixOS 基础上，用单个 Nix flake 声明完整桌面环境，涵盖登录、应用、设置、中文输入和指纹认证。
-- 在新硬件上只需两条安装命令和简短的引导设置，即可还原完全相同的系统。
+- 手动配置工作站耗时且容易出错。现在新硬件只需一条安装命令和引导设置，即可获得完全相同的桌面。用单个 Nix flake 声明了从登录、应用到中文输入的全部配置。
 
 ### [Waypoint：Android 每日时间追踪应用](https://github.com/khoryz666/waypoint)
 
-- 开发 Android 应用，用 Work、Self、Sleep 三个计时器记录时间，统计用户所选应用中的刷屏时间，刷屏满 10 分钟时提示用 10 分钟工作替代。根据手机静置的时段自动补全夜间睡眠，由用户确认或修改。
-- Android 应用通常依赖 Gradle 和大量第三方库。本应用用 Kotlin 编写，不依赖任何库，以 Nix 和 R8 构建出仅 195 KB 的 APK；每日逻辑和所有界面都用纯 Kotlin 实现，由 50 个无需手机即可运行的测试覆盖。
+- 刷手机花掉的时间很容易被忽略。Waypoint 把一整天显示为一条时间轴，并在刷手机满 10 分钟时提示用 10 分钟工作替代。使用 Kotlin 编写，不依赖任何第三方库，应用仅 195 KB，核心逻辑和界面无需手机即可测试。
 
 ## 工作经历
 
 ### KYODO ENGINEERING SDN BHD，软件工程师（自由职业） *2026 年 3 月至今*
 
-- 参与开发公司内部的管道加工成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)），贡献了 1,486 次提交中的 783 次。扩展其背包切割算法，使切割方案优先使用库存管材。该算法运行在边缘函数中，并将大型方案拆分为多批，确保每批不超过 CPU 限制。
-- 通过并行执行查询，将项目页面加载时间从 5 秒缩短至 0.8 秒。通过消除冗余的数据库写入，将保存延迟降低 60%。同时将 PostgreSQL 的行级安全检查从每行执行一次改为每次查询只执行一次。
+- 公司内部的管道成本核算系统（[kefos.kyodo-eng.com](https://kefos.kyodo-eng.com)）原本只按新管材安排切割，忽略了库存。第五版优先使用库存管材。为此在可安装的 React、TypeScript 和 Supabase 应用中开发库存台账、预留和出库功能，并扩展背包切割算法。
+- 大型切割方案会超出 Supabase Edge Function 的 CPU 限制。现在均能在限制内完成，因为每个方案都会拆分为批次。
+- 项目页面需 5 秒加载，保存成本也很慢。现在页面 0.8 秒即可加载，写入延迟降低 60%，做法是将顺序请求改为并行请求。
 
 ## 荣誉奖项
 

@@ -92,7 +92,7 @@ Nix sees only files that git knows, so `git add` new files first.
 ## What runs by itself
 
 - **Every push** builds, tests and deploys the site.
-- **Every Monday** updates Hugo, Wrangler, the Obsidian Git plugin and the GitHub rank on the resumes. An update that breaks something is not used.
+- **Every Monday** updates Hugo, Wrangler and the Obsidian Git plugin. An update that breaks something is not used.
 - **Every day** brings in the water.
 - **Every month** updates the GitHub Actions.
 

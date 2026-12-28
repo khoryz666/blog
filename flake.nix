@@ -51,11 +51,6 @@
 
         deploy = script pkgs "deploy" [ pkgs.wrangler pkgs.jq ];
         preview = script pkgs "preview" [ pkgs.wrangler ];
-        rank = pkgs.writeShellApplication {
-          name = "rank";
-          runtimeInputs = [ pkgs.curl ];
-          text = builtins.readFile ./scripts/rank.sh;
-        };
 
         water = pkgs.writeShellApplication {
           name = "water";

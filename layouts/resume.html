@@ -24,8 +24,7 @@
       </div>
       {{ partial "logo.html" (dict "size" 76) }}
     </header>
-    {{- $rank := string hugo.Data.github.malaysia_rank }}
-    <ul class="spread highlights">{{ range .Params.highlights }}<li>{{ replace . "{rank}" $rank }}</li>{{ end }}</ul>
+    <ul class="spread highlights">{{ range .Params.highlights }}<li>{{ . }}</li>{{ end }}</ul>
     {{ .Content }}
   </article>
 </div>

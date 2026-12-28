@@ -4,8 +4,7 @@
 {{- $list := slice -}}
 {{- range $page.Params.projects -}}
   {{- if not (in $page.Params.groups .group) }}{{ errorf "content/projects.md: %q is in the group %q, which is not in groups" .key .group }}{{ end -}}
-  {{- if and .private .repo }}{{ errorf "content/projects.md: %q is private, so its repo must not be written here. Put it in PRIVATE_REPOS." .key }}{{ end -}}
-  {{- $link := .url | default (cond (isset . "repo") (printf "https://github.com/%s" .repo) "") -}}
+  {{- $link := .url | default (cond (default false .private) "" (printf "https://github.com/khoryz666/%s" .key)) -}}
   {{- $list = $list | append (merge . (dict
     "link" $link
     "waiting" (gt (int (.start | default 0)) now.Year)

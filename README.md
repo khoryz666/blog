@@ -47,15 +47,11 @@ On a resume, `### Title *Date*` puts the date on the right. *Download PDF* print
 
 Water means work. On the home page a longer band is more commits in the last 30 days. On `/projects` wider water is more commits that week.
 
-To add a project, add an entry to `content/projects.md`. The comments there explain each field. Then:
-
-- **Public repo:** set `repo: owner/name`. Nothing else to do.
-- **Private repo:** set `private: true` and never write the repo there. Add it to the `PRIVATE_REPOS` secret of [khoryz666/khoryz666](https://github.com/khoryz666/khoryz666), which is JSON: `{"kefos":"owner/repo"}`.
-- **Not started:** set `start: 2027`.
+To add a project, add an entry to `content/projects.md`. Its `key` is the name of its GitHub repo in small letters, and that is all the bot needs to find it, public or private, mine or a team's. Add `private: true` when the repo is private, or `start: 2027` when it has not started.
 
 How the numbers get here:
 
-1. Every six hours the bot in khoryz666/khoryz666 reads `content/projects.md` and counts my commits. It writes only counts and dates to `assets/water.json`, never a repo name.
+1. Every six hours the bot in khoryz666/khoryz666 looks at every repo I committed to and keeps those listed in `content/projects.md`. It writes only counts and dates to `assets/water.json`, never an owner, a commit message or a repo that is not listed.
 2. Once a day `.github/workflows/water.yml` downloads that file, checks it, and commits `data/water.json` if it changed. If the download fails, the last good file stays.
 
 To bring new numbers in now, run *Water* under *Actions*, or `nix run .#water`.
@@ -72,7 +68,7 @@ Set these secrets in the GitHub repo under *Settings, Secrets and variables, Act
 | `CLOUDFLARE_ACCOUNT_ID` | Your account ID |
 | `COMMENTS_KEY` | A long password you choose. It opens `/moderate/`. Without it comments work but moderation does not. |
 
-The water needs no secret here. Its two, `STATS_TOKEN` and `PRIVATE_REPOS`, belong to khoryz666/khoryz666.
+The water needs no secret here. The bot uses `STATS_TOKEN` in [khoryz666/khoryz666](https://github.com/khoryz666/khoryz666), which must be able to read the private repos.
 
 Then push. The first run creates the Cloudflare project and the database. If you delete the project, the next push brings it back.
 

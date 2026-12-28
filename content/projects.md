@@ -5,16 +5,16 @@ layout: projects
 groups: [Deep work, Daily drivers, Side quests]
 # The one list of projects. The home page, /projects and the bot in khoryz666/khoryz666 all read it.
 # Keep it this flat: the bot reads "- key:" and the lines under it without a YAML library.
-#   key      never change it: it names the water, and posts point at it with `project: key`
-#   url      where the name links to. Without it the name links to repo, and without repo it is plain text
-#   repo     owner/name, public repos only. A private one says `private: true` and its repo goes in the PRIVATE_REPOS secret
+#   key      the name of its GitHub repo in small letters, whoever owns it. The bot finds the repo by it, and posts point at it
+#            with `project: key`
+#   url      where the name links to. Without it the name links to my repo of that name
+#   private  true when the repo is private, so the name is plain text unless it has a url
 #   start    the year it starts, for something that has not
 projects:
   - key: qorfinder
     group: Deep work
     name: QorFinder
     line: Finds contract clauses by meaning, fully offline.
-    repo: khoryz666/qorfinder
   - key: kefos
     group: Deep work
     name: KEFOS
@@ -30,22 +30,18 @@ projects:
     group: Daily drivers
     name: nixos-config
     line: My entire desktop, rebuilt with two commands.
-    repo: khoryz666/nixos-config
   - key: android-config
     group: Daily drivers
     name: android-config
     line: My phone, kept in Git.
-    repo: khoryz666/android-config
   - key: waypoint
     group: Daily drivers
     name: Waypoint
     line: Shows your whole day as one strip.
-    repo: khoryz666/waypoint
   - key: ytcut
     group: Daily drivers
     name: ytcut
     line: A music player for the terminal.
-    repo: khoryz666/ytcut
   - key: the-monster
     group: Side quests
     name: The Monster

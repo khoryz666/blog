@@ -32,7 +32,7 @@ projects:
   - key: nixos-config
     group: Daily drivers
     name: nixos-config
-    line: My entire desktop, rebuilt with two commands.
+    line: My entire desktop, rebuilt with one command.
   - key: android-config
     group: Daily drivers
     name: android-config

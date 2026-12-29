@@ -20,7 +20,7 @@ Press Publish again to update a post. Run *Unpublish* from the command palette (
 - The file name is the address. `My first post.md` is at `/posts/my-first-post/`.
 - `summary` and `tags` at the top are optional.
 - `project: qorfinder` at the top links the post and that project to each other. Use a `key` from `content/projects.md`.
-- Publish sends every vault change, including drafts. Drafts stay hidden.
+- Publish sends every vault change, including drafts. Drafts stay off the blog, but this repo is public, so anyone can read them on GitHub, also in its history after you delete them.
 - Inline maths is `$x^2$`. Display maths uses `$$`. Write a price range as `USD 5 to 10`.
 - Callouts such as `> [!note] Title` work.
 - Add `image: name.png` at the top for link previews. Put the image in `content/posts/attachments` at 1200 by 630.

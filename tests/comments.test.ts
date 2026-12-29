@@ -13,7 +13,7 @@ function server(settings = {}) {
     bind: (...x: unknown[]) => prepare(sql, x),
     all: async () => ({ results: db.prepare(sql).all(...v) }), first: async () => db.prepare(sql).get(...v) ?? null, run: async () => db.prepare(sql).run(...v),
   });
-  const ASSETS = { fetch: async (r: Request) => new Response("", { status: ["/posts/hello/", "/friends/"].includes(new URL(r.url).pathname) ? 200 : 404 }) };
+  const ASSETS = { fetch: async (r: Request) => new Response("", { status: ["/", "/posts/", "/posts/hello/", "/posts/你好/", "/friends/"].includes(decodeURI(new URL(r.url).pathname)) ? 200 : 404 }) };
   const env = { DB: { prepare }, ASSETS, COMMENTS_KEY: "secret", ...settings };
   const send = async (method: string, query = "", body?: object, headers = {}) => {
     const request = new Request(`https://blog.test/api/comments?${query}`, { method, body: body && JSON.stringify(body), headers: { Origin: "https://blog.test", "CF-Connecting-IP": "1.2.3.4", ...headers } });
@@ -69,6 +69,11 @@ test("spam is stopped", async () => {
   for (let i = 0; i < 5; i++) assert.equal((await s.post({ text: "x" })).status, 201);
   assert.equal((await s.post({ text: "x" })).status, 429);
   assert.equal((await s.post({ text: "x" }, { "CF-Connecting-IP": "5.6.7.8" })).status, 201);
+});
+test("a page has one spelling", async () => {
+  const s = server();
+  for (const page of ["/posts/./", "/posts/../", "/posts/%2e/", "/posts/hel\nlo/", "/posts/hell%6f/", "/posts/你好/", "/posts/%e4%bd%a0%e5%a5%bd/"]) assert.equal((await s.post({ text: "x", page })).status, 400, page);
+  assert.equal((await s.post({ text: "x", page: "/posts/%E4%BD%A0%E5%A5%BD/" })).status, 201); // as Hugo writes it
 });
 test("many addresses together are stopped too, but not the author", async () => {
   const s = server(), from = (i: number) => s.post({ text: "x" }, { "CF-Connecting-IP": `2001:db8::${i}` });

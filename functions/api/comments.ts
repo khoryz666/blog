@@ -60,7 +60,8 @@ export async function onRequestPost(ctx: Context) {
   if (text.length > TEXT) return fail(`That is too long. The limit is ${TEXT} characters.`);
 
   // Only pages that exist and have comments, so nobody can fill the database with made-up ones.
-  if (!/^\/(posts\/[^/?#]+|friends)\/$/.test(page)) return fail("There are no comments on that page.");
+  // Each in one spelling, the one Hugo gives it: /posts/./ and /posts/hell%6f/ open too, but comments there would show nowhere.
+  if (!/^\/(posts\/([^/?#%]|%[89A-F][0-9A-F])+|friends)\/$/.test(page) || new URL(page, here).pathname !== page) return fail("There are no comments on that page.");
   if ((await env.ASSETS.fetch(new Request(new URL(page, here)))).status !== 200) return fail("There are no comments on that page.");
 
   if (mine) name = "hongye";

@@ -28,7 +28,7 @@ async function load() {
     const text = document.createElement("p"); text.className = "comment-text"; text.textContent = c.text;
     const actions = document.createElement("p"); actions.className = "comment-actions";
     const act = (label: string, method: string) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label;
-      b.onclick = async () => { b.disabled = true; await call(`id=${c.id}`, method); load(); }; actions.append(b); };
+      b.onclick = async () => { if (method === "DELETE" && !confirm("Delete this comment and its replies?")) return; b.disabled = true; await call(`id=${c.id}`, method); load(); }; actions.append(b); };
     if (c.waiting) act("Approve", "PATCH");
     act("Delete", "DELETE");
     body.append(top, text, actions); el.append(body);

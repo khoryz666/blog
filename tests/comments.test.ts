@@ -50,7 +50,8 @@ test("replies stay on their page, and go when the comment goes", async () => {
 });
 test("only the key writes as the author", async () => {
   const s = server();
-  for (const name of ["hongye", "HONGYE", "红叶"]) assert.equal((await s.post({ text: "x", name })).status, 400);
+  for (const name of ["hongye", "HONGYE", "红叶", "Khor  Yu Zhuang", "hongye​", "hong­ye", "ｈongye", "许淯粧️"]) assert.equal((await s.post({ text: "x", name })).status, 400);
+  assert.equal((await s.post({ text: "x", name: "hongyeah" })).status, 201);
   const { comment } = await s.post({ text: "https://ok.example", name: "whatever" }, KEY);
   assert.deepEqual([comment.name, comment.author, comment.waiting], ["hongye", true, false]);
   assert.equal((await s.post({ text: "x" }, { Authorization: "Bearer wrong" })).comment.author, false);

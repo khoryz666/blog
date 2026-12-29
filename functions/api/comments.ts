@@ -17,7 +17,9 @@ const TEXT = 4000, NAME = 40;             // longest comment and name
 const LIMIT = 5, WINDOW = 10 * 60 * 1000; // at most 5 comments in 10 minutes from one address
 const FLOOD = 30;                         // and 30 from everyone together: one IPv6 connection has more addresses than anyone can count
 const DAY = 86400 * 1000;
-const MINE = /^(hongye|红叶|khor yu zhuang|许淯粧)$/i; // names only the owner can use
+const MINE = /^(hongye|红叶|khoryuzhuang|许淯粧)$/i; // names only the owner can use
+// Compared without spaces and invisible characters, and with full-width letters as plain ones, so a copy cannot look the same.
+const isMine = (name: string) => MINE.test(name.normalize("NFKC").replace(/[\s\p{Default_Ignorable_Code_Point}]/gu, ""));
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const fail = (error: string, status = 400) => json({ error }, status);
@@ -67,7 +69,7 @@ export async function onRequestPost(ctx: Context) {
     if (!google) return fail("Your Google sign-in has expired. Refresh the page to sign in again.", 401);
     name = google.slice(0, NAME); signed = true;
   }
-  if (!mine && MINE.test(name)) return fail("That name is taken. Please use another one.");
+  if (!mine && isMine(name)) return fail("That name is taken. Please use another one.");
 
   const parent = Number(body.parent) || null;
   if (parent && !(await env.DB.prepare("SELECT id FROM comments WHERE id = ? AND page = ? AND parent IS NULL AND waiting = 0").bind(parent, page).first())) return fail("The comment you replied to is gone.");

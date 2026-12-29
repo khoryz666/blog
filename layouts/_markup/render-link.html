@@ -2,12 +2,20 @@
 {{- $href := .Destination -}}
 {{- $url := urls.Parse $href -}}
 {{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
-  {{- with .PageInner.GetPage (urls.PathUnescape $url.Path) -}}
+  {{- $path := urls.PathUnescape $url.Path -}}
+  {{- with .PageInner.GetPage $path -}}
     {{- $href = .RelPermalink -}}
     {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href (anchorize .) }}{{ end -}}
   {{- else -}}
-    {{- errorf "Link to a post that does not exist or is still a draft: %q in %s" $href .PageInner.File.Path -}}
+    {{- if fileExists (printf "content%s" (path.Join "/" .PageInner.File.Dir $path)) -}}
+      {{- /* A draft: only the words stay, so a post can be taken offline while others link to it. */ -}}
+      {{- warnf "Link to a post that is not online, so it is plain text: %q in %s" $href .PageInner.File.Path -}}
+      {{- $href = "" -}}
+    {{- else -}}
+      {{- errorf "Link to a post that does not exist: %q in %s" $href .PageInner.File.Path -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- if $href -}}
 <a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
-{{- /**/ -}}
+{{- else }}{{ .Text }}{{ end -}}

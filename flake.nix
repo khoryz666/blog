@@ -70,10 +70,10 @@
         };
       });
 
-      # `nix flake check` builds the site and tests the comment server, the water and the Obsidian buttons.
+      # `nix flake check` builds the site and tests the comment server, the links, the water and the Obsidian buttons.
       checks = forAllSystems (pkgs: {
         site = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        tests = pkgs.runCommand "blog-tests" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
+        tests = pkgs.runCommand "blog-tests" { nativeBuildInputs = [ pkgs.nodejs pkgs.hugo ]; } ''
           cd ${self} && node --test tests/*.test.ts && touch $out
         '';
       });

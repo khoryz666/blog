@@ -25,7 +25,7 @@ Press Publish again to update a post. Run *Unpublish* from the command palette (
 - Callouts such as `> [!note] Title` work.
 - Add `image: name.png` at the top for link previews. Put the image in `content/posts/attachments` at 1200 by 630.
 
-If a picture or link is missing, GitHub emails you and the live blog stays as it was.
+If a picture or link is missing, GitHub emails you and the live blog stays as it was. A link to a draft is shown as plain text.
 
 ## Change a page
 
@@ -100,7 +100,7 @@ If Monday updates fail for several weeks in a row, run `nix flake update && nix 
 
 ## How it is made
 
-Hugo builds the pages from `content/`, `layouts/` and `assets/`. `functions/api/` holds the comment server. `assets/js/hero.ts` writes the motto on the home page. `assets/logo/` holds the logo for this page. `scripts/` holds the commands below `nix run`. `tests/` covers the comment server, the water and the Obsidian buttons.
+Hugo builds the pages from `content/`, `layouts/` and `assets/`. `functions/api/` holds the comment server. `assets/js/hero.ts` writes the motto on the home page. `assets/logo/` holds the logo for this page. `scripts/` holds the commands below `nix run`. `tests/` covers the comment server, the links between posts, the water and the Obsidian buttons.
 
 The look is 地书, calligraphy written with water on stone. `assets/css/tokens.css` holds its three rules and every colour.
 

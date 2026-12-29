@@ -63,8 +63,9 @@ module.exports = class HongyeBlog extends Plugin {
     if (!file || !file.path.startsWith(`${POSTS}/`) || file.extension !== "md") return new Notice("Open the post first.");
     if (workspace.activeEditor?.save) await workspace.activeEditor.save(); // the last words you typed
     await fileManager.processFrontMatter(file, (post) => {
-      if (live && post.draft) post.date = today();         // first time: dated the day it goes live
-      else if (live && post.date !== today()) post.lastmod = today(); // later: "Updated" next to the date
+      // A draft with a lastmod has been online before: Unpublish leaves it there.
+      if (live && post.draft && !post.lastmod) post.date = today(); // first time: dated the day it goes live
+      else if (live ? post.date !== today() : !post.draft) post.lastmod = today(); // later: "Updated" next to the date
       post.title ||= file.basename;
       post.draft = !live;
     });

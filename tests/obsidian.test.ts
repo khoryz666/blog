@@ -46,6 +46,17 @@ test("Publishing again keeps the date and says when it changed", async () => {
   await o.plugin.publish(true);
   assert.deepEqual(o.front(), { title: "A", date: "2026-12-30", draft: false, lastmod: TODAY });
 });
+test("A post that was offline keeps its date, and a draft that never was online does not", async () => {
+  const o = obsidian();
+  o.open("content/posts/a.md", { title: "A", date: "2026-06-13", draft: false });
+  await o.plugin.publish(false);
+  assert.equal(o.front().draft, true);
+  await o.plugin.publish(true);
+  assert.deepEqual(o.front(), { title: "A", date: "2026-06-13", draft: false, lastmod: TODAY });
+  o.open("content/posts/b.md", { title: "B", date: "2026-06-13", draft: true });
+  await o.plugin.publish(false); await o.plugin.publish(true);
+  assert.deepEqual(o.front(), { title: "B", date: TODAY, draft: false });
+});
 test("Nothing is sent from another file, and a missing Git plugin is explained", async () => {
   const o = obsidian();
   o.open("README.md", {}); await o.plugin.publish(true);

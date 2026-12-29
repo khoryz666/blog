@@ -15,7 +15,7 @@ Open this folder as an Obsidian vault and trust the author to enable plugins.
 2. Write. Paste pictures straight in.
 3. Press **Publish** or `Ctrl+Alt+P`. The post goes live in a few minutes.
 
-Press Publish again to update a post. Run *Unpublish* from the command palette (`Ctrl+P`) to take it offline.
+Press Publish again to update a post. Run *Unpublish* from the command palette (`Ctrl+P`) to take it offline. It keeps its date when you publish it again.
 
 - The file name is the address. `My first post.md` is at `/posts/my-first-post/`.
 - `summary` and `tags` at the top are optional.

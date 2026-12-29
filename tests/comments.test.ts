@@ -69,6 +69,14 @@ test("spam is stopped", async () => {
   assert.equal((await s.post({ text: "x" })).status, 429);
   assert.equal((await s.post({ text: "x" }, { "CF-Connecting-IP": "5.6.7.8" })).status, 201);
 });
+test("many addresses together are stopped too, but not the author", async () => {
+  const s = server(), from = (i: number) => s.post({ text: "x" }, { "CF-Connecting-IP": `2001:db8::${i}` });
+  for (let i = 0; i < 30; i++) assert.equal((await from(i)).status, 201);
+  assert.equal((await from(30)).status, 429);
+  assert.equal((await s.post({ text: "x" }, KEY)).status, 201);
+  s.db.exec("UPDATE comments SET time = time - 600001");
+  assert.equal((await from(30)).status, 201);
+});
 test("a Google name counts only when Google signed it, for this blog", async () => {
   const rsa = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
   const pair = await crypto.subtle.generateKey({ ...rsa, modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) }, true, ["sign", "verify"]);

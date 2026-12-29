@@ -15,6 +15,7 @@ interface Row { id: number; page: string; parent: number | null; name: string; t
 
 const TEXT = 4000, NAME = 40;             // longest comment and name
 const LIMIT = 5, WINDOW = 10 * 60 * 1000; // at most 5 comments in 10 minutes from one address
+const FLOOD = 30;                         // and 30 from everyone together: one IPv6 connection has more addresses than anyone can count
 const DAY = 86400 * 1000;
 const MINE = /^(hongye|红叶|khor yu zhuang|许淯粧)$/i; // names only the owner can use
 
@@ -74,8 +75,8 @@ export async function onRequestPost(ctx: Context) {
   // The address itself is never stored, only a scrambled form that changes every day.
   const time = Date.now(), sender = await hash(`${request.headers.get("CF-Connecting-IP")} ${Math.floor(time / DAY)} ${env.COMMENTS_KEY ?? ""}`);
   if (!mine) {
-    const recent = await env.DB.prepare("SELECT count(*) AS n FROM comments WHERE sender = ? AND time > ?").bind(sender, time - WINDOW).first<{ n: number }>();
-    if (recent!.n >= LIMIT) return fail("That is a lot of comments at once. Try again in ten minutes.", 429);
+    const recent = await env.DB.prepare("SELECT count(*) AS everyone, count(CASE WHEN sender = ? THEN 1 END) AS sender FROM comments WHERE author = 0 AND time > ?").bind(sender, time - WINDOW).first<{ everyone: number; sender: number }>();
+    if (recent!.sender >= LIMIT || recent!.everyone >= FLOOD) return fail("That is a lot of comments at once. Try again in ten minutes.", 429);
   }
   await env.DB.prepare("UPDATE comments SET sender = NULL WHERE sender IS NOT NULL AND time < ?").bind(time - DAY).run();
 

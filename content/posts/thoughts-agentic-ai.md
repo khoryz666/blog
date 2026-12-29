@@ -19,7 +19,7 @@ From March to November, I changed a lot (also my github). I switched tools from 
 Often times I found myself struggling to do hands on -> used agentic AI and get mediocre work -> repeat. It saved me a lot. I can't even imagine how devs survive during pre-agentic era....
 
 This is me (which is committed to get rid of reliance to AI):
-![](attachments/Pasted%20image%2020261104220713.png)
+![Meme. Other people with ChatGPT: it listens to one person and helps another with writing. Random IT guy at 3 AM: he swings a whip at workers in a cotton field who have AI logos for heads.](attachments/Pasted%20image%2020261104220713.png)
 [img src](https://www.google.com/imgres?q=programmers%20whip%20AI%20at%20night%20meme&imgurl=https%3A%2F%2Fi.programmerhumor.io%2F2025%2F03%2F31c41a97a2a515d7564f75ffe19dfc35.jpeg&imgrefurl=https%3A%2F%2Fprogrammerhumor.io%2Fai-memes%2Fvery-accurate-q4rs&docid=XnCGShpvwRACRM&tbnid=YmZkjdGNih1ceM&vet=12ahUKEwiS65uQvu6XAxVlm-EIHY0sKSkQnPAOegQILxAA..i&w=720&h=769&hcb=2&ved=2ahUKEwiS65uQvu6XAxVlm-EIHY0sKSkQnPAOegQILxAA)
 
 Well, well, well... Hence, I hereby declare that I am joining the cult. Agentic AI is the future. Thinking about my previous experience, I am that guy that performs better to learn concepts on paper than hands on. So, this era suits me, I even felt too lucky to go through these, to be born in this trend. 

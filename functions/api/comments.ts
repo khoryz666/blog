@@ -26,11 +26,17 @@ const fail = (error: string, status = 400) => json({ error }, status);
 const COLUMNS = "id, page, parent, name, text, time, author, signed, waiting";
 const view = (r: Row) => ({ ...r, author: !!r.author, signed: !!r.signed, waiting: !!r.waiting });
 
-const hash = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-// Hashes are compared, not keys, so the time it takes says nothing about the key.
+const digest = async (text: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+const hash = async (text: string) => [...(await digest(text))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const equalBytes = (a: Uint8Array, b: Uint8Array) => {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < a.length && i < b.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+};
+// Hashes are compared in constant time, not raw keys, so timing says nothing about the key.
 const owner = async ({ request, env }: Context) => {
   const given = request.headers.get("Authorization")?.replace(/^Bearer /, "");
-  return !!given && !!env.COMMENTS_KEY && (await hash(given)) === (await hash(env.COMMENTS_KEY));
+  return !!given && !!env.COMMENTS_KEY && equalBytes(await digest(given), await digest(env.COMMENTS_KEY));
 };
 const idOf = (request: Request) => Number(new URL(request.url).searchParams.get("id")) || 0;
 

@@ -1,7 +1,7 @@
 name: Update
 
 # Every week: newest Hugo, Wrangler and Obsidian Git.
-# Pushed only if everything still passes, so a bad update never reaches the live site.
+# Opens a pull request for review instead of pushing third-party updates directly to main.
 on:
   schedule:
     - cron: '0 3 * * 1'
@@ -9,18 +9,18 @@ on:
 
 permissions:
   contents: write
-  actions: write # to start CI, which deploys
+  pull-requests: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - run: nix flake update
       - run: nix run .#obsidian
       - run: nix flake check -L
-      - name: Push and deploy
+      - name: Open pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -28,7 +28,9 @@ jobs:
           git diff --cached --quiet && { echo "already up to date"; exit 0; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B chore/weekly-update
           git commit -m 'build(deps): weekly update'
-          git push
-          # A push made with GITHUB_TOKEN doesn't start other workflows, so start CI by hand.
-          gh workflow run ci.yml --ref main
+          git push --force-with-lease origin chore/weekly-update
+          if ! gh pr view chore/weekly-update >/dev/null 2>&1; then
+            gh pr create --base main --head chore/weekly-update --title 'build(deps): weekly update' --body 'Automated weekly update of Nix flake inputs and obsidian-git plugin.'
+          fi
